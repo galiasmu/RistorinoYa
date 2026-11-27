@@ -372,7 +372,8 @@ BEGIN
                                                 WHERE c2.nro_restaurante = c.nro_restaurante
                                                   AND c2.cod_contenido_restaurante = c.cod_contenido_restaurante
                                                   AND c2.nro_idioma = @nro_idioma)))
-    ORDER BY c.fecha_fin_vigencia, r.razon_social;
+    ORDER BY CASE WHEN c.contenido_promocional IS NOT NULL THEN 0 ELSE 1 END,
+             c.fecha_fin_vigencia, r.razon_social;
 END;
 GO
 
