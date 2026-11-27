@@ -8,7 +8,7 @@ import ar.edu.ubp.das.ristorino.beans.restaurante.SucursalExterna;
 import ar.edu.ubp.das.ristorino.components.RestauranteFacadeFactory;
 import ar.edu.ubp.das.ristorino.model.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
-import ar.edu.ubp.das.ristorino.repository.RestauranteRepository;
+import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import org.springframework.stereotype.Service;
 import java.util.List;

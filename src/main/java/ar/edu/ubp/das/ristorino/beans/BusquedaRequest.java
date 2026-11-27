@@ -1,9 +1,14 @@
 package ar.edu.ubp.das.ristorino.beans;
 
-import lombok.Data;
-
 // Búsqueda en lenguaje natural (Req 10).
-@Data
 public class BusquedaRequest {
     private String texto;
+
+    public String getTexto() {
+        return texto;
+    }
+
+    public void setTexto(String texto) {
+        this.texto = texto;
+    }
 }

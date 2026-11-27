@@ -134,7 +134,7 @@ Corré la colección de Postman completa (carpetas 0 a 7). Cada request tiene un
 
 1. **`SecurityConfig`** dice que `/api/v1/reservas/**` necesita sesión, así que primero pasa por el filtro JWT de Spring Security.
 2. **`NimbusJwtDecoder`** valida firma, vencimiento y que no esté revocado; el `nroCliente` queda en el `sub` del JWT (`@AuthenticationPrincipal Jwt`). Si el token falta o no vale, corta con **401**.
-3. **`ReservaController.confirmarReserva`** recibe el `ReservaRequest` y llama al servicio.
+3. **`ReservaResource.confirmarReserva`** recibe el `ReservaRequest` y llama al servicio.
 4. **`ReservaServiceImpl.confirmarReserva`**:
    1. busca los datos del cliente (`ClienteRepository` → SP `get_cliente`);
    2. busca el costo vigente de una reserva (`ReservaRepository` → SP `get_costo_vigente`);
@@ -148,7 +148,7 @@ Corré la colección de Postman completa (carpetas 0 a 7). Cada request tiene un
 
 `POST /api/admin/restaurantes/2/actualizar-sucursales`:
 
-1. **`AdminTaskController`** llama a `RestauranteService.actualizarSucursales(2)`.
+1. **`AdminTaskResource`** llama a `RestauranteService.actualizarSucursales(2)`.
 2. **`RestauranteServiceImpl`** pide la facade (igual que en el ejemplo 1) y llama a `obtenerSucursales()`.
 3. **`RestauranteSoapFacadeImpl`** (Perukai es SOAP) llama a la operación `obtenerSucursales` y devuelve una lista de `SucursalExterna`.
 4. El servicio recorre la lista y guarda cada sucursal con **`RestauranteRepository.insUpdSucursal`** → SP `ins_upd_sucursal_restaurante`.
@@ -167,20 +167,20 @@ Paquete base: `src/main/java/ar/edu/ubp/das/ristorino/`.
 |---|---|
 | `RistorinoApplication` | Punto de entrada. Se ejecuta para levantar el backend |
 
-### `controllers/`: la puerta de entrada HTTP
+### `resources/`: la puerta de entrada HTTP
 
 Reciben el pedido, llaman al servicio y arman la respuesta HTTP (código + cuerpo). No tienen lógica de negocio.
 
 | Clase | Ruta base | Para qué sirve |
 |---|---|---|
-| `AuthController` | `/api/v1/auth` | Registro, login y logout |
-| `ClienteController` | `/api/v1/clientes` | Perfil del cliente logueado |
-| `CatalogoController` | `/api/v1/catalogo` | Listas para los formularios: preferencias, localidades, estados de reserva |
-| `RestauranteController` | `/api/v1/restaurantes` | Restaurantes, sucursales y disponibilidad |
-| `BusquedaController` | `/api/v1/busqueda` | Búsqueda por filtros y en lenguaje natural |
-| `ContenidoController` | `/api/v1/contenidos` | Promociones vigentes y registro de clics |
-| `ReservaController` | `/api/v1/reservas` | Confirmar reservas y ver las del cliente |
-| `AdminTaskController` | `/api/admin/restaurantes` | Disparar a mano la sincronización con los restaurantes |
+| `AuthResource` | `/api/v1/auth` | Registro, login y logout |
+| `ClienteResource` | `/api/v1/clientes` | Perfil del cliente logueado |
+| `CatalogoResource` | `/api/v1/catalogo` | Listas para los formularios: preferencias, localidades, estados de reserva |
+| `RestauranteResource` | `/api/v1/restaurantes` | Restaurantes, sucursales y disponibilidad |
+| `BusquedaResource` | `/api/v1/busqueda` | Búsqueda por filtros y en lenguaje natural |
+| `ContenidoResource` | `/api/v1/contenidos` | Promociones vigentes y registro de clics |
+| `ReservaResource` | `/api/v1/reservas` | Confirmar reservas y ver las del cliente |
+| `AdminTaskResource` | `/api/admin/restaurantes` | Disparar a mano la sincronización con los restaurantes |
 
 ### `services/` y `services/impl/`: la lógica de negocio
 
@@ -195,7 +195,7 @@ Cada servicio es una interfaz (`services/`) con su implementación (`services/im
 | `ReservaService` | Confirma la reserva con el restaurante y la guarda en el portal; lista las reservas del cliente |
 | `CatalogoService` | Listas fijas (preferencias, localidades, estados) |
 
-### `repository/`: el acceso a la base
+### `repositories/`: el acceso a la base
 
 Cada método llama a **un** stored procedure con `SimpleJdbcCallFactory`. No hay SQL escrito en Java.
 
@@ -227,7 +227,7 @@ Acá está todo lo que habla con los restaurantes y con la IA. **No accede a la 
 
 ### `beans/`: los datos que viajan
 
-Clases con Lombok `@Data` (getters, setters y `toString` automáticos).
+POJOs con getters y setters escritos, como los beans de la profe.
 
 | Grupo | Clases | Para qué sirven |
 |---|---|---|
@@ -546,7 +546,7 @@ Funciona siempre que el restaurante respete el mismo contrato que los otros (mis
 Se recorren las capas de abajo hacia arriba:
 
 1. **SP** en `procedimientos.sql` (y ejecutarlo). Los nombres de columna en `snake_case` se mapean solos a los campos en `camelCase` del bean.
-2. **Bean** en `beans/` con `@Data`, con un campo por columna.
+2. **Bean** en `beans/` con un campo por columna y su getter y setter.
 3. **Método en el repository**, copiando uno parecido:
    ```java
    public List<MiBean> getAlgo(int nro) {

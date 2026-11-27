@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;
@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/catalogo")
-public class CatalogoController {
+public class CatalogoResource {
     @Autowired
     private CatalogoService catalogoService;
 

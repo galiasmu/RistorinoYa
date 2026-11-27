@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.repository;
+package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;

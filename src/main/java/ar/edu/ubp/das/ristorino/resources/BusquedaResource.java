@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.BusquedaRequest;
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
@@ -13,11 +13,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/busqueda")
-public class BusquedaController {
+public class BusquedaResource {
 
     private final BusquedaService busquedaService;
 
-    public BusquedaController(BusquedaService busquedaService) {
+    public BusquedaResource(BusquedaService busquedaService) {
         this.busquedaService = busquedaService;
     }
 

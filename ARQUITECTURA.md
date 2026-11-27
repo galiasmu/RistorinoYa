@@ -36,7 +36,7 @@ Es igual que indecWS (mismo `pom.xml`). Solo se agrega `spring-security-crypto`,
 | SOAP client | `SOAPClient` de la cátedra (guía M2-2-6): JAX-WS `Dispatch<SOAPMessage>` + JAXB + WS-Security |
 | Acceso a datos | Spring Data JDBC + **SimpleJdbcCall** (solo stored procedures) |
 | Base de datos | SQL Server 2019+ |
-| Boilerplate / AOP | Lombok · Spring AOP |
+| AOP | Spring AOP |
 | Login | JWT (HS256) validado con Spring Security `oauth2-resource-server` + `NimbusJwtDecoder` (guía M2-2-4) + BCrypt |
 
 ---
@@ -52,10 +52,10 @@ RistorinoYa-final/
 └── src/main/
     ├── java/ar/edu/ubp/das/ristorino/
     │   ├── RistorinoApplication.java     ← punto de entrada
-    │   ├── controllers/                  ← endpoints REST (/api/v1/...)
+    │   ├── resources/                  ← endpoints REST (/api/v1/...)
     │   ├── services/                     ← interfaces de servicio
     │   │   └── impl/                     ← implementaciones
-    │   ├── repository/                   ← acceso a datos (stored procedures)
+    │   ├── repositories/                   ← acceso a datos (stored procedures)
     │   ├── model/                        ← integraciones externas
     │   │   ├── RestauranteConfig         ← config abstracta (REST | SOAP)
     │   │   ├── RestauranteFacade         ← operaciones que se consumen de cada restaurante
@@ -64,7 +64,7 @@ RistorinoYa-final/
     │   │   ├── restauranteConfig/        ← RestConfig, SoapConfig
     │   │   ├── mappers/                  ← CustomRowMapper (config polimórfica)
     │   │   └── ia/                       ← MotorIAFacade (IA generativa, pendiente)
-    │   ├── beans/                        ← objetos del portal (Lombok @Data)
+    │   ├── beans/                        ← objetos del portal (POJOs con getters y setters)
     │   │   └── restaurante/              ← objetos que viajan a/desde los restaurantes (JAXB + Gson)
     │   ├── components/                   ← factories y utilidades Spring
     │   ├── config/                       ← CORS (WebConfig) + SecurityConfig (JWT)

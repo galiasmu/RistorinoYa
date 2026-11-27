@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.repository;
+package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;

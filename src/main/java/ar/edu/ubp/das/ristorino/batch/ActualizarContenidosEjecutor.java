@@ -2,7 +2,7 @@ package ar.edu.ubp.das.ristorino.batch;
 
 import ar.edu.ubp.das.ristorino.RistorinoApplication;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
-import ar.edu.ubp.das.ristorino.repository.RestauranteRepository;
+import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.impl.ContenidoServiceImpl;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;

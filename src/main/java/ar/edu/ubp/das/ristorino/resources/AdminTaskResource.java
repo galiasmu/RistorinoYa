@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
@@ -9,12 +9,12 @@ import org.springframework.web.bind.annotation.*;
 // Dispara a mano la sincronización con los restaurantes (lo mismo que hacen los ejecutores de batch/)
 @RestController
 @RequestMapping("/api/admin/restaurantes")
-public class AdminTaskController {
+public class AdminTaskResource {
 
     private final RestauranteService restauranteService;
     private final ContenidoService contenidoService;
 
-    public AdminTaskController(RestauranteService restauranteService, ContenidoService contenidoService) {
+    public AdminTaskResource(RestauranteService restauranteService, ContenidoService contenidoService) {
         this.restauranteService = restauranteService;
         this.contenidoService = contenidoService;
     }

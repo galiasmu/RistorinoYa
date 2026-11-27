@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.ClickRequest;
 import ar.edu.ubp.das.ristorino.beans.Contenido;
@@ -15,11 +15,11 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/contenidos")
-public class ContenidoController {
+public class ContenidoResource {
 
     private final ContenidoService contenidoService;
 
-    public ContenidoController(ContenidoService contenidoService) {
+    public ContenidoResource(ContenidoService contenidoService) {
         this.contenidoService = contenidoService;
     }
 

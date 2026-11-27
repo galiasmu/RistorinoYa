@@ -3,7 +3,7 @@ package ar.edu.ubp.das.ristorino.services.impl;
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
-import ar.edu.ubp.das.ristorino.repository.CatalogoRepository;
+import ar.edu.ubp.das.ristorino.repositories.CatalogoRepository;
 import ar.edu.ubp.das.ristorino.services.CatalogoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

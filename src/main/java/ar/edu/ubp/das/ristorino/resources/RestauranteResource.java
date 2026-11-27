@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
@@ -13,11 +13,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/restaurantes")
-public class RestauranteController {
+public class RestauranteResource {
 
     private final RestauranteService restauranteService;
 
-    public RestauranteController(RestauranteService restauranteService) {
+    public RestauranteResource(RestauranteService restauranteService) {
         this.restauranteService = restauranteService;
     }
 

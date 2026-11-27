@@ -1,8 +1,5 @@
 package ar.edu.ubp.das.ristorino.beans;
 
-import lombok.Data;
-
-@Data
 public class Cliente {
     private int nroCliente;
     private String apellido;
@@ -12,4 +9,68 @@ public class Cliente {
     private String telefonos;
     private Integer nroLocalidad;
     private boolean habilitado;
+
+    public int getNroCliente() {
+        return nroCliente;
+    }
+
+    public void setNroCliente(int nroCliente) {
+        this.nroCliente = nroCliente;
+    }
+
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getClave() {
+        return clave;
+    }
+
+    public void setClave(String clave) {
+        this.clave = clave;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getTelefonos() {
+        return telefonos;
+    }
+
+    public void setTelefonos(String telefonos) {
+        this.telefonos = telefonos;
+    }
+
+    public Integer getNroLocalidad() {
+        return nroLocalidad;
+    }
+
+    public void setNroLocalidad(Integer nroLocalidad) {
+        this.nroLocalidad = nroLocalidad;
+    }
+
+    public boolean isHabilitado() {
+        return habilitado;
+    }
+
+    public void setHabilitado(boolean habilitado) {
+        this.habilitado = habilitado;
+    }
 }

@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.Liquidacion;
 import ar.edu.ubp.das.ristorino.beans.LiquidacionCriteria;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/liquidaciones")
-public class LiquidacionController {
+public class LiquidacionResource {
     @Autowired
     private LiquidacionService liquidacionService;
 

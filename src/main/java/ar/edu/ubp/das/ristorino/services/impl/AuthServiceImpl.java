@@ -6,7 +6,7 @@ import ar.edu.ubp.das.ristorino.beans.LoginResponse;
 import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
 import ar.edu.ubp.das.ristorino.components.JwtTokenProvider;
-import ar.edu.ubp.das.ristorino.repository.ClienteRepository;
+import ar.edu.ubp.das.ristorino.repositories.ClienteRepository;
 import ar.edu.ubp.das.ristorino.services.AuthService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

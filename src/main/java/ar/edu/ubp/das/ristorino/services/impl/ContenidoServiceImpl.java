@@ -10,7 +10,7 @@ import ar.edu.ubp.das.ristorino.beans.restaurante.ContenidoExterno;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.model.ia.MotorIAFacade;
-import ar.edu.ubp.das.ristorino.repository.ContenidoRepository;
+import ar.edu.ubp.das.ristorino.repositories.ContenidoRepository;
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import org.springframework.stereotype.Service;

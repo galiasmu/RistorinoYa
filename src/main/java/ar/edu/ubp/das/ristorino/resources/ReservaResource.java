@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.ReservaCliente;
 import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
@@ -18,11 +18,11 @@ import static ar.edu.ubp.das.ristorino.utils.Constantes.CONFIRMADA;
 // Todas las rutas requieren sesión iniciada (SecurityConfig): el nroCliente viaja en el "sub" del JWT
 @RestController
 @RequestMapping("/api/v1/reservas")
-public class ReservaController {
+public class ReservaResource {
 
     private final ReservaService reservaService;
 
-    public ReservaController(ReservaService reservaService) {
+    public ReservaResource(ReservaService reservaService) {
         this.reservaService = reservaService;
     }
 

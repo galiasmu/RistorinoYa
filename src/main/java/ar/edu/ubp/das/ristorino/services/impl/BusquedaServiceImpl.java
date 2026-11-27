@@ -4,8 +4,8 @@ import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 import ar.edu.ubp.das.ristorino.model.ia.MotorIAFacade;
-import ar.edu.ubp.das.ristorino.repository.CatalogoRepository;
-import ar.edu.ubp.das.ristorino.repository.RestauranteRepository;
+import ar.edu.ubp.das.ristorino.repositories.CatalogoRepository;
+import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.BusquedaService;
 import org.springframework.stereotype.Service;
 

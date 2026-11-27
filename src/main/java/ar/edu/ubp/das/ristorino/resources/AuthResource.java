@@ -1,4 +1,4 @@
-package ar.edu.ubp.das.ristorino.controllers;
+package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.LoginRequest;
 import ar.edu.ubp.das.ristorino.beans.LoginResponse;
@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
-public class AuthController {
+public class AuthResource {
 
     private final AuthService authService;
 
-    public AuthController(AuthService authService) {
+    public AuthResource(AuthService authService) {
         this.authService = authService;
     }
 
