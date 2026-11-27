@@ -318,9 +318,10 @@ BEGIN
         UPDATE dbo.contenidos_restaurantes
         SET nro_sucursal = @nro_sucursal, contenido_a_publicar = @contenido_a_publicar,
             imagen_promocional = @imagen_a_publicar, costo_click = @costo_click,
+            contenido_promocional = NULL,
             fecha_ini_vigencia = CAST(GETDATE() AS DATE),
             fecha_fin_vigencia = DATEADD(DAY, @dias_vigencia, CAST(GETDATE() AS DATE))
-        WHERE nro_restaurante = @nro_restaurante AND nro_idioma = 1
+        WHERE nro_restaurante = @nro_restaurante
           AND cod_contenido_restaurante = @cod_contenido_restaurante;
         RETURN;
     END;
@@ -384,22 +385,40 @@ BEGIN
            c.contenido_a_publicar, c.imagen_promocional, c.costo_click, c.cod_contenido_restaurante
     FROM dbo.contenidos_restaurantes c
     JOIN dbo.restaurantes r ON r.nro_restaurante = c.nro_restaurante
-    WHERE c.contenido_promocional IS NULL;
+    WHERE c.contenido_promocional IS NULL
+      AND c.nro_idioma = 1;
 END;
 GO
 
--- Registra el texto generado por IA (Req 48)
-CREATE OR ALTER PROCEDURE dbo.upd_contenido_promocional
+-- Guarda el texto generado por IA en un idioma; si es inglés y no existe, copia la fila en español (Req 34/48)
+CREATE OR ALTER PROCEDURE dbo.ins_upd_contenido_promocional
     @nro_restaurante        INT,
-    @nro_idioma             INT,
     @nro_contenido          INT,
+    @cod_idioma             VARCHAR(5),
     @contenido_promocional  VARCHAR(2000)
 AS
 BEGIN
     SET NOCOUNT ON;
-    UPDATE dbo.contenidos_restaurantes
-    SET contenido_promocional = @contenido_promocional
-    WHERE nro_restaurante = @nro_restaurante AND nro_idioma = @nro_idioma AND nro_contenido = @nro_contenido;
+    DECLARE @nro_idioma INT = (SELECT nro_idioma FROM dbo.idiomas WHERE cod_idioma = @cod_idioma);
+
+    IF EXISTS (SELECT 1 FROM dbo.contenidos_restaurantes
+               WHERE nro_restaurante = @nro_restaurante AND nro_idioma = @nro_idioma AND nro_contenido = @nro_contenido)
+        BEGIN
+            UPDATE dbo.contenidos_restaurantes
+            SET contenido_promocional = @contenido_promocional
+            WHERE nro_restaurante = @nro_restaurante AND nro_idioma = @nro_idioma AND nro_contenido = @nro_contenido;
+            RETURN;
+        END;
+
+    -- La versión en inglés no existe: se copia la fila en español con el texto nuevo
+    INSERT INTO dbo.contenidos_restaurantes (nro_restaurante, nro_idioma, nro_contenido, nro_sucursal,
+                                             contenido_promocional, imagen_promocional, contenido_a_publicar,
+                                             fecha_ini_vigencia, fecha_fin_vigencia, costo_click, cod_contenido_restaurante)
+    SELECT nro_restaurante, @nro_idioma, nro_contenido, nro_sucursal,
+           @contenido_promocional, imagen_promocional, contenido_a_publicar,
+           fecha_ini_vigencia, fecha_fin_vigencia, costo_click, cod_contenido_restaurante
+    FROM dbo.contenidos_restaurantes
+    WHERE nro_restaurante = @nro_restaurante AND nro_idioma = 1 AND nro_contenido = @nro_contenido;
 END;
 GO
 
