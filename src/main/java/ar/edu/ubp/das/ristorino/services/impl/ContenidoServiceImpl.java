@@ -13,6 +13,7 @@ import ar.edu.ubp.das.ristorino.model.ia.MotorIAFacade;
 import ar.edu.ubp.das.ristorino.repositories.ContenidoRepository;
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
+import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -87,8 +88,9 @@ public class ContenidoServiceImpl implements ContenidoService {
         int generados = 0;
         for (ContenidoSinGenerar contenido : contenidoRepository.getContenidosSinGenerar()) {
             RestauranteExterno identidad = restauranteService.obtenerFacade(contenido.getNroRestaurante()).obtenerRestaurante();
-            String texto = motorIAFacade.generarContenidoPromocional(contenido, identidad, IDIOMA_POR_DEFECTO);
-            contenidoRepository.updContenidoPromocional(contenido, texto);
+            ContenidoGenerado generado = motorIAFacade.generarContenidoPromocional(contenido, identidad);
+            contenidoRepository.insUpdContenidoPromocional(contenido, "es", generado.getEs());
+            contenidoRepository.insUpdContenidoPromocional(contenido, "en", generado.getEn());
             generados++;
         }
         return generados;

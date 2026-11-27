@@ -5,6 +5,7 @@ import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.components.RestClientFactory;
+import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,10 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static ar.edu.ubp.das.ristorino.utils.Constantes.MENSAJE_IA_PENDIENTE;
-
-// Implementación que consumirá una API REST de IA generativa (URL, clave y modelo en application.properties).
-// PENDIENTE: por ahora sólo está el armado; los métodos todavía no llaman a la API.
+// Motor de IA con Ollama local, consumido como API REST con Httpful (URL y modelo en application.properties).
 @Component
 public class MotorIARestFacadeImpl implements MotorIAFacade {
 
@@ -70,9 +68,37 @@ public class MotorIARestFacadeImpl implements MotorIAFacade {
     }
 
     @Override
-    public String generarContenidoPromocional(ContenidoSinGenerar contenido, RestauranteExterno identidad, String codIdioma) {
-        // A implementar: armar el prompt con contenido.getContenidoAPublicar() y la identidad del restaurante
-        // (tonoComunicacion, platosEmblematicos, descripcion) y devolver el texto generado.
-        throw new UnsupportedOperationException(MENSAJE_IA_PENDIENTE);
+    public ContenidoGenerado generarContenidoPromocional(ContenidoSinGenerar contenido, RestauranteExterno identidad) {
+        String prompt = """
+        Eres el redactor de promociones de un portal de restaurantes de Córdoba. Reescribe la promoción que te pasa el restaurante para publicarla en el portal, en español y en inglés.
+        Restaurante: %s
+        Tono de comunicación: %s
+        Platos emblemáticos: %s
+        1. Mantén la oferta exactamente igual: si la promoción no dice un día, un horario, un precio o un producto, no lo agregues.
+        2. Usa el tono de comunicación del restaurante, en una o dos oraciones cortas (máximo 200 caracteres) y sin hashtags.
+        3. El texto en inglés es la traducción del texto en español.
+        4. Devuelve exclusivamente este JSON, sin texto adicional:
+        {"es": {la promoción en español}, "en": {la promoción en inglés}}
+        Ejemplo para una parrilla de tono cercano:
+        "20%% de descuento en vacío al mediodía" -> {"es": "¡Al mediodía el vacío viene con 20%% menos! Recién salido de la parrilla, como te gusta.", "en": "At lunchtime, vacío comes with 20%% off! Fresh off the grill, just the way you like it."}
+        """.formatted(identidad.getRazonSocial(), identidad.getTonoComunicacion(), identidad.getPlatosEmblematicos());
+
+        Map<String, Object> pedido = Map.of(
+                "model", modelo,
+                "stream", false,
+                "format", "json",
+                "keep_alive", "30m",
+                "options", Map.of("temperature", 0),
+                "messages", List.of(
+                        Map.of("role", "system", "content", prompt),
+                        Map.of("role", "user", "content", contenido.getContenidoAPublicar())));
+
+        JsonObject respuesta = restClientFactory.createRestClient(apiUrl)
+                .path("/chat")
+                .post(pedido)
+                .execute(JsonObject.class);
+
+        String json = respuesta.getAsJsonObject("message").get("content").getAsString();
+        return new Gson().fromJson(json, ContenidoGenerado.class);
     }
 }

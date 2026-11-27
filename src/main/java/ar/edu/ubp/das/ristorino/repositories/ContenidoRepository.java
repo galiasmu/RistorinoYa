@@ -66,14 +66,15 @@ public class ContenidoRepository {
                 ContenidoSinGenerar.class);
     }
 
-    public void updContenidoPromocional(ContenidoSinGenerar contenido, String contenidoPromocional) {
-        String procedureName = "upd_contenido_promocional";
+    // Req 48: guarda el texto generado por IA en un idioma ("es" o "en")
+    public void insUpdContenidoPromocional(ContenidoSinGenerar contenido, String codIdioma, String contenidoPromocional) {
+        String procedureName = "ins_upd_contenido_promocional";
         String schemaName = "dbo";
 
         SqlParameterSource params = new MapSqlParameterSource()
                 .addValue("nro_restaurante", contenido.getNroRestaurante())
-                .addValue("nro_idioma", contenido.getNroIdioma())
                 .addValue("nro_contenido", contenido.getNroContenido())
+                .addValue("cod_idioma", codIdioma)
                 .addValue("contenido_promocional", contenidoPromocional);
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);

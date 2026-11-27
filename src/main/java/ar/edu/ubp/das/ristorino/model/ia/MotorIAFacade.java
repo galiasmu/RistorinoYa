@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.model.ia;
 
+import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
@@ -15,7 +16,7 @@ public interface MotorIAFacade {
     // (valores de dominio de tipo de cocina, especialidad, estilo, nivel de precio y barrio)
     FiltrosBusqueda interpretarBusqueda(String texto, List<ValorPreferencia> preferencias);
 
-    // Req 34: genera el texto promocional de un contenido, en el idioma pedido,
+    // Req 34: genera el texto promocional de un contenido en español y en inglés,
     // respetando la identidad del restaurante (tono, platos emblemáticos)
-    String generarContenidoPromocional(ContenidoSinGenerar contenido, RestauranteExterno identidad, String codIdioma);
+    ContenidoGenerado generarContenidoPromocional(ContenidoSinGenerar contenido, RestauranteExterno identidad);
 }
