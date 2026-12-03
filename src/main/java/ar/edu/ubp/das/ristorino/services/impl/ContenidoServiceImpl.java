@@ -15,12 +15,14 @@ import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.IDIOMA_POR_DEFECTO;
 
 @Service
+@Transactional
 public class ContenidoServiceImpl implements ContenidoService {
 
     private final ContenidoRepository contenidoRepository;

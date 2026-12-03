@@ -3,6 +3,7 @@ package ar.edu.ubp.das.ristorino.services.impl;
 import ar.edu.ubp.das.ristorino.beans.Cliente;
 import ar.edu.ubp.das.ristorino.beans.Costo;
 import ar.edu.ubp.das.ristorino.beans.ReservaCliente;
+import ar.edu.ubp.das.ristorino.beans.ReservaCriteria;
 import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
 import ar.edu.ubp.das.ristorino.beans.ReservaResponse;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ReservaExternaRequest;
@@ -13,6 +14,7 @@ import ar.edu.ubp.das.ristorino.services.ReservaService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -21,6 +23,7 @@ import static ar.edu.ubp.das.ristorino.utils.Constantes.CONFIRMADA;
 import static ar.edu.ubp.das.ristorino.utils.Constantes.COSTO_RESERVA;
 
 @Service
+@Transactional
 public class ReservaServiceImpl implements ReservaService {
 
     private final ReservaRepository reservaRepository;
@@ -70,8 +73,8 @@ public class ReservaServiceImpl implements ReservaService {
     }
 
     @Override
-    public List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, Integer codEstado, String fechaDesde, String fechaHasta) {
-        return reservaRepository.getReservasCliente(nroCliente, codIdioma, codEstado, fechaDesde, fechaHasta);
+    public List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, ReservaCriteria criteria) {
+        return reservaRepository.getReservasCliente(nroCliente, codIdioma, criteria);
     }
 
     private ReservaExternaRequest transformarReserva(ReservaRequest reserva, Cliente cliente, BigDecimal costoReserva) {

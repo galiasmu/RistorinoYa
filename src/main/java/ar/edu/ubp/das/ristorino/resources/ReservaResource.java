@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.ReservaCliente;
+import ar.edu.ubp.das.ristorino.beans.ReservaCriteria;
 import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
 import ar.edu.ubp.das.ristorino.beans.ReservaResponse;
 import ar.edu.ubp.das.ristorino.services.ReservaService;
@@ -41,12 +42,10 @@ public class ReservaResource {
     }
 
     // Req 16: reservas del cliente con filtros por estado y fechas
-    @GetMapping
+    @PostMapping("/cliente")
     public List<ReservaCliente> getReservas(@AuthenticationPrincipal Jwt jwt,
                                             @RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
-                                            @RequestParam(required = false) Integer codEstado,
-                                            @RequestParam(required = false) String fechaDesde,
-                                            @RequestParam(required = false) String fechaHasta) {
-        return reservaService.getReservasCliente(Integer.parseInt(jwt.getSubject()), IdiomaUtils.codIdioma(acceptLanguage), codEstado, fechaDesde, fechaHasta);
+                                            @RequestBody ReservaCriteria criteria) {
+        return reservaService.getReservasCliente(Integer.parseInt(jwt.getSubject()), IdiomaUtils.codIdioma(acceptLanguage), criteria);
     }
 }

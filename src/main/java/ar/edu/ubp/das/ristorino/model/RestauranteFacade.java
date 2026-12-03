@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.model;
 
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public interface RestauranteFacade {
     List<SucursalExterna> obtenerSucursales();
 
     // Req 37: disponibilidad en tiempo real (codZona null = todas las zonas)
-    List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, String fecha, int cantAdultos, int cantMenores, Integer codZona);
+    List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria);
 
     // Req 38: registra la reserva en el sistema del restaurante
     ReservaExternaResponse registrarReserva(ReservaExternaRequest reserva);

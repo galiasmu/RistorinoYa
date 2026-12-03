@@ -828,10 +828,24 @@
         {
           "name": "Req 14/37 - Disponibilidad Perukai (SOAP)",
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad?fecha={{fechaReserva}}&adultos=2&menores=0"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaReserva}}\",\n  \"cantAdultos\": 2,\n  \"cantMenores\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "description": "Lugares libres por zona y turno en la sucursal 1 de Perukai para dentro de 7 días, para 2 adultos. **Se le pregunta a Perukai en el momento, por SOAP.**\n\n**Esperado:** 200 con una fila por zona y turno (`lugaresLibres`, `disponible`)."
           },
@@ -850,10 +864,24 @@
         {
           "name": "Req 14/37 - Disponibilidad Perukai, solo Salón (SOAP)",
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad?fecha={{fechaReserva}}&adultos=2&menores=1&codZona=1"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaReserva}}\",\n  \"cantAdultos\": 2,\n  \"cantMenores\": 1,\n  \"codZona\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "description": "Lo mismo, pero solo la zona 1 (Salón) y con un menor: los turnos que no aceptan menores vuelven con `disponible: false`.\n\n**Esperado:** 200."
           },
@@ -872,10 +900,24 @@
         {
           "name": "Req 14/37 - Disponibilidad La Bella Pizza (REST)",
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/1/sucursales/1/disponibilidad?fecha={{fechaReserva}}&adultos=4&menores=2"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/1/sucursales/1/disponibilidad"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaReserva}}\",\n  \"cantAdultos\": 4,\n  \"cantMenores\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "description": "Disponibilidad en La Bella Pizza para 4 adultos y 2 menores. **Se le pregunta al restaurante en el momento, por REST.** Comparalo con el de Perukai: el portal responde igual sin importar el protocolo.\n\n**Esperado:** 200."
           },
@@ -1050,7 +1092,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/contenidos?nroRestaurante=2"
+              "raw": "{{baseUrl}}/api/v1/contenidos/restaurante/2"
             },
             "description": "Promociones de un solo restaurante, en inglés. Si no hay versión en inglés, se muestran en español.\n\n**Esperado:** 200."
           },
@@ -1322,10 +1364,24 @@
         {
           "name": "Req 16 - Mis reservas",
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas"
+              "raw": "{{baseUrl}}/api/v1/reservas/cliente"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codEstado\": null,\n  \"fechaDesde\": null,\n  \"fechaHasta\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "description": "Reservas del cliente logueado (las dos confirmadas antes).\n\n**Esperado:** 200."
           },
@@ -1344,15 +1400,28 @@
         {
           "name": "Req 16 - Mis reservas pendientes, desde hoy (en)",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
               {
                 "key": "Accept-Language",
                 "value": "en"
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas?codEstado=1&fechaDesde={{hoy}}"
+              "raw": "{{baseUrl}}/api/v1/reservas/cliente"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codEstado\": 1,\n  \"fechaDesde\": \"{{hoy}}\",\n  \"fechaHasta\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "description": "Las mismas, filtradas por estado 1 (Pendiente) y desde hoy, con los textos en inglés.\n\n**Esperado:** 200."
           },

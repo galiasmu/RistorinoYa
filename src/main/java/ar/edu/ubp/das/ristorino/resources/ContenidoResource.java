@@ -23,10 +23,15 @@ public class ContenidoResource {
         this.contenidoService = contenidoService;
     }
 
-    // Req 12: contenidos promocionales vigentes (portada, o los de un restaurante)
+    // Req 12: contenidos promocionales vigentes de la portada
     @GetMapping
+    public List<Contenido> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage) {
+        return contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), null);
+    }
+
+    @GetMapping("/restaurante/{nroRestaurante}")
     public List<Contenido> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
-                                                 @RequestParam(required = false) Integer nroRestaurante) {
+                                                 @PathVariable int nroRestaurante) {
         return contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), nroRestaurante);
     }
 

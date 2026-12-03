@@ -7,10 +7,12 @@ import ar.edu.ubp.das.ristorino.repositories.CatalogoRepository;
 import ar.edu.ubp.das.ristorino.services.CatalogoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class CatalogoServiceImpl implements CatalogoService {
 
     @Autowired

@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.resources;
 
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
@@ -40,16 +41,13 @@ public class RestauranteResource {
     }
 
     // Req 14/37: grilla de disponibilidad, consultada en tiempo real al restaurante (no requiere login)
-    @GetMapping("/{nroRestaurante}/sucursales/{nroSucursal}/disponibilidad")
+    @PostMapping("/{nroRestaurante}/sucursales/{nroSucursal}/disponibilidad")
     public ResponseEntity<?> consultarDisponibilidad(@PathVariable int nroRestaurante,
                                                      @PathVariable int nroSucursal,
-                                                     @RequestParam String fecha,
-                                                     @RequestParam int adultos,
-                                                     @RequestParam(defaultValue = "0") int menores,
-                                                     @RequestParam(required = false) Integer codZona) {
+                                                     @RequestBody DisponibilidadCriteria criteria) {
         try {
             List<DisponibilidadExterna> disponibilidad =
-                    restauranteService.consultarDisponibilidad(nroRestaurante, nroSucursal, fecha, adultos, menores, codZona);
+                    restauranteService.consultarDisponibilidad(nroRestaurante, nroSucursal, criteria);
             return ResponseEntity.ok(disponibilidad);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body("Error consultando al restaurante: " + e.getMessage());

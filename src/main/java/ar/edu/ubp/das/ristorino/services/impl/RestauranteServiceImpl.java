@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.services.impl;
 
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
@@ -11,9 +12,11 @@ import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@Transactional
 public class RestauranteServiceImpl implements RestauranteService {
 
     private final RestauranteFacadeFactory restauranteFacadeFactory;
@@ -41,8 +44,8 @@ public class RestauranteServiceImpl implements RestauranteService {
 
     // Req 14/37: se consulta en tiempo real al sistema del restaurante
     @Override
-    public List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, String fecha, int cantAdultos, int cantMenores, Integer codZona) {
-        return obtenerFacade(nroRestaurante).consultarDisponibilidad(nroSucursal, fecha, cantAdultos, cantMenores, codZona);
+    public List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, DisponibilidadCriteria criteria) {
+        return obtenerFacade(nroRestaurante).consultarDisponibilidad(nroSucursal, criteria);
     }
 
     // Req 45: trae las sucursales del restaurante y las guarda en la BD del portal

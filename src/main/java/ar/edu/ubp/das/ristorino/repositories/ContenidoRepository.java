@@ -6,11 +6,11 @@ import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ContenidoExterno;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Types;
 import java.util.List;
 import java.util.Map;
 
@@ -88,16 +88,12 @@ public class ContenidoRepository {
                 .addValue("nro_restaurante", nroRestaurante)
                 .addValue("nro_idioma", nroIdioma)
                 .addValue("nro_contenido", nroContenido)
-                .addValue("nro_cliente", nroCliente);
+                .addValue("nro_cliente", nroCliente)
+                .addValue("nro_click", null, Types.INTEGER); //OUTPUT
 
-        List<Map> result = simpleJdbcCallFactory.executeQuery(
-                procedureName,
-                schemaName,
-                params,
-                "resultSet",
-                new ColumnMapRowMapper());
+        Map<String, Object> out = simpleJdbcCallFactory.executeWithOutputs(procedureName, schemaName, params);
 
-        return result.isEmpty() ? null : (Integer) result.get(0).get("nro_click");
+        return (Integer) out.get("nro_click");
     }
 
     public List<ClickPendiente> getClicksPendientes(int nroRestaurante) {

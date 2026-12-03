@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.services;
 
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
@@ -15,7 +16,7 @@ public interface RestauranteService {
 
     List<Sucursal> getSucursales(int nroRestaurante, String codIdioma);
 
-    List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, String fecha, int cantAdultos, int cantMenores, Integer codZona);
+    List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, DisponibilidadCriteria criteria);
 
     // Req 45: devuelve cuántas sucursales se guardaron
     int actualizarSucursales(int nroRestaurante);

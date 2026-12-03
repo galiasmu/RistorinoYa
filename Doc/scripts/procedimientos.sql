@@ -428,7 +428,8 @@ CREATE OR ALTER PROCEDURE dbo.ins_click_contenido
     @nro_restaurante  INT,
     @nro_idioma       INT,
     @nro_contenido    INT,
-    @nro_cliente      INT = NULL
+    @nro_cliente      INT = NULL,
+    @nro_click        INT OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -438,7 +439,7 @@ BEGIN
     FROM dbo.contenidos_restaurantes c
     WHERE c.nro_restaurante = @nro_restaurante AND c.nro_idioma = @nro_idioma AND c.nro_contenido = @nro_contenido;
 
-    SELECT CAST(SCOPE_IDENTITY() AS INT) AS nro_click;
+    SET @nro_click = SCOPE_IDENTITY();
 END;
 GO
 
@@ -633,7 +634,8 @@ CREATE OR ALTER PROCEDURE dbo.ins_reserva_restaurante
     @cant_adultos          INT,
     @cant_menores          INT,
     @costo_reserva         DECIMAL(12,2),
-    @cod_reserva_sucursal  VARCHAR(20)
+    @cod_reserva_sucursal  VARCHAR(20),
+    @nro_reserva           INT OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -645,7 +647,7 @@ BEGIN
             @hora_reserva, @cant_adultos, COALESCE(@cant_menores, 0), 1, @costo_reserva,
             @cod_reserva_sucursal);
 
-    SELECT CAST(SCOPE_IDENTITY() AS INT) AS nro_reserva;
+    SET @nro_reserva = SCOPE_IDENTITY();
 END;
 GO
 

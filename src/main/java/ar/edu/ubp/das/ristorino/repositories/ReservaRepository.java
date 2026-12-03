@@ -2,10 +2,10 @@ package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.Costo;
 import ar.edu.ubp.das.ristorino.beans.ReservaCliente;
+import ar.edu.ubp.das.ristorino.beans.ReservaCriteria;
 import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Repository;
@@ -13,6 +13,7 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Time;
+import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -56,28 +57,24 @@ public class ReservaRepository {
                 .addValue("cant_adultos", reserva.getCantAdultos())
                 .addValue("cant_menores", reserva.getCantMenores())
                 .addValue("costo_reserva", costoReserva)
-                .addValue("cod_reserva_sucursal", codReservaSucursal);
+                .addValue("cod_reserva_sucursal", codReservaSucursal)
+                .addValue("nro_reserva", null, Types.INTEGER); //OUTPUT
 
-        List<Map> result = simpleJdbcCallFactory.executeQuery(
-                procedureName,
-                schemaName,
-                params,
-                "resultSet",
-                new ColumnMapRowMapper());
+        Map<String, Object> out = simpleJdbcCallFactory.executeWithOutputs(procedureName, schemaName, params);
 
-        return result.isEmpty() ? null : (Integer) result.get(0).get("nro_reserva");
+        return (Integer) out.get("nro_reserva");
     }
 
-    public List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, Integer codEstado, String fechaDesde, String fechaHasta) {
+    public List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, ReservaCriteria criteria) {
         String procedureName = "get_reservas_cliente";
         String schemaName = "dbo";
 
         SqlParameterSource params = new MapSqlParameterSource()
                 .addValue("nro_cliente", nroCliente)
                 .addValue("cod_idioma", codIdioma)
-                .addValue("cod_estado", codEstado)
-                .addValue("fecha_desde", fechaDesde == null ? null : Date.valueOf(LocalDate.parse(fechaDesde)))
-                .addValue("fecha_hasta", fechaHasta == null ? null : Date.valueOf(LocalDate.parse(fechaHasta)));
+                .addValue("cod_estado", criteria.getCodEstado())
+                .addValue("fecha_desde", criteria.getFechaDesde() == null ? null : Date.valueOf(LocalDate.parse(criteria.getFechaDesde())))
+                .addValue("fecha_hasta", criteria.getFechaHasta() == null ? null : Date.valueOf(LocalDate.parse(criteria.getFechaHasta())));
 
         return simpleJdbcCallFactory.executeQuery(
                 procedureName,

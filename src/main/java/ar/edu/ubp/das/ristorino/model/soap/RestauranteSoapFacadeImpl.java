@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.model.soap;
 
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
 import ar.edu.ubp.das.ristorino.components.SOAPClientFactory;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
@@ -43,15 +44,15 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
     }
 
     @Override
-    public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, String fecha, int cantAdultos, int cantMenores, Integer codZona) {
+    public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria) {
         // El orden de los parámetros respeta la secuencia del XSD del servicio
         Map<String, Object> params = new LinkedHashMap<>();
         params.put("nroSucursal", nroSucursal);
-        params.put("fecha", fecha);
-        params.put("cantAdultos", cantAdultos);
-        params.put("cantMenores", cantMenores);
-        if (codZona != null) {
-            params.put("codZona", codZona);
+        params.put("fecha", criteria.getFecha());
+        params.put("cantAdultos", criteria.getCantAdultos());
+        params.put("cantMenores", criteria.getCantMenores());
+        if (criteria.getCodZona() != null) {
+            params.put("codZona", criteria.getCodZona());
         }
         return clienteParaOperacion("consultarDisponibilidad")
                 .callServiceForList(DisponibilidadExterna.class, "consultarDisponibilidadResponse", params);

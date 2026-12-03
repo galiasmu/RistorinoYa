@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.model.rest;
 
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
 import ar.edu.ubp.das.ristorino.components.RestClientFactory;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
@@ -45,17 +46,11 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     }
 
     @Override
-    public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, String fecha, int cantAdultos, int cantMenores, Integer codZona) {
-        Httpful restClient = nuevoCliente()
+    public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria) {
+        return List.of(nuevoCliente()
                 .path("/sucursales/" + nroSucursal + "/disponibilidad")
-                .addQueryParam("fecha", fecha)
-                .addQueryParam("adultos", String.valueOf(cantAdultos))
-                .addQueryParam("menores", String.valueOf(cantMenores))
-                .method("GET");
-        if (codZona != null) {
-            restClient.addQueryParam("codZona", String.valueOf(codZona));
-        }
-        return List.of(restClient.execute(DisponibilidadExterna[].class));
+                .post(criteria)
+                .execute(DisponibilidadExterna[].class));
     }
 
     @Override

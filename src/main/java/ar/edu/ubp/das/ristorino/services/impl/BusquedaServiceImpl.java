@@ -8,10 +8,12 @@ import ar.edu.ubp.das.ristorino.repositories.CatalogoRepository;
 import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.BusquedaService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class BusquedaServiceImpl implements BusquedaService {
 
     private final RestauranteRepository restauranteRepository;
