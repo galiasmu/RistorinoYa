@@ -8,6 +8,7 @@ import ar.edu.ubp.das.ristorino.components.RestClientFactory;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import jakarta.ws.rs.HttpMethod;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -60,6 +61,7 @@ public class MotorIARestFacadeImpl implements MotorIAFacade {
 
         JsonObject respuesta = restClientFactory.createRestClient(apiUrl)
                 .path("/chat")
+                .method(HttpMethod.POST)
                 .post(pedido)
                 .execute(JsonObject.class);
 
@@ -95,6 +97,7 @@ public class MotorIARestFacadeImpl implements MotorIAFacade {
 
         JsonObject respuesta = restClientFactory.createRestClient(apiUrl)
                 .path("/chat")
+                .method(HttpMethod.POST)
                 .post(pedido)
                 .execute(JsonObject.class);
 

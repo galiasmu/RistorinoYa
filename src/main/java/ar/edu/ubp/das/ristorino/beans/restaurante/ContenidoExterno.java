@@ -6,8 +6,8 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import java.math.BigDecimal;
 
 // Respuesta de obtenerContenidos (Req 46).
-// El elemento XML <Contenido> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
-@XmlRootElement(name = "Contenido")
+// El elemento XML <ContenidosResponse> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
+@XmlRootElement(name = "ContenidosResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ContenidoExterno {
     private int nroContenido;

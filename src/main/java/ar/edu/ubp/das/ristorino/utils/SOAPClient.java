@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.utils;
 
+import com.google.gson.Gson;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.MarshalException;
 import jakarta.xml.bind.Marshaller;
@@ -234,24 +235,37 @@ public class SOAPClient {
         private String username;
         private String password;
 
-        public SOAPClientBuilder wsdlUrl(String wsdlUrl) {
-            this.wsdlUrl = wsdlUrl;
-            return this;
+        private static class SoapConfig {
+            private String wsdlUrl;
+            private String namespace;
+            private String serviceName;
+            private String portName;
+            private String username;
+            private String password;
+
+            public String getWsdlUrl() { return wsdlUrl; }
+            public String getNamespace() { return namespace; }
+            public String getServiceName() { return serviceName; }
+            public String getPortName() { return portName; }
+            public String getUsername() { return username; }
+            public String getPassword() { return password; }
         }
 
-        public SOAPClientBuilder namespace(String namespace) {
-            this.namespace = namespace;
-            return this;
-        }
+        private SOAPClientBuilder() {}
 
-        public SOAPClientBuilder serviceName(String serviceName) {
-            this.serviceName = serviceName;
-            return this;
-        }
+        public static SOAPClientBuilder fromConfig(String jsonConfigString) {
+            Gson gson = new Gson();
+            SoapConfig config = gson.fromJson(jsonConfigString, SoapConfig.class);
 
-        public SOAPClientBuilder portName(String portName) {
-            this.portName = portName;
-            return this;
+            SOAPClientBuilder builder = new SOAPClientBuilder();
+            builder.wsdlUrl = config.getWsdlUrl();
+            builder.namespace = config.getNamespace();
+            builder.serviceName = config.getServiceName();
+            builder.portName = config.getPortName();
+            builder.username = config.getUsername();
+            builder.password = config.getPassword();
+
+            return builder;
         }
 
         public SOAPClientBuilder operationName(String operationName) {
@@ -261,16 +275,6 @@ public class SOAPClient {
 
         public SOAPClientBuilder soapAction(String soapAction) {
             this.soapAction = soapAction;
-            return this;
-        }
-
-        public SOAPClientBuilder username(String username) {
-            this.username = username;
-            return this;
-        }
-
-        public SOAPClientBuilder password(String password) {
-            this.password = password;
             return this;
         }
 

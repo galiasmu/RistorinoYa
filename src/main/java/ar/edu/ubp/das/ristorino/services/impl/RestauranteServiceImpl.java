@@ -2,15 +2,16 @@ package ar.edu.ubp.das.ristorino.services.impl;
 
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.beans.restaurante.SucursalExterna;
 import ar.edu.ubp.das.ristorino.components.RestauranteFacadeFactory;
-import ar.edu.ubp.das.ristorino.model.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -19,13 +20,11 @@ import java.util.List;
 @Transactional
 public class RestauranteServiceImpl implements RestauranteService {
 
-    private final RestauranteFacadeFactory restauranteFacadeFactory;
-    private final RestauranteRepository restauranteRepository;
+    @Autowired
+    private RestauranteFacadeFactory restauranteFacadeFactory;
 
-    public RestauranteServiceImpl(RestauranteFacadeFactory restauranteFacadeFactory, RestauranteRepository restauranteRepository) {
-        this.restauranteFacadeFactory = restauranteFacadeFactory;
-        this.restauranteRepository = restauranteRepository;
-    }
+    @Autowired
+    private RestauranteRepository restauranteRepository;
 
     @Override
     public List<Restaurante> getRestaurantes() {

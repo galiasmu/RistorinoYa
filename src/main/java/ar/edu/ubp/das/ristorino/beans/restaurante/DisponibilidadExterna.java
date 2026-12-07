@@ -5,8 +5,8 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
 // Respuesta de consultarDisponibilidad (Req 37).
-// El elemento XML <Disponibilidad> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
-@XmlRootElement(name = "Disponibilidad")
+// El elemento XML <DisponibilidadesResponse> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
+@XmlRootElement(name = "DisponibilidadesResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DisponibilidadExterna {
     private int nroSucursal;

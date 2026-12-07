@@ -1,5 +1,8 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement(name = "criteria")
 public class DisponibilidadCriteria {
     private String fecha;
     private int cantAdultos;

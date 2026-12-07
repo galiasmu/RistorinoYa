@@ -5,8 +5,8 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
 // Respuesta de registrarClickContenido. estado: REGISTRADO | RECHAZADO.
-// El elemento XML <Click> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
-@XmlRootElement(name = "Click")
+// El elemento XML <ClicResponse> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
+@XmlRootElement(name = "ClicResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ClickExternoResponse {
     private Integer nroClick;

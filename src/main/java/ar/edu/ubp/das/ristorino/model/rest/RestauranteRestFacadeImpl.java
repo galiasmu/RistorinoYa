@@ -1,22 +1,24 @@
 package ar.edu.ubp.das.ristorino.model.rest;
 
-import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
+import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
 import ar.edu.ubp.das.ristorino.components.RestClientFactory;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.utils.Httpful;
-import ar.edu.ubp.das.ristorino.model.restauranteConfig.RestConfig;
+import com.google.gson.reflect.TypeToken;
+import jakarta.ws.rs.HttpMethod;
 
 import java.util.List;
 
 public class RestauranteRestFacadeImpl implements RestauranteFacade {
 
     private final RestClientFactory restClientFactory;
-    private final RestConfig config;
+    private final RestauranteConfig config;
     private final Restaurante restaurante;
 
-    public RestauranteRestFacadeImpl(RestClientFactory restClientFactory, RestConfig config, Restaurante restaurante) {
+    public RestauranteRestFacadeImpl(RestClientFactory restClientFactory, RestauranteConfig config, Restaurante restaurante) {
         this.restClientFactory = restClientFactory;
         this.config = config;
         this.restaurante = restaurante;
@@ -26,17 +28,17 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     public RestauranteExterno obtenerRestaurante() {
         return nuevoCliente()
                 .path("/restaurante")
-                .method("GET")
+                .method(HttpMethod.GET)
                 .execute(RestauranteExterno.class);
     }
 
     @Override
     public List<SucursalExterna> obtenerSucursales() {
         try {
-            List<SucursalExterna> sucursales = List.of(nuevoCliente()
+            List<SucursalExterna> sucursales = nuevoCliente()
                     .path("/sucursales")
-                    .method("GET")
-                    .execute(SucursalExterna[].class));
+                    .method(HttpMethod.GET)
+                    .execute(new TypeToken<List<SucursalExterna>>() {}.getType());
 
             System.out.println("Sucursales recibidas de " + restaurante.getRazonSocial() + ": " + sucursales.size());
             return sucursales;
@@ -47,16 +49,18 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
 
     @Override
     public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria) {
-        return List.of(nuevoCliente()
+        return nuevoCliente()
                 .path("/sucursales/" + nroSucursal + "/disponibilidad")
+                .method(HttpMethod.POST)
                 .post(criteria)
-                .execute(DisponibilidadExterna[].class));
+                .execute(new TypeToken<List<DisponibilidadExterna>>() {}.getType());
     }
 
     @Override
     public ReservaExternaResponse registrarReserva(ReservaExternaRequest reserva) {
         return nuevoCliente()
                 .path("/reservas")
+                .method(HttpMethod.POST)
                 .post(reserva)
                 .execute(ReservaExternaResponse.class);
     }
@@ -64,10 +68,10 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     @Override
     public List<ContenidoExterno> obtenerContenidos() {
         try {
-            List<ContenidoExterno> contenidos = List.of(nuevoCliente()
+            List<ContenidoExterno> contenidos = nuevoCliente()
                     .path("/contenidos")
-                    .method("GET")
-                    .execute(ContenidoExterno[].class));
+                    .method(HttpMethod.GET)
+                    .execute(new TypeToken<List<ContenidoExterno>>() {}.getType());
 
             System.out.println("Contenidos recibidos de " + restaurante.getRazonSocial() + ": " + contenidos.size());
             return contenidos;
@@ -80,6 +84,7 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     public ClickExternoResponse notificarClick(ClickExternoRequest click) {
         return nuevoCliente()
                 .path("/contenidos/clics")
+                .method(HttpMethod.POST)
                 .post(click)
                 .execute(ClickExternoResponse.class);
     }

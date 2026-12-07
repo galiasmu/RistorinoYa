@@ -1,21 +1,28 @@
 package ar.edu.ubp.das.ristorino.components;
 
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.utils.SOAPClient;
+import com.google.gson.Gson;
 import org.springframework.stereotype.Component;
 
-// Crea el cliente SOAP dinámico de la cátedra (SOAPClient con JAX-WS Dispatch + WS-Security UsernameToken)
+import java.util.HashMap;
+import java.util.Map;
+
 @Component
 public class SOAPClientFactory {
-    public SOAPClient createSOAPClient(String wsdlUrl, String namespace, String serviceName, String portName,
-                                       String operationName, String username, String password) {
-        return new SOAPClient.SOAPClientBuilder()
-                .wsdlUrl(wsdlUrl)
-                .namespace(namespace)
-                .serviceName(serviceName)
-                .portName(portName)
+
+    public SOAPClient createSOAPClient(RestauranteConfig config, String operationName) {
+        Map<String, String> soapConfig = new HashMap<>();
+        soapConfig.put("wsdlUrl", config.getUrlServicio());
+        soapConfig.put("namespace", config.getNamespace());
+        soapConfig.put("serviceName", config.getServiceName());
+        soapConfig.put("portName", config.getPortName());
+        soapConfig.put("username", config.getUsername());
+        soapConfig.put("password", config.getPassword());
+
+        return SOAPClient.SOAPClientBuilder
+                .fromConfig(new Gson().toJson(soapConfig))
                 .operationName(operationName)
-                .username(username)
-                .password(password)
                 .build();
     }
 }

@@ -2,12 +2,11 @@ package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.SucursalExterna;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
-import ar.edu.ubp.das.ristorino.model.RestauranteConfig;
-import ar.edu.ubp.das.ristorino.model.mappers.CustomRowMapper;
 import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -60,14 +59,12 @@ public class RestauranteRepository {
         SqlParameterSource params = new MapSqlParameterSource()
                 .addValue("nro_restaurante", nroRestaurante);
 
-        // Ejecuta el procedimiento almacenado y mapea a RestConfig o SoapConfig según tipo_servicio
         List<RestauranteConfig> result = simpleJdbcCallFactory.executeQuery(
                 procedureName,
                 schemaName,
                 params,
                 "resultSet",
-                new CustomRowMapper<>(RestauranteConfig.class)
-        );
+                RestauranteConfig.class);
 
         return result.isEmpty() ? Optional.empty() : Optional.of(result.get(0));
     }

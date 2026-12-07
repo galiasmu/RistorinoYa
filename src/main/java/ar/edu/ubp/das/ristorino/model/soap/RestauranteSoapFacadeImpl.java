@@ -1,24 +1,24 @@
 package ar.edu.ubp.das.ristorino.model.soap;
 
-import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
+import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
 import ar.edu.ubp.das.ristorino.components.SOAPClientFactory;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
-import ar.edu.ubp.das.ristorino.model.restauranteConfig.SoapConfig;
 import ar.edu.ubp.das.ristorino.utils.SOAPClient;
 
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class RestauranteSoapFacadeImpl implements RestauranteFacade {
 
     private final SOAPClientFactory soapClientFactory;
-    private final SoapConfig config;
+    private final RestauranteConfig config;
     private final Restaurante restaurante;
 
-    public RestauranteSoapFacadeImpl(SOAPClientFactory soapClientFactory, SoapConfig config, Restaurante restaurante) {
+    public RestauranteSoapFacadeImpl(SOAPClientFactory soapClientFactory, RestauranteConfig config, Restaurante restaurante) {
         this.soapClientFactory = soapClientFactory;
         this.config = config;
         this.restaurante = restaurante;
@@ -45,23 +45,16 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
 
     @Override
     public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria) {
-        // El orden de los parámetros respeta la secuencia del XSD del servicio
-        Map<String, Object> params = new LinkedHashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("nroSucursal", nroSucursal);
-        params.put("fecha", criteria.getFecha());
-        params.put("cantAdultos", criteria.getCantAdultos());
-        params.put("cantMenores", criteria.getCantMenores());
-        if (criteria.getCodZona() != null) {
-            params.put("codZona", criteria.getCodZona());
-        }
+        params.put("criteria", criteria);
         return clienteParaOperacion("consultarDisponibilidad")
                 .callServiceForList(DisponibilidadExterna.class, "consultarDisponibilidadResponse", params);
     }
 
     @Override
     public ReservaExternaResponse registrarReserva(ReservaExternaRequest reserva) {
-        // Los parámetros complejos se serializan con JAXB (<reserva>...</reserva>)
-        Map<String, Object> params = new LinkedHashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("reserva", reserva);
         return clienteParaOperacion("registrarReserva")
                 .callServiceForObject(ReservaExternaResponse.class, "registrarReservaResponse", params);
@@ -82,7 +75,7 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
 
     @Override
     public ClickExternoResponse notificarClick(ClickExternoRequest click) {
-        Map<String, Object> params = new LinkedHashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("clic", click);
         return clienteParaOperacion("registrarClickContenido")
                 .callServiceForObject(ClickExternoResponse.class, "registrarClickContenidoResponse", params);
@@ -90,7 +83,6 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
 
     // En los servicios de los restaurantes el elemento raíz del request es <operacion>Request
     private SOAPClient clienteParaOperacion(String operacion) {
-        return soapClientFactory.createSOAPClient(config.getUrlServicio(), config.getNamespace(), config.getServiceName(),
-                config.getPortName(), operacion + "Request", config.getUsername(), config.getPassword());
+        return soapClientFactory.createSOAPClient(config, operacion + "Request");
     }
 }

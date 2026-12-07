@@ -1,36 +1,33 @@
 package ar.edu.ubp.das.ristorino.components;
 
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
-import ar.edu.ubp.das.ristorino.model.RestauranteConfig;
+import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.model.rest.RestauranteRestFacadeImpl;
-import ar.edu.ubp.das.ristorino.model.restauranteConfig.RestConfig;
-import ar.edu.ubp.das.ristorino.model.restauranteConfig.SoapConfig;
 import ar.edu.ubp.das.ristorino.model.soap.RestauranteSoapFacadeImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.MENSAJE_ERROR_CONFIGURACION_SERVICIO;
+import static ar.edu.ubp.das.ristorino.utils.Constantes.REST;
+import static ar.edu.ubp.das.ristorino.utils.Constantes.SOAP;
 
-// Crea la facade de un restaurante según su configuración.
-// CustomRowMapper ya armó un RestConfig o un SoapConfig a partir de tipo_servicio,
-// así que alcanza con mirar de qué tipo es la configuración.
+// Crea la facade de un restaurante según el tipo_servicio de configuracion_restaurantes
 @Component
 public class RestauranteFacadeFactory {
 
-    private final RestClientFactory restClientFactory;
-    private final SOAPClientFactory soapClientFactory;
+    @Autowired
+    private RestClientFactory restClientFactory;
 
-    public RestauranteFacadeFactory(RestClientFactory restClientFactory, SOAPClientFactory soapClientFactory) {
-        this.restClientFactory = restClientFactory;
-        this.soapClientFactory = soapClientFactory;
-    }
+    @Autowired
+    private SOAPClientFactory soapClientFactory;
 
     public RestauranteFacade createFacade(RestauranteConfig config, Restaurante restaurante) {
-        if (config instanceof RestConfig restConfig) {
-            return new RestauranteRestFacadeImpl(restClientFactory, restConfig, restaurante);
+        if (REST.equalsIgnoreCase(config.getTipoServicio())) {
+            return new RestauranteRestFacadeImpl(restClientFactory, config, restaurante);
         }
-        if (config instanceof SoapConfig soapConfig) {
-            return new RestauranteSoapFacadeImpl(soapClientFactory, soapConfig, restaurante);
+        if (SOAP.equalsIgnoreCase(config.getTipoServicio())) {
+            return new RestauranteSoapFacadeImpl(soapClientFactory, config, restaurante);
         }
         throw new IllegalArgumentException(MENSAJE_ERROR_CONFIGURACION_SERVICIO + "el restaurante " + restaurante.getNroRestaurante());
     }

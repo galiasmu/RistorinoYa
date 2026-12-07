@@ -6,8 +6,8 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import java.math.BigDecimal;
 
 // Respuesta de registrarReserva. estado: CONFIRMADA | RECHAZADA.
-// El elemento XML <Reserva> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
-@XmlRootElement(name = "Reserva")
+// El elemento XML <ReservaResponse> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
+@XmlRootElement(name = "ReservaResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ReservaExternaResponse {
     private String codReserva;

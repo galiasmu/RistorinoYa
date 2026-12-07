@@ -5,8 +5,8 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
 // Respuesta de obtenerSucursales (Req 45). turnos, zonas, tiposComidas, especialidades y estilos son JSON.
-// El elemento XML <Sucursal> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
-@XmlRootElement(name = "Sucursal")
+// El elemento XML <SucursalesResponse> y los nombres de los campos coinciden con el contrato del servicio del restaurante.
+@XmlRootElement(name = "SucursalesResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class SucursalExterna {
     private int nroSucursal;
