@@ -140,7 +140,7 @@ Está en la base, en `configuracion_restaurantes` + `atributos`, tal como define
 | Atributo | REST | SOAP |
 |---|---|---|
 | `TIPO_SERVICIO` | `REST` | `SOAP` |
-| `URL_SERVICIO` | `http://localhost:8081/api/v1` | `http://localhost:8082/services/perukai.wsdl` |
+| `URL_SERVICIO` | `http://localhost:8081/api/v1` | `http://localhost:8082/services/perukai?wsdl` |
 | `TOKEN` (JWT Bearer) / `USUARIO` + `PASSWORD` (WS-Security) | token generado con la clave del restaurante | `usr_admin` / `pwd_admin` |
 | `NAMESPACE`, `SERVICE_NAME`, `PORT_NAME` | — | datos del WSDL |
 

@@ -38,7 +38,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "1",
+                "actualizar-sucursales"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -63,7 +74,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "2",
+                "actualizar-sucursales"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -88,7 +110,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "3",
+                "actualizar-sucursales"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -113,7 +146,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "4",
+                "actualizar-sucursales"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -138,7 +182,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "1",
+                "actualizar-contenidos"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -163,7 +218,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "2",
+                "actualizar-contenidos"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -188,7 +254,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "3",
+                "actualizar-contenidos"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -213,7 +290,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "4",
+                "actualizar-contenidos"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -238,7 +326,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-restaurante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "1",
+                "actualizar-restaurante"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -263,7 +362,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-restaurante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "2",
+                "actualizar-restaurante"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -288,7 +398,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-restaurante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "3",
+                "actualizar-restaurante"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -313,7 +434,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-restaurante",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "4",
+                "actualizar-restaurante"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -338,7 +470,17 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/generar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/generar-contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "generar-contenidos"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -374,7 +516,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/registro"
+              "raw": "{{baseUrl}}/api/v1/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "registro"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -424,7 +575,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/registro"
+              "raw": "{{baseUrl}}/api/v1/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "registro"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -463,7 +623,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/login"
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -502,7 +671,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/login"
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -537,7 +715,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/clientes/me"
+              "raw": "{{baseUrl}}/api/v1/clientes/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me"
+              ]
             },
             "description": "Datos del cliente dueño del token (sin la clave). Ruta protegida por `AuthInterceptor`.\n\n**Esperado:** 200."
           },
@@ -559,7 +746,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/clientes/me"
+              "raw": "{{baseUrl}}/api/v1/clientes/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -590,7 +786,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/catalogo/preferencias"
+              "raw": "{{baseUrl}}/api/v1/catalogo/preferencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogo",
+                "preferencias"
+              ]
             },
             "description": "Categorías (tipo de cocina, especialidades, estilo, nivel de precio) y sus valores, en español. Se usan en el registro y en los filtros de búsqueda: `codCategoria` + `nroValorDominio` identifican cada valor.\n\n**Esperado:** 200."
           },
@@ -617,7 +822,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/catalogo/preferencias"
+              "raw": "{{baseUrl}}/api/v1/catalogo/preferencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogo",
+                "preferencias"
+              ]
             },
             "description": "Lo mismo que el anterior, con `Accept-Language: en`: los textos vuelven en inglés.\n\n**Esperado:** 200."
           },
@@ -639,7 +853,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/catalogo/localidades"
+              "raw": "{{baseUrl}}/api/v1/catalogo/localidades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogo",
+                "localidades"
+              ]
             },
             "description": "Localidades para el formulario de registro (`nroLocalidad`).\n\n**Esperado:** 200."
           },
@@ -661,7 +884,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/catalogo/estados-reservas"
+              "raw": "{{baseUrl}}/api/v1/catalogo/estados-reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogo",
+                "estados-reservas"
+              ]
             },
             "description": "Estados de reserva para filtrar \"mis reservas\" (`codEstado`).\n\n**Esperado:** 200."
           },
@@ -688,7 +920,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/catalogo/estados-reservas"
+              "raw": "{{baseUrl}}/api/v1/catalogo/estados-reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "catalogo",
+                "estados-reservas"
+              ]
             },
             "description": "Lo mismo, en inglés.\n\n**Esperado:** 200."
           },
@@ -716,7 +957,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes"
+              "raw": "{{baseUrl}}/api/v1/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes"
+              ]
             },
             "description": "Los restaurantes integrados al portal.\n\n**Esperado:** 200 con los 4 restaurantes."
           },
@@ -738,7 +987,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "2"
+              ]
             },
             "description": "Un restaurante por número.\n\n**Esperado:** 200."
           },
@@ -760,7 +1018,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/99"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "99"
+              ]
             },
             "description": "Un número que no existe.\n\n**Esperado:** 404."
           },
@@ -782,7 +1049,17 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "2",
+                "sucursales"
+              ]
             },
             "description": "Sucursales de Perukai con sus zonas, turnos y preferencias. Sale de la base del portal, así que necesita la carpeta 0. `zonas` y `preferencias` vienen como texto JSON (el frontend usa `JSON.parse`).\n\n**Esperado:** 200 con 2 sucursales."
           },
@@ -809,7 +1086,17 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "2",
+                "sucursales"
+              ]
             },
             "description": "Lo mismo en inglés: cambian los nombres de las zonas y de las preferencias.\n\n**Esperado:** 200."
           },
@@ -836,7 +1123,19 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "2",
+                "sucursales",
+                "1",
+                "disponibilidad"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -872,7 +1171,19 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/2/sucursales/1/disponibilidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "2",
+                "sucursales",
+                "1",
+                "disponibilidad"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -908,7 +1219,19 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/restaurantes/1/sucursales/1/disponibilidad"
+              "raw": "{{baseUrl}}/api/v1/restaurantes/1/sucursales/1/disponibilidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurantes",
+                "1",
+                "sucursales",
+                "1",
+                "disponibilidad"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -950,7 +1273,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/busqueda/filtros"
+              "raw": "{{baseUrl}}/api/v1/busqueda/filtros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "busqueda",
+                "filtros"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -986,7 +1318,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/busqueda/filtros"
+              "raw": "{{baseUrl}}/api/v1/busqueda/filtros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "busqueda",
+                "filtros"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1022,7 +1363,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/busqueda/lenguaje-natural"
+              "raw": "{{baseUrl}}/api/v1/busqueda/lenguaje-natural",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "busqueda",
+                "lenguaje-natural"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1059,7 +1409,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/contenidos"
+              "raw": "{{baseUrl}}/api/v1/contenidos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contenidos"
+              ]
             },
             "description": "Promociones vigentes de todos los restaurantes, para la portada. Guarda el restaurante, idioma y número del primer contenido en las variables `click*`, que usan los requests de clics.\n\n**Esperado:** 200. Si viene vacío, falta correr la carpeta 0."
           },
@@ -1092,7 +1450,17 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/contenidos/restaurante/2"
+              "raw": "{{baseUrl}}/api/v1/contenidos/restaurante/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contenidos",
+                "restaurante",
+                "2"
+              ]
             },
             "description": "Promociones de un solo restaurante, en inglés. Si no hay versión en inglés, se muestran en español.\n\n**Esperado:** 200."
           },
@@ -1119,7 +1487,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/contenidos/clicks"
+              "raw": "{{baseUrl}}/api/v1/contenidos/clicks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contenidos",
+                "clicks"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1155,7 +1532,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/contenidos/clicks"
+              "raw": "{{baseUrl}}/api/v1/contenidos/clicks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "contenidos",
+                "clicks"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1189,7 +1575,18 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/{{clickRestaurante}}/notificar-clicks"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/{{clickRestaurante}}/notificar-clicks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes",
+                "{{clickRestaurante}}",
+                "notificar-clicks"
+              ]
             },
             "auth": {
               "type": "noauth"
@@ -1225,7 +1622,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas"
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1261,7 +1666,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas"
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1297,7 +1710,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas"
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1333,7 +1754,15 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas"
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1372,7 +1801,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas/cliente"
+              "raw": "{{baseUrl}}/api/v1/reservas/cliente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "cliente"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1412,7 +1850,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/reservas/cliente"
+              "raw": "{{baseUrl}}/api/v1/reservas/cliente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "cliente"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -1449,7 +1896,16 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/logout"
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
             },
             "description": "Cierra la sesión: el token queda revocado.\n\n**Esperado:** 204 sin cuerpo."
           },
@@ -1471,7 +1927,16 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/clientes/me"
+              "raw": "{{baseUrl}}/api/v1/clientes/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me"
+              ]
             },
             "description": "Usa el mismo token después del logout.\n\n**Esperado:** 401."
           },
@@ -1504,7 +1969,16 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/admin/liquidaciones"
+              "raw": "{{baseUrl}}/api/v1/admin/liquidaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "liquidaciones"
+              ]
             },
             "body": {
               "mode": "raw",

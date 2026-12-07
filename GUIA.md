@@ -78,7 +78,7 @@ En SSMS o Azure Data Studio, conectado como `sa`, ejecutá **en este orden**:
 
 Cada uno tiene su propia base y su propio script (`<proyecto>/doc/scripts/final-db-creation.sql`). Ver `servicios-restaurantes/README.md`.
 
-**Cómo verificar:** `http://localhost:8082/services/perukai.wsdl` muestra el WSDL de Perukai, y `GET http://localhost:8081/api/v1/restaurante` (con el header `Authorization: Bearer <token>`; el token está en la colección de Postman del restaurante) devuelve los datos de La Bella Pizza.
+**Cómo verificar:** `http://localhost:8082/services/perukai?wsdl` muestra el WSDL de Perukai, y `GET http://localhost:8081/api/v1/restaurante` (con el header `Authorization: Bearer <token>`; el token está en la colección de Postman del restaurante) devuelve los datos de La Bella Pizza.
 
 ### Paso 3. Levantar el backend
 
@@ -497,11 +497,11 @@ Son clases con `main` que levantan Spring **sin servidor web**, hacen la tarea p
 | Atributo | Ejemplo REST (La Bella Pizza) | Ejemplo SOAP (Perukai) |
 |---|---|---|
 | `TIPO_SERVICIO` | `REST` | `SOAP` |
-| `URL_SERVICIO` | `http://localhost:8081/api/v1` | `http://localhost:8082/services/perukai.wsdl` |
+| `URL_SERVICIO` | `http://localhost:8081/api/v1` | `http://localhost:8082/services/perukai?wsdl` |
 | `TOKEN` | JWT generado con `security.jwt.secret` del restaurante | — |
 | `USUARIO` / `PASSWORD` | — | `usr_admin` / `pwd_admin` (WS-Security) |
 | `NAMESPACE` | — | namespace del WSDL |
-| `SERVICE_NAME` / `PORT_NAME` | — | `PerukaiWSPortService` / `PerukaiWSPortSoap11` |
+| `SERVICE_NAME` / `PORT_NAME` | — | `PerukaiServiceImplService` / `PerukaiServiceImplPort` |
 
 ### Stored procedures
 
