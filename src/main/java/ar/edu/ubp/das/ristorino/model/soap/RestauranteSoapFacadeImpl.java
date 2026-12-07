@@ -81,8 +81,7 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
                 .callServiceForObject(ClickExternoResponse.class, "registrarClickContenidoResponse", params);
     }
 
-    // En los servicios de los restaurantes el elemento raíz del request es <operacion>Request
     private SOAPClient clienteParaOperacion(String operacion) {
-        return soapClientFactory.createSOAPClient(config, operacion + "Request");
+        return soapClientFactory.createSOAPClient(config, operacion);
     }
 }
