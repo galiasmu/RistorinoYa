@@ -95,8 +95,8 @@ Cada uno tiene su propia base y su propio script (`<proyecto>/doc/scripts/final-
 La base del portal arranca sin sucursales ni contenidos: se traen de cada restaurante. Para cada restaurante (`{nro}` = 1 a 4):
 
 ```
-POST http://localhost:8080/api/admin/restaurantes/{nro}/actualizar-sucursales
-POST http://localhost:8080/api/admin/restaurantes/{nro}/actualizar-contenidos
+POST http://localhost:8080/api/v1/admin/restaurantes/{nro}/actualizar-sucursales
+POST http://localhost:8080/api/v1/admin/restaurantes/{nro}/actualizar-contenidos
 ```
 
 Lo más cómodo es correr la carpeta **0** de la colección de Postman (ver [sección 8](#8-colección-de-postman)). También se puede con los ejecutores de `batch/` (ver [sección 9](#9-procesos-batch)).
@@ -139,14 +139,14 @@ Corré la colección de Postman completa (carpetas 0 a 7). Cada request tiene un
    1. busca los datos del cliente (`ClienteRepository` → SP `get_cliente`);
    2. busca el costo vigente de una reserva (`ReservaRepository` → SP `get_costo_vigente`);
    3. pide la facade del restaurante a `RestauranteService.obtenerFacade(nro)`.
-5. **`RestauranteServiceImpl.obtenerFacade`** lee la configuración del restaurante (SP `get_configuracion_restaurante`; `CustomRowMapper` arma un `RestConfig` o un `SoapConfig`). **`RestauranteFacadeFactory`** crea la facade REST o SOAP según esa configuración.
+5. **`RestauranteServiceImpl.obtenerFacade`** lee la configuración del restaurante (SP `get_configuracion_restaurante`, mapeado a `beans/RestauranteConfig`). **`RestauranteFacadeFactory`** crea la facade REST o SOAP según su `tipoServicio`.
 6. **La facade** (`RestauranteRestFacadeImpl` o `RestauranteSoapFacadeImpl`) llama al servicio del restaurante con `Httpful` o `SOAPClient` (clases de la cátedra) y devuelve un `ReservaExternaResponse`.
 7. De vuelta en el servicio: si el restaurante la confirmó, se guarda en el portal (SP `ins_reserva_restaurante`) con el código del restaurante y el costo.
 8. El controller responde **201** si quedó confirmada o **409** si el restaurante la rechazó (por ejemplo, sin lugar).
 
 ### Ejemplo 2: sincronizar las sucursales (sincronización)
 
-`POST /api/admin/restaurantes/2/actualizar-sucursales`:
+`POST /api/v1/admin/restaurantes/2/actualizar-sucursales`:
 
 1. **`AdminTaskResource`** llama a `RestauranteService.actualizarSucursales(2)`.
 2. **`RestauranteServiceImpl`** pide la facade (igual que en el ejemplo 1) y llama a `obtenerSucursales()`.
@@ -180,7 +180,7 @@ Reciben el pedido, llaman al servicio y arman la respuesta HTTP (código + cuerp
 | `BusquedaResource` | `/api/v1/busqueda` | Búsqueda por filtros y en lenguaje natural |
 | `ContenidoResource` | `/api/v1/contenidos` | Promociones vigentes y registro de clics |
 | `ReservaResource` | `/api/v1/reservas` | Confirmar reservas y ver las del cliente |
-| `AdminTaskResource` | `/api/admin/restaurantes` | Disparar a mano la sincronización con los restaurantes |
+| `AdminTaskResource` | `/api/v1/admin/restaurantes` | Disparar a mano la sincronización con los restaurantes |
 
 ### `services/` y `services/impl/`: la lógica de negocio
 
@@ -218,10 +218,7 @@ Acá está todo lo que habla con los restaurantes y con la IA. **No accede a la 
 | `utils/Httpful` | Cliente REST de la cátedra (guía M2-2-5, Jersey + Gson). Arma URL, parámetros, header `Authorization: Bearer` y convierte el JSON |
 | `soap/RestauranteSoapFacadeImpl` | Implementación para restaurantes SOAP: llama a cada operación con `SOAPClient` |
 | `utils/SOAPClient` | Cliente SOAP dinámico de la cátedra (guía M2-2-6, JAX-WS + JAXB + WS-Security). Arma el sobre SOAP y convierte el XML |
-| `RestauranteConfig` | Configuración común de un restaurante: número, tipo de servicio, URL, usuario y contraseña |
-| `restauranteConfig/RestConfig` | Configuración de un restaurante REST (no agrega datos) |
-| `restauranteConfig/SoapConfig` | Configuración de un restaurante SOAP: agrega namespace, nombre del servicio y del puerto del WSDL |
-| `mappers/CustomRowMapper` | Convierte la fila de `get_configuracion_restaurante` en `RestConfig` o `SoapConfig` según `tipo_servicio` |
+| `beans/RestauranteConfig` | Configuración de un restaurante: número, tipo de servicio, URL, token (REST), usuario, contraseña, namespace, servicio y puerto (SOAP) |
 | `ia/MotorIAFacade` | Interfaz con lo que el portal le pide a la IA: interpretar una búsqueda y generar textos promocionales |
 | `ia/MotorIARestFacadeImpl` | Implementación pendiente: hoy lanza `UnsupportedOperationException` (los endpoints responden 501) |
 
@@ -405,10 +402,10 @@ No piden sesión: son tareas internas, equivalentes a los procesos batch.
 
 | Endpoint | Para qué sirve | Req |
 |---|---|---|
-| `POST /api/admin/restaurantes/{nro}/actualizar-sucursales` | Trae las sucursales del restaurante y las guarda en el portal | 45 |
-| `POST /api/admin/restaurantes/{nro}/actualizar-contenidos` | Trae las promociones nuevas del restaurante y las guarda con 30 días de vigencia | 46 |
-| `POST /api/admin/restaurantes/{nro}/notificar-clicks` | Le informa al restaurante los clics pendientes y los marca como notificados | 50 |
-| `POST /api/admin/restaurantes/generar-contenidos` | Genera con IA los textos promocionales (responde 501 hasta implementar la IA) | 34/48 |
+| `POST /api/v1/admin/restaurantes/{nro}/actualizar-sucursales` | Trae las sucursales del restaurante y las guarda en el portal | 45 |
+| `POST /api/v1/admin/restaurantes/{nro}/actualizar-contenidos` | Trae las promociones nuevas del restaurante y las guarda con 30 días de vigencia | 46 |
+| `POST /api/v1/admin/restaurantes/{nro}/notificar-clicks` | Le informa al restaurante los clics pendientes y los marca como notificados | 50 |
+| `POST /api/v1/admin/restaurantes/generar-contenidos` | Genera con IA los textos promocionales (responde 501 hasta implementar la IA) | 34/48 |
 
 Responden un texto con la cantidad procesada, por ejemplo `Sucursales actualizadas para el restaurante 2: 2`.
 

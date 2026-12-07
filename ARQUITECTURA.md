@@ -57,12 +57,9 @@ RistorinoYa-final/
     │   │   └── impl/                     ← implementaciones
     │   ├── repositories/                   ← acceso a datos (stored procedures)
     │   ├── model/                        ← integraciones externas
-    │   │   ├── RestauranteConfig         ← config abstracta (REST | SOAP)
     │   │   ├── RestauranteFacade         ← operaciones que se consumen de cada restaurante
     │   │   ├── rest/  (+ client/)        ← facade y cliente REST
     │   │   ├── soap/  (+ client/)        ← facade y cliente SOAP
-    │   │   ├── restauranteConfig/        ← RestConfig, SoapConfig
-    │   │   ├── mappers/                  ← CustomRowMapper (config polimórfica)
     │   │   └── ia/                       ← MotorIAFacade (IA generativa, pendiente)
     │   ├── beans/                        ← objetos del portal (POJOs con getters y setters)
     │   │   └── restaurante/              ← objetos que viajan a/desde los restaurantes (JAXB + Gson)
@@ -119,11 +116,10 @@ RistorinoYa-final/
 | **Factory** | `RestauranteFacadeFactory` (elige REST o SOAP con un `if`), `RestClientFactory`, `SOAPClientFactory`, `SimpleJdbcCallFactory` | `SuperFacadeFactory` usa Strategy |
 | **Builder** | `SOAPClient.SOAPClientBuilder` | ídem |
 | **AOP** | `AuditAspect` audita `RestauranteFacadeFactory` | audita `SuperFacadeFactory` |
-| **RowMapper polimórfico** | `CustomRowMapper` → `RestConfig` / `SoapConfig` | ídem |
 
 **Cómo se elige REST o SOAP:** lo que cambia de un restaurante a otro es *cómo se habla con él* (REST o SOAP, URL, credenciales). Lo que no cambia es *qué se le pide* (sucursales, disponibilidad, reserva, contenidos, clics) ni *qué hace el portal con la respuesta*.
-1. `get_configuracion_restaurante` lee `configuracion_restaurantes` y `CustomRowMapper` arma un `RestConfig` o un `SoapConfig` según `tipo_servicio`.
-2. `RestauranteFacadeFactory.createFacade` mira de qué tipo es esa configuración y crea `RestauranteRestFacadeImpl` o `RestauranteSoapFacadeImpl`.
+1. `get_configuracion_restaurante` lee `configuracion_restaurantes` y `SimpleJdbcCallFactory` la mapea (con `BeanPropertyRowMapper`) a `beans/RestauranteConfig`.
+2. `RestauranteFacadeFactory.createFacade` mira `tipoServicio` (REST o SOAP) y crea `RestauranteRestFacadeImpl` o `RestauranteSoapFacadeImpl`.
 3. El servicio usa la facade sin saber cuál es: `restauranteService.obtenerFacade(nro).registrarReserva(...)`.
 
 Sumar un restaurante REST o SOAP es solo un insert en la base. Sumar un protocolo nuevo es una facade nueva, un `XxxConfig` y un `if` más en la factory; los servicios no se tocan.
@@ -139,7 +135,7 @@ Sumar un restaurante REST o SOAP es solo un insert en la base. Sumar un protocol
 
 ## 6. Configuración de cada restaurante
 
-Está en la base, en `configuracion_restaurantes` + `atributos`, tal como define el modelo lógico. El SP `get_configuracion_restaurante` convierte esas filas atributo/valor en una sola fila, y `CustomRowMapper` la transforma en un `RestConfig` o un `SoapConfig`.
+Está en la base, en `configuracion_restaurantes` + `atributos`, tal como define el modelo lógico. El SP `get_configuracion_restaurante` convierte esas filas atributo/valor en una sola fila, que se mapea a `beans/RestauranteConfig`.
 
 | Atributo | REST | SOAP |
 |---|---|---|
@@ -169,10 +165,10 @@ Está en la base, en `configuracion_restaurantes` + `atributos`, tal como define
 | GET | `/api/v1/reservas?codEstado=&fechaDesde=&fechaHasta=` | 16 | ✔ |
 | POST | `/api/v1/contenidos/clicks` (login opcional) | 50 | — |
 | GET | `/api/v1/catalogo/preferencias`, `/localidades`, `/estados-reservas` | — | — |
-| POST | `/api/admin/restaurantes/{nro}/actualizar-sucursales` | 45 | — |
-| POST | `/api/admin/restaurantes/{nro}/actualizar-contenidos` | 46 | — |
-| POST | `/api/admin/restaurantes/{nro}/notificar-clicks` | 50 | — |
-| POST | `/api/admin/restaurantes/generar-contenidos` (501 hasta implementar la IA) | 34/48 | — |
+| POST | `/api/v1/admin/restaurantes/{nro}/actualizar-sucursales` | 45 | — |
+| POST | `/api/v1/admin/restaurantes/{nro}/actualizar-contenidos` | 46 | — |
+| POST | `/api/v1/admin/restaurantes/{nro}/notificar-clicks` | 50 | — |
+| POST | `/api/v1/admin/restaurantes/generar-contenidos` (501 hasta implementar la IA) | 34/48 | — |
 
 - **Idioma:** todas las consultas leen el header `Accept-Language` (`es` / `en`), igual que el catálogo de indecWS.
 - **Login:** el token se envía como `Authorization: Bearer <token>`. `SecurityConfig` (Spring Security + `NimbusJwtDecoder`, como en la guía M2-2-4) lo valida en las rutas protegidas.

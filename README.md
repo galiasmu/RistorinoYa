@@ -21,8 +21,8 @@ Backend del portal Ristorino. Toma como guía la estructura de `indecWS`.
    - Como en indecWS, el proyecto usa `spring-boot-starter-data-jdbc`, así que la base tiene que estar levantada antes de arrancar.
 4. **Cargar los datos de los restaurantes** (sucursales y contenidos), una vez por restaurante (`{nro}` = 1 a 4):
    ```
-   POST http://localhost:8080/api/admin/restaurantes/{nro}/actualizar-sucursales
-   POST http://localhost:8080/api/admin/restaurantes/{nro}/actualizar-contenidos
+   POST http://localhost:8080/api/v1/admin/restaurantes/{nro}/actualizar-sucursales
+   POST http://localhost:8080/api/v1/admin/restaurantes/{nro}/actualizar-contenidos
    ```
    También se puede hacer con los ejecutores de `batch/`: `ActualizarSucursalesEjecutor` y `ActualizarContenidosEjecutor`.
 
@@ -48,7 +48,7 @@ Backend del portal Ristorino. Toma como guía la estructura de `indecWS`.
    {"nroRestaurante":2,"nroSucursal":1,"codZona":1,"fecha":"2026-10-20","hora":"20:30","cantAdultos":2,"cantMenores":0}
    ```
 6. `GET /api/v1/reservas` con el mismo token.
-7. `POST /api/v1/contenidos/clicks` con `{"nroRestaurante":1,"nroIdioma":1,"nroContenido":1}`, y después `POST /api/admin/restaurantes/1/notificar-clicks`.
+7. `POST /api/v1/contenidos/clicks` con `{"nroRestaurante":1,"nroIdioma":1,"nroContenido":1}`, y después `POST /api/v1/admin/restaurantes/1/notificar-clicks`.
 
 ## Pendiente
 
