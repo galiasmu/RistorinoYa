@@ -7,6 +7,7 @@ import ar.edu.ubp.das.ristorino.model.ia.MotorIAFacade;
 import ar.edu.ubp.das.ristorino.repositories.CatalogoRepository;
 import ar.edu.ubp.das.ristorino.repositories.RestauranteRepository;
 import ar.edu.ubp.das.ristorino.services.BusquedaService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,15 +17,14 @@ import java.util.List;
 @Transactional
 public class BusquedaServiceImpl implements BusquedaService {
 
-    private final RestauranteRepository restauranteRepository;
-    private final CatalogoRepository catalogoRepository;
-    private final MotorIAFacade motorIAFacade;
+    @Autowired
+    private RestauranteRepository restauranteRepository;
 
-    public BusquedaServiceImpl(RestauranteRepository restauranteRepository, CatalogoRepository catalogoRepository, MotorIAFacade motorIAFacade) {
-        this.restauranteRepository = restauranteRepository;
-        this.catalogoRepository = catalogoRepository;
-        this.motorIAFacade = motorIAFacade;
-    }
+    @Autowired
+    private CatalogoRepository catalogoRepository;
+
+    @Autowired
+    private MotorIAFacade motorIAFacade;
 
     @Override
     public List<ResultadoBusqueda> buscar(FiltrosBusqueda filtros) {

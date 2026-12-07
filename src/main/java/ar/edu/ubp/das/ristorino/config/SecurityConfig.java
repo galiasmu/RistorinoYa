@@ -39,7 +39,7 @@ public class SecurityConfig {
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                     // Requieren sesión iniciada: confirmar y ver reservas, perfil y cerrar sesión (Req 2, 5, 15, 16)
-                    .requestMatchers("/api/v1/reservas/**", "/api/v1/clientes/**", "/api/v1/auth/logout").authenticated()
+                    .requestMatchers("/reservas/**", "/clientes/**", "/auth/logout").authenticated()
                     // El resto del portal se navega sin autenticarse
                     .anyRequest().permitAll()
             )

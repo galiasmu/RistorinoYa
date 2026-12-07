@@ -2,22 +2,21 @@ package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 // Dispara a mano la sincronización con los restaurantes (lo mismo que hacen los ejecutores de batch/)
 @RestController
-@RequestMapping("/api/admin/restaurantes")
+@RequestMapping("/admin/restaurantes")
 public class AdminTaskResource {
 
-    private final RestauranteService restauranteService;
-    private final ContenidoService contenidoService;
+    @Autowired
+    private RestauranteService restauranteService;
 
-    public AdminTaskResource(RestauranteService restauranteService, ContenidoService contenidoService) {
-        this.restauranteService = restauranteService;
-        this.contenidoService = contenidoService;
-    }
+    @Autowired
+    private ContenidoService contenidoService;
 
     // Req 45
     @PostMapping("/{nroRestaurante}/actualizar-sucursales")
@@ -63,7 +62,7 @@ public class AdminTaskResource {
         }
     }
 
-    // Req 34/48 (pendiente: requiere el motor de IA)
+    // Req 34/48
     @PostMapping("/generar-contenidos")
     public ResponseEntity<String> generarContenidos() {
         try {

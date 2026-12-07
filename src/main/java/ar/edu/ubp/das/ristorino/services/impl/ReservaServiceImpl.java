@@ -12,6 +12,7 @@ import ar.edu.ubp.das.ristorino.repositories.ClienteRepository;
 import ar.edu.ubp.das.ristorino.repositories.ReservaRepository;
 import ar.edu.ubp.das.ristorino.services.ReservaService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,15 +27,14 @@ import static ar.edu.ubp.das.ristorino.utils.Constantes.COSTO_RESERVA;
 @Transactional
 public class ReservaServiceImpl implements ReservaService {
 
-    private final ReservaRepository reservaRepository;
-    private final ClienteRepository clienteRepository;
-    private final RestauranteService restauranteService;
+    @Autowired
+    private ReservaRepository reservaRepository;
 
-    public ReservaServiceImpl(ReservaRepository reservaRepository, ClienteRepository clienteRepository, RestauranteService restauranteService) {
-        this.reservaRepository = reservaRepository;
-        this.clienteRepository = clienteRepository;
-        this.restauranteService = restauranteService;
-    }
+    @Autowired
+    private ClienteRepository clienteRepository;
+
+    @Autowired
+    private RestauranteService restauranteService;
 
     // 1) calcula el fee vigente, 2) registra la reserva en el restaurante (tiempo real),
     // 3) si el restaurante la confirma, la guarda en el portal con su código y el fee

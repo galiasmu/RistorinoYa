@@ -38,7 +38,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/1/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-sucursales"
             },
             "auth": {
               "type": "noauth"
@@ -63,7 +63,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/2/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-sucursales"
             },
             "auth": {
               "type": "noauth"
@@ -88,7 +88,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/3/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-sucursales"
             },
             "auth": {
               "type": "noauth"
@@ -113,7 +113,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/4/actualizar-sucursales"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-sucursales"
             },
             "auth": {
               "type": "noauth"
@@ -138,7 +138,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/1/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-contenidos"
             },
             "auth": {
               "type": "noauth"
@@ -163,7 +163,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/2/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-contenidos"
             },
             "auth": {
               "type": "noauth"
@@ -188,7 +188,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/3/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-contenidos"
             },
             "auth": {
               "type": "noauth"
@@ -213,7 +213,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/4/actualizar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-contenidos"
             },
             "auth": {
               "type": "noauth"
@@ -238,7 +238,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/1/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/1/actualizar-restaurante"
             },
             "auth": {
               "type": "noauth"
@@ -263,7 +263,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/2/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/2/actualizar-restaurante"
             },
             "auth": {
               "type": "noauth"
@@ -288,7 +288,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/3/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/3/actualizar-restaurante"
             },
             "auth": {
               "type": "noauth"
@@ -313,7 +313,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/4/actualizar-restaurante"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/4/actualizar-restaurante"
             },
             "auth": {
               "type": "noauth"
@@ -338,7 +338,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/generar-contenidos"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/generar-contenidos"
             },
             "auth": {
               "type": "noauth"
@@ -1189,7 +1189,7 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/restaurantes/{{clickRestaurante}}/notificar-clicks"
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes/{{clickRestaurante}}/notificar-clicks"
             },
             "auth": {
               "type": "noauth"
@@ -1504,7 +1504,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/liquidaciones"
+              "raw": "{{baseUrl}}/api/v1/admin/liquidaciones"
             },
             "body": {
               "mode": "raw",

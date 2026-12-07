@@ -6,6 +6,7 @@ import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
 import ar.edu.ubp.das.ristorino.beans.ReservaResponse;
 import ar.edu.ubp.das.ristorino.services.ReservaService;
 import ar.edu.ubp.das.ristorino.utils.IdiomaUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,14 +19,11 @@ import static ar.edu.ubp.das.ristorino.utils.Constantes.CONFIRMADA;
 
 // Todas las rutas requieren sesión iniciada (SecurityConfig): el nroCliente viaja en el "sub" del JWT
 @RestController
-@RequestMapping("/api/v1/reservas")
+@RequestMapping("/reservas")
 public class ReservaResource {
 
-    private final ReservaService reservaService;
-
-    public ReservaResource(ReservaService reservaService) {
-        this.reservaService = reservaService;
-    }
+    @Autowired
+    private ReservaService reservaService;
 
     // Req 15: confirmar reserva → 201 CONFIRMADA | 409 RECHAZADA (el front vuelve a pedir la disponibilidad)
     @PostMapping
@@ -43,9 +41,10 @@ public class ReservaResource {
 
     // Req 16: reservas del cliente con filtros por estado y fechas
     @PostMapping("/cliente")
-    public List<ReservaCliente> getReservas(@AuthenticationPrincipal Jwt jwt,
-                                            @RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
-                                            @RequestBody ReservaCriteria criteria) {
-        return reservaService.getReservasCliente(Integer.parseInt(jwt.getSubject()), IdiomaUtils.codIdioma(acceptLanguage), criteria);
+    public ResponseEntity<List<ReservaCliente>> getReservas(@AuthenticationPrincipal Jwt jwt,
+                                                            @RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
+                                                            @RequestBody ReservaCriteria criteria) {
+        List<ReservaCliente> reservas = reservaService.getReservasCliente(Integer.parseInt(jwt.getSubject()), IdiomaUtils.codIdioma(acceptLanguage), criteria);
+        return ResponseEntity.ok(reservas);
     }
 }

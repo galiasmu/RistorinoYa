@@ -8,6 +8,7 @@ import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
 import ar.edu.ubp.das.ristorino.components.JwtTokenProvider;
 import ar.edu.ubp.das.ristorino.repositories.ClienteRepository;
 import ar.edu.ubp.das.ristorino.services.AuthService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,14 +17,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuthServiceImpl implements AuthService {
 
-    private final ClienteRepository clienteRepository;
-    private final JwtTokenProvider jwtTokenProvider;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    @Autowired
+    private ClienteRepository clienteRepository;
 
-    public AuthServiceImpl(ClienteRepository clienteRepository, JwtTokenProvider jwtTokenProvider) {
-        this.clienteRepository = clienteRepository;
-        this.jwtTokenProvider = jwtTokenProvider;
-    }
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Override
     public RegistroResponse registrar(RegistroRequest registro) {

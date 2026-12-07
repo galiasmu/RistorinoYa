@@ -14,6 +14,7 @@ import ar.edu.ubp.das.ristorino.repositories.ContenidoRepository;
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,15 +26,14 @@ import static ar.edu.ubp.das.ristorino.utils.Constantes.IDIOMA_POR_DEFECTO;
 @Transactional
 public class ContenidoServiceImpl implements ContenidoService {
 
-    private final ContenidoRepository contenidoRepository;
-    private final RestauranteService restauranteService;
-    private final MotorIAFacade motorIAFacade;
+    @Autowired
+    private ContenidoRepository contenidoRepository;
 
-    public ContenidoServiceImpl(ContenidoRepository contenidoRepository, RestauranteService restauranteService, MotorIAFacade motorIAFacade) {
-        this.contenidoRepository = contenidoRepository;
-        this.restauranteService = restauranteService;
-        this.motorIAFacade = motorIAFacade;
-    }
+    @Autowired
+    private RestauranteService restauranteService;
+
+    @Autowired
+    private MotorIAFacade motorIAFacade;
 
     @Override
     public List<Contenido> getContenidosVigentes(String codIdioma, Integer nroRestaurante) {

@@ -4,6 +4,7 @@ import ar.edu.ubp.das.ristorino.beans.ClickRequest;
 import ar.edu.ubp.das.ristorino.beans.Contenido;
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.utils.IdiomaUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,25 +15,24 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/v1/contenidos")
+@RequestMapping("/contenidos")
 public class ContenidoResource {
 
-    private final ContenidoService contenidoService;
-
-    public ContenidoResource(ContenidoService contenidoService) {
-        this.contenidoService = contenidoService;
-    }
+    @Autowired
+    private ContenidoService contenidoService;
 
     // Req 12: contenidos promocionales vigentes de la portada
     @GetMapping
-    public List<Contenido> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage) {
-        return contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), null);
+    public ResponseEntity<List<Contenido>> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage) {
+        List<Contenido> contenidos = contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), null);
+        return ResponseEntity.ok(contenidos);
     }
 
     @GetMapping("/restaurante/{nroRestaurante}")
-    public List<Contenido> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
-                                                 @PathVariable int nroRestaurante) {
-        return contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), nroRestaurante);
+    public ResponseEntity<List<Contenido>> getContenidosVigentes(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
+                                                                 @PathVariable int nroRestaurante) {
+        List<Contenido> contenidos = contenidoService.getContenidosVigentes(IdiomaUtils.codIdioma(acceptLanguage), nroRestaurante);
+        return ResponseEntity.ok(contenidos);
     }
 
     // Req 50: clic en un contenido. El login es opcional: si viene token, el clic queda asociado al cliente.

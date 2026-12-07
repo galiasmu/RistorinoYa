@@ -5,6 +5,7 @@ import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
 import ar.edu.ubp.das.ristorino.services.BusquedaService;
 import ar.edu.ubp.das.ristorino.utils.IdiomaUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,19 +13,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/busqueda")
+@RequestMapping("/busqueda")
 public class BusquedaResource {
 
-    private final BusquedaService busquedaService;
-
-    public BusquedaResource(BusquedaService busquedaService) {
-        this.busquedaService = busquedaService;
-    }
+    @Autowired
+    private BusquedaService busquedaService;
 
     // Req 9: búsqueda con filtros (valores de preferencias y barrio)
     @PostMapping("/filtros")
-    public List<ResultadoBusqueda> buscar(@RequestBody FiltrosBusqueda filtros) {
-        return busquedaService.buscar(filtros);
+    public ResponseEntity<List<ResultadoBusqueda>> buscar(@RequestBody FiltrosBusqueda filtros) {
+        List<ResultadoBusqueda> resultados = busquedaService.buscar(filtros);
+        return ResponseEntity.ok(resultados);
     }
 
     // Req 10: búsqueda en lenguaje natural (usa el motor de IA)

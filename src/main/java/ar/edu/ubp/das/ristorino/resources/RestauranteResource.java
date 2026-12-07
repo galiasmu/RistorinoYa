@@ -6,6 +6,7 @@ import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import ar.edu.ubp.das.ristorino.utils.IdiomaUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,18 +14,16 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/restaurantes")
+@RequestMapping("/restaurantes")
 public class RestauranteResource {
 
-    private final RestauranteService restauranteService;
-
-    public RestauranteResource(RestauranteService restauranteService) {
-        this.restauranteService = restauranteService;
-    }
+    @Autowired
+    private RestauranteService restauranteService;
 
     @GetMapping
-    public List<Restaurante> getRestaurantes() {
-        return restauranteService.getRestaurantes();
+    public ResponseEntity<List<Restaurante>> getRestaurantes() {
+        List<Restaurante> restaurantes = restauranteService.getRestaurantes();
+        return ResponseEntity.ok(restaurantes);
     }
 
     @GetMapping("/{nroRestaurante}")
@@ -35,9 +34,10 @@ public class RestauranteResource {
 
     // Req 11: sucursales con zonas, turnos y preferencias
     @GetMapping("/{nroRestaurante}/sucursales")
-    public List<Sucursal> getSucursales(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
-                                        @PathVariable int nroRestaurante) {
-        return restauranteService.getSucursales(nroRestaurante, IdiomaUtils.codIdioma(acceptLanguage));
+    public ResponseEntity<List<Sucursal>> getSucursales(@RequestHeader(value = "Accept-Language", defaultValue = "es") String acceptLanguage,
+                                                        @PathVariable int nroRestaurante) {
+        List<Sucursal> sucursales = restauranteService.getSucursales(nroRestaurante, IdiomaUtils.codIdioma(acceptLanguage));
+        return ResponseEntity.ok(sucursales);
     }
 
     // Req 14/37: grilla de disponibilidad, consultada en tiempo real al restaurante (no requiere login)
