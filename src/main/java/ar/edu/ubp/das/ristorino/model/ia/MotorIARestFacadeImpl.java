@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.model.ia;
 
+import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
@@ -34,20 +35,25 @@ public class MotorIARestFacadeImpl implements MotorIAFacade {
     private String modelo;
 
     @Override
-    public FiltrosBusqueda interpretarBusqueda(String texto, List<ValorPreferencia> preferencias) {
-        String catalogo = preferencias.stream().map(p -> "{\"codCategoria\": " + p.getCodCategoria() + ", \"nroValorDominio\": " + p.getNroValorDominio() + "} = " + p.getCategoria() + ": " + p.getValorDominio()).collect(Collectors.joining("\n"));
+    public FiltrosBusqueda interpretarBusqueda(String texto, List<ValorPreferencia> preferencias, List<Barrio> barrios) {
+        String catalogo = preferencias.stream().map(p -> p.getCategoria() + ": " + p.getValorDominio() + " = {\"codCategoria\": " + p.getCodCategoria() + ", \"nroValorDominio\": " + p.getNroValorDominio() + "}").collect(Collectors.joining("\n"));
+        String listaBarrios = barrios.stream().map(Barrio::getBarrio).collect(Collectors.joining("\n"));
         String prompt = """
         Eres un asistente de un portal de restaurantes de Córdoba. Convierte el pedido del usuario en filtros de búsqueda.
-        1. Usa solo valores de este catálogo. Cada línea tiene el objeto a copiar en "valoresDominio" y lo que significa:
+        1. Usa solo valores de este catálogo. Cada línea tiene lo que significa y el objeto a copiar en "valoresDominio":
         %s
-        2. Agrega un valor solo si el usuario lo pide o sale directo de una comida (pizza o pastas = Italiana, sushi = Japonesa, hamburguesas = Americana). No inventes: si ningún valor corresponde, deja "valoresDominio" vacío (tambien si el pedido no es sobre comida).
-        3. Si el usuario nombra un barrio, ponlo en "barrio"; si no, deja null.
-        4. Devuelve exclusivamente este JSON, sin texto adicional:
+        2. Agrega un valor solo si el usuario lo pide o sale directo de una comida (pizza o pastas = Italiana, sushi = Japonesa, hamburguesas = Americana). No inventes: si ningún valor corresponde, deja "valoresDominio" vacío.
+        3. Si el usuario nombra un barrio de esta lista, copia en "barrio" el nombre tal cual está en la lista; si no, deja null:
+        %s
+        4. Si el pedido no es sobre comer (un saludo, una cuenta, otra pregunta) o son letras al azar, deja "valoresDominio" vacío y "barrio" en null.
+        5. Devuelve exclusivamente este JSON, sin texto adicional:
         {"valoresDominio": [{"codCategoria": {número}, "nroValorDominio": {número}}], "barrio": {barrio o null}}
         Ejemplos:
         "pastas en General Paz" -> {"valoresDominio": [{"codCategoria": 1, "nroValorDominio": 1}], "barrio": "General Paz"}
         "algo rico en Güemes" -> {"valoresDominio": [], "barrio": "Güemes"}
-        """.formatted(catalogo);
+        "cuánto es 2+2" -> {"valoresDominio": [], "barrio": null}
+        "fdnfkasjdfaasjfa" -> {"valoresDominio": [], "barrio": null}
+        """.formatted(catalogo, listaBarrios);
 
         Map<String, Object> pedido = Map.of(
                 "model", modelo,

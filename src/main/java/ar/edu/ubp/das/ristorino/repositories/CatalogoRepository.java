@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.repositories;
 
+import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
@@ -39,6 +40,17 @@ public class CatalogoRepository {
                 schemaName,
                 "resultSet",
                 Localidad.class);
+    }
+
+    public List<Barrio> getBarrios() {
+        String procedureName = "get_barrios";
+        String schemaName = "dbo";
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                "resultSet",
+                Barrio.class);
     }
 
     public List<EstadoReserva> getEstadosReservas(String codIdioma) {

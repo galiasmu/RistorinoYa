@@ -590,6 +590,17 @@ BEGIN
 END;
 GO
 
+-- Barrios con sucursales: la IA elige de esta lista al interpretar una búsqueda (Req 35)
+CREATE OR ALTER PROCEDURE dbo.get_barrios
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT DISTINCT barrio
+    FROM dbo.sucursales_restaurantes
+    ORDER BY barrio;
+END;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.get_estados_reservas
     @cod_idioma VARCHAR(5) = 'es'
 AS
