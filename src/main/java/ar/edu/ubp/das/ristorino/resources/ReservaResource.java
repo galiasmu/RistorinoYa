@@ -15,8 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static ar.edu.ubp.das.ristorino.utils.Constantes.CANCELADA;
-import static ar.edu.ubp.das.ristorino.utils.Constantes.CONFIRMADA;
+import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
 // Todas las rutas requieren sesión iniciada (SecurityConfig): el nroCliente viaja en el "sub" del JWT
 @RestController
@@ -63,4 +62,20 @@ public class ReservaResource {
             return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body("Error cancelando reserva: " + e.getMessage());
         }
     }
+    @PutMapping("/{nroReserva}/modificacion")
+    public ResponseEntity<?> modificarReserva(@AuthenticationPrincipal Jwt jwt,
+                                             @PathVariable int nroReserva,
+                                              @RequestBody ReservaRequest reserva) {
+        try {
+            ReservaResponse respuesta = reservaService.modificarReserva(Integer.parseInt(jwt.getSubject()), nroReserva, reserva);
+            return MODIFICADA.equals(respuesta.getEstado())
+                    ? ResponseEntity.ok(respuesta)
+                    : ResponseEntity.status(HttpStatus.CONFLICT).body(respuesta);
+
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body("Error modificando reserva: " + e.getMessage());
+        }
+    }
+
 }

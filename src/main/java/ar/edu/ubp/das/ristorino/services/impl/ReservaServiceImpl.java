@@ -20,9 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-import static ar.edu.ubp.das.ristorino.utils.Constantes.CONFIRMADA;
-import static ar.edu.ubp.das.ristorino.utils.Constantes.COSTO_RESERVA;
-import static ar.edu.ubp.das.ristorino.utils.Constantes.CANCELADA;
+import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
 @Service
 @Transactional
@@ -90,6 +88,32 @@ public class ReservaServiceImpl implements ReservaService {
             reservaRepository.cancelarReserva(nroCliente, nroReserva);
         }
         return resultado;
+    }
+
+    @Override
+    public ReservaResponse modificarReserva(int nroCliente, int nroReserva, ReservaRequest reserva) {
+        ReservaCliente reservaCliente = reservaRepository.getReservaCliente(nroCliente, nroReserva);
+
+        ReservaExternaRequest externa = new ReservaExternaRequest();
+        externa.setFecha(reserva.getFecha());
+        externa.setHora(reserva.getHora());
+        externa.setCantAdultos(reserva.getCantAdultos());
+        externa.setCantMenores(reserva.getCantMenores());
+
+        ReservaExternaResponse respuesta = restauranteService.obtenerFacade(reservaCliente.getNroRestaurante())
+                .modificarReserva(reservaCliente.getCodReservaSucursal(), externa);
+
+        ReservaResponse resultado = new ReservaResponse();
+        resultado.setEstado(respuesta.getEstado());
+        resultado.setMotivo(respuesta.getMotivo());
+        resultado.setNroReserva(nroReserva);
+        resultado.setCodReservaSucursal(reservaCliente.getCodReservaSucursal());
+
+        if (MODIFICADA.equals(respuesta.getEstado())) {
+            reservaRepository.modificarReserva(nroCliente, nroReserva, reserva);
+        }
+        return resultado;
+
     }
 
     @Override

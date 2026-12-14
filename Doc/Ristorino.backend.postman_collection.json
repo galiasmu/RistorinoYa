@@ -1886,6 +1886,90 @@
           ]
         },
         {
+          "name": "Req 18 - Modificar reserva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{nroReserva}}/modificacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{nroReserva}}",
+                "modificacion"
+              ]
+            },
+            "description": "Cancela la reserva de Perukai que se hizo arriba (`{{nroReserva}}`). El portal la busca, le pide a Perukai que la cancele **por SOAP** y, si la cancela, la marca Cancelada en su base.\n\n**Esperado:** 200 con `estado: CANCELADA`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaReserva}}\",\n  \"hora\": \"20:30\",\n  \"cantAdultos\": 3,\n  \"cantMenores\": 0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('MODIFICADA', () => pm.expect(pm.response.json().estado).to.eql('MODIFICADA'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 18 - Modificar sin lugar (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{nroReserva}}/modificacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{nroReserva}}",
+                "modificacion"
+              ]
+            },
+            "description": "Cancela la reserva de Perukai que se hizo arriba (`{{nroReserva}}`). El portal la busca, le pide a Perukai que la cancele **por SOAP** y, si la cancela, la marca Cancelada en su base.\n\n**Esperado:** 200 con `estado: CANCELADA`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaReserva}}\",\n  \"hora\": \"20:30\",\n  \"cantAdultos\": 100,\n  \"cantMenores\": 0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));",
+                  "pm.test('RECHAZADA', () => pm.expect(pm.response.json().estado).to.eql('RECHAZADA'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Req 18 - Cancelar reserva",
           "request": {
             "method": "PUT",

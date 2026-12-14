@@ -11,6 +11,8 @@ public class Constantes {
     public static final String CONFIRMADA = "CONFIRMADA";
     public static final String RECHAZADA = "RECHAZADA";
     public static final String CANCELADA = "CANCELADA";
+    public static final String MODIFICADA = "MODIFICADA";
+
 
     public static final String COSTO_RESERVA = "RESERVA";
 

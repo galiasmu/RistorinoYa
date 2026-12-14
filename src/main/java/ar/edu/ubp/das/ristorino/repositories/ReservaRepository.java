@@ -91,6 +91,7 @@ public class ReservaRepository {
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
+    //Obtengo una reserva de un cliente especifico
     public ReservaCliente getReservaCliente(int nroCliente, int nroReserva) {
         String procedureName = "get_reserva_cliente";
         String schemaName = "dbo";
@@ -108,4 +109,24 @@ public class ReservaRepository {
 
         return result.isEmpty() ? null : result.get(0);
     }
+
+    public void modificarReserva(int nroCliente, int nroReserva, ReservaRequest reserva ) {
+        String procedureName = "upd_reserva_modificada";
+        String schemaName = "dbo";
+
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("nro_reserva", nroReserva)
+                .addValue("fecha_reserva", Date.valueOf(LocalDate.parse(reserva.getFecha())))
+                .addValue("hora_reserva", Time.valueOf(LocalTime.parse(reserva.getHora())))
+                .addValue("cant_adultos", reserva.getCantAdultos())
+                .addValue("cant_menores", reserva.getCantMenores());
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+
+
+    }
+
+
 }

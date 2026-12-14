@@ -75,6 +75,15 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     }
 
     @Override
+    public ReservaExternaResponse modificarReserva(String codReserva, ReservaExternaRequest reserva) {
+        return nuevoCliente()
+                .path("/reservas/" + codReserva + "/modificacion")
+                .method(HttpMethod.PUT)
+                .put(reserva)
+                .execute(ReservaExternaResponse.class);
+    }
+
+    @Override
     public List<ContenidoExterno> obtenerContenidos() {
         try {
             List<ContenidoExterno> contenidos = nuevoCliente()

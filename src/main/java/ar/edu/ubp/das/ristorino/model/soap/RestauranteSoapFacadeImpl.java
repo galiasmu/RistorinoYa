@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.model.soap;
 
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
+import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.restaurante.*;
@@ -67,6 +68,15 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
         return clienteParaOperacion("cancelarReserva")
                 .callServiceForObject(ReservaExternaResponse.class, "cancelarReservaResponse", params);
 
+    }
+
+    @Override
+    public ReservaExternaResponse modificarReserva(String codReserva, ReservaExternaRequest reserva) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("codReserva", codReserva);
+        params.put("reserva", reserva);
+        return clienteParaOperacion("modificarReserva")
+                .callServiceForObject(ReservaExternaResponse.class, "modificarReservaResponse", params);
     }
 
     @Override

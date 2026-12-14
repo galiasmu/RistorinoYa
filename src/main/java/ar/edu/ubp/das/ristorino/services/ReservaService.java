@@ -17,4 +17,7 @@ public interface ReservaService {
 
     // Req 18: cancelar reservas
     ReservaResponse cancelarReserva(int nroCliente, int nroReserva);
+
+    // Modificar Reserva
+    ReservaResponse modificarReserva(int nroCliente, int nroReserva, ReservaRequest reserva );
 }
