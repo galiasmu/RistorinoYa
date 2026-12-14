@@ -1,9 +1,6 @@
 package ar.edu.ubp.das.ristorino.repositories;
 
-import ar.edu.ubp.das.ristorino.beans.Costo;
-import ar.edu.ubp.das.ristorino.beans.ReservaCliente;
-import ar.edu.ubp.das.ristorino.beans.ReservaCriteria;
-import ar.edu.ubp.das.ristorino.beans.ReservaRequest;
+import ar.edu.ubp.das.ristorino.beans.*;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -82,5 +79,33 @@ public class ReservaRepository {
                 params,
                 "resultSet",
                 ReservaCliente.class);
+    }
+    public void cancelarReserva(int nroCliente, int nroReserva) {
+        String procedureName = "upd_reserva_cancelada";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("nro_reserva", nroReserva);
+
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
+    public ReservaCliente getReservaCliente(int nroCliente, int nroReserva) {
+        String procedureName = "get_reserva_cliente";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("nro_reserva", nroReserva);
+
+        List<ReservaCliente> result = simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                ReservaCliente.class);
+
+        return result.isEmpty() ? null : result.get(0);
     }
 }

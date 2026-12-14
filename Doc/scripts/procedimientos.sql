@@ -478,6 +478,8 @@ BEGIN
 END;
 GO
 
+
+
 CREATE OR ALTER PROCEDURE dbo.upd_descripcion_restaurante
     @nro_restaurante  INT,
     @descripcion      VARCHAR(1000)
@@ -704,6 +706,34 @@ BEGIN
       AND (@fecha_desde IS NULL OR rr.fecha_reserva >= @fecha_desde)
       AND (@fecha_hasta IS NULL OR rr.fecha_reserva <= @fecha_hasta)
     ORDER BY rr.fecha_reserva DESC, rr.hora_reserva DESC;
+END;
+GO
+
+
+
+CREATE OR ALTER PROCEDURE dbo.upd_reserva_cancelada
+    @nro_cliente    INT,
+    @nro_reserva    INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.reservas_restaurantes
+    SET cod_estado = 2, fecha_cancelacion = SYSDATETIME()
+    WHERE @nro_cliente = nro_cliente and @nro_reserva = nro_reserva;
+END;
+GO
+
+--Traera una reserva de un cliente especifico para luego lograr cancelarla o realizar otra tarea
+
+CREATE OR ALTER PROCEDURE dbo.get_reserva_cliente
+@nro_cliente INT,
+@nro_reserva INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT nro_reserva, nro_restaurante, cod_reserva_sucursal
+        from dbo.reservas_restaurantes
+    WHERE nro_cliente = @nro_cliente and @nro_reserva = nro_reserva;
 END;
 GO
 

@@ -1649,7 +1649,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                  "pm.test('Status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "pm.collectionVariables.set('nroReserva', pm.response.json().nroReserva);"
                 ]
               }
             }
@@ -1883,6 +1884,70 @@
               }
             }
           ]
+        },
+        {
+          "name": "Req 18 - Cancelar reserva",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{nroReserva}}/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{nroReserva}}",
+                "cancelacion"
+              ]
+            },
+            "description": "Cancela la reserva de Perukai que se hizo arriba (`{{nroReserva}}`). El portal la busca, le pide a Perukai que la cancele **por SOAP** y, si la cancela, la marca Cancelada en su base.\n\n**Esperado:** 200 con `estado: CANCELADA`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 18 - Cancelar otra vez (409)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{nroReserva}}/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{nroReserva}}",
+                "cancelacion"
+              ]
+            },
+            "description": "La misma reserva otra vez.\n\n**Esperado:** 409 con `estado: RECHAZADA` y `motivo: YA_CANCELADA`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));"
+                ]
+              }
+            }
+          ]
         }
       ],
       "description": "Confirmación de reservas en tiempo real con el restaurante y consulta de las reservas del cliente. Necesita el token de la carpeta 1."
@@ -2050,6 +2115,10 @@
     {
       "key": "clickContenido",
       "value": "1"
+    },
+    {
+      "key": "nroReserva",
+      "value": ""
     }
   ]
 }

@@ -21,6 +21,16 @@ public class ReservaCliente {
     private String estado;
     private BigDecimal costoReserva;
 
+    public int getNroRestaurante() {
+        return nroRestaurante;
+    }
+
+    public void setNroRestaurante(int nroRestaurante) {
+        this.nroRestaurante = nroRestaurante;
+    }
+
+    private int nroRestaurante;
+
     public int getNroReserva() {
         return nroReserva;
     }

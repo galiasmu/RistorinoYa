@@ -20,6 +20,10 @@ public interface RestauranteFacade {
     // Req 38: registra la reserva en el sistema del restaurante
     ReservaExternaResponse registrarReserva(ReservaExternaRequest reserva);
 
+    // Req 40: Cancelar reserva
+    ReservaExternaResponse cancelarReserva(String codReserva);
+
+
     // Req 46: contenidos que el restaurante quiere publicar (el portal los guarda después)
     List<ContenidoExterno> obtenerContenidos();
 

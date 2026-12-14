@@ -61,6 +61,15 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
     }
 
     @Override
+    public ReservaExternaResponse cancelarReserva(String codReserva) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("codReserva", codReserva);
+        return clienteParaOperacion("cancelarReserva")
+                .callServiceForObject(ReservaExternaResponse.class, "cancelarReservaResponse", params);
+
+    }
+
+    @Override
     public List<ContenidoExterno> obtenerContenidos() {
         try {
             List<ContenidoExterno> contenidos = clienteParaOperacion("obtenerContenidos")

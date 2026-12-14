@@ -14,4 +14,7 @@ public interface ReservaService {
 
     // Req 16
     List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, ReservaCriteria criteria);
+
+    // Req 18: cancelar reservas
+    ReservaResponse cancelarReserva(int nroCliente, int nroReserva);
 }
