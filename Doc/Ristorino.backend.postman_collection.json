@@ -1886,7 +1886,7 @@
           ]
         },
         {
-          "name": "Req 18 - Modificar reserva",
+          "name": "Req 17 - Modificar reserva",
           "request": {
             "method": "PUT",
             "header": [
@@ -1928,7 +1928,7 @@
           ]
         },
         {
-          "name": "Req 18 - Modificar sin lugar (409)",
+          "name": "Req 17 - Modificar sin lugar (409)",
           "request": {
             "method": "PUT",
             "header": [
