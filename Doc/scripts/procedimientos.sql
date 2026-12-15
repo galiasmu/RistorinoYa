@@ -559,6 +559,51 @@ BEGIN
 END;
 GO
 
+
+CREATE OR ALTER PROCEDURE dbo.upd_cliente
+    @nro_cliente    INT,
+    @apellido       VARCHAR(100),
+    @nombre         VARCHAR(100),
+    @telefonos      VARCHAR(100) = NULL,
+    @nro_localidad  INT          = NULL
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.clientes
+    SET apellido      = @apellido,
+        nombre        = @nombre,
+        telefonos     = @telefonos,
+        nro_localidad = @nro_localidad
+    WHERE nro_cliente = @nro_cliente;
+
+    --devuelve el cliente ya modificado
+    SELECT nro_cliente, apellido, nombre, correo, telefonos, nro_localidad, habilitado
+    FROM dbo.clientes
+    WHERE nro_cliente = @nro_cliente;
+END;
+GO
+--Test de udp_cliente
+EXEC dbo.upd_cliente @nro_cliente = 3, @apellido = 'Prueba', @nombre = 'Gali', @telefonos = '351-0000000';
+
+CREATE OR ALTER PROCEDURE dbo.upd_clave_cliente
+    @nro_cliente    INT,
+    @clave          VARCHAR(100)
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.clientes
+    SET clave         = @clave
+    WHERE nro_cliente = @nro_cliente;
+END;
+GO
+
+select *
+from dbo.clientes
+
+
+
 -- ============================================================
 -- CATÁLOGOS
 -- ============================================================

@@ -1,10 +1,6 @@
 package ar.edu.ubp.das.ristorino.services;
 
-import ar.edu.ubp.das.ristorino.beans.Cliente;
-import ar.edu.ubp.das.ristorino.beans.LoginRequest;
-import ar.edu.ubp.das.ristorino.beans.LoginResponse;
-import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
-import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
+import ar.edu.ubp.das.ristorino.beans.*;
 
 public interface AuthService {
 
@@ -18,4 +14,11 @@ public interface AuthService {
     void logout(String token);
 
     Cliente getPerfil(int nroCliente);
+
+    //Modificar Cliente
+    Cliente modificarPerfil(int nroCliente, Cliente cliente);
+
+    //Cambiar clave cliente
+
+    boolean modificarClave(int nroCliente, CambioClaveRequest cambioClave);
 }

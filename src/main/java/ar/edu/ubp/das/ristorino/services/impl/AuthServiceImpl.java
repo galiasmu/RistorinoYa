@@ -1,10 +1,6 @@
 package ar.edu.ubp.das.ristorino.services.impl;
 
-import ar.edu.ubp.das.ristorino.beans.Cliente;
-import ar.edu.ubp.das.ristorino.beans.LoginRequest;
-import ar.edu.ubp.das.ristorino.beans.LoginResponse;
-import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
-import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
+import ar.edu.ubp.das.ristorino.beans.*;
 import ar.edu.ubp.das.ristorino.components.JwtTokenProvider;
 import ar.edu.ubp.das.ristorino.repositories.ClienteRepository;
 import ar.edu.ubp.das.ristorino.services.AuthService;
@@ -61,5 +57,22 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public Cliente getPerfil(int nroCliente) {
         return clienteRepository.getCliente(nroCliente);
+    }
+
+    @Override
+    public Cliente modificarPerfil(int nroCliente, Cliente cliente) {return clienteRepository.modificarPerfil(nroCliente, cliente);}
+
+    @Override
+    public boolean modificarClave(int nroCliente, CambioClaveRequest cambioClave) {
+        String correo = clienteRepository.getCliente(nroCliente).getCorreo();
+        Cliente cliente = clienteRepository.findByCorreo(correo);
+
+        if (!passwordEncoder.matches(cambioClave.getClaveActual(), cliente.getClave())) {
+            return false;
+        }
+        clienteRepository.modificarClave(nroCliente, passwordEncoder.encode(cambioClave.getClaveNueva()));
+
+        return true;
+
     }
 }

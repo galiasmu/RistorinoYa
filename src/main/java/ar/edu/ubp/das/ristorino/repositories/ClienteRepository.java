@@ -77,4 +77,36 @@ public class ClienteRepository {
 
         return result.isEmpty() ? null : result.get(0);
     }
+
+    public Cliente modificarPerfil(int nroCliente, Cliente cliente) {
+        String procedureName = "upd_cliente";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("apellido", cliente.getApellido())
+                .addValue("nombre", cliente.getNombre())
+                .addValue("telefonos", cliente.getTelefonos())
+                .addValue("nro_localidad", cliente.getNroLocalidad());
+
+        List<Cliente> result = simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                Cliente.class);
+
+        return result.isEmpty() ? null : result.get(0);
+    }
+
+    public void modificarClave(int nroCliente, String claveHash) {
+        String procedureName = "upd_clave_cliente";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("clave", claveHash);
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
 }
