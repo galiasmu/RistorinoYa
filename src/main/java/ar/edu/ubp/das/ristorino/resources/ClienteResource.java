@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.CambioClaveRequest;
 import ar.edu.ubp.das.ristorino.beans.Cliente;
+import ar.edu.ubp.das.ristorino.beans.PreferenciaCliente;
 import ar.edu.ubp.das.ristorino.services.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/clientes")
@@ -40,5 +43,17 @@ public class ClienteResource {
                 : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
 
+    //Editar preferencias clientes
+    @GetMapping("/me/preferencias")
+    public ResponseEntity<List<PreferenciaCliente>> preferenciaCliente(@AuthenticationPrincipal Jwt jwt) {
+        List<PreferenciaCliente> preferenciaCliente = authService.getPreferenciasCliente(Integer.parseInt(jwt.getSubject()));
+        return ResponseEntity.ok(preferenciaCliente);
+    }
+
+    @PutMapping("/me/preferencias")
+    public ResponseEntity<Void> modificarPreferenciasClientes(@AuthenticationPrincipal Jwt jwt, @RequestBody List<PreferenciaCliente> preferencias) {
+        authService.modificarPreferencias(Integer.parseInt(jwt.getSubject()), preferencias);
+        return ResponseEntity.ok().build();
+    }
 
 }

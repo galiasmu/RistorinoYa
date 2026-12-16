@@ -9,6 +9,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class AuthServiceImpl implements AuthService {
@@ -75,4 +77,18 @@ public class AuthServiceImpl implements AuthService {
         return true;
 
     }
+
+    //Preferencias de los clientes
+    @Override
+    public List<PreferenciaCliente> getPreferenciasCliente(int nroCliente) {
+        return clienteRepository.getPreferenciasCliente(nroCliente);
+    }
+
+    @Override
+    public void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias) {
+        clienteRepository.modificarPreferencias(nroCliente, preferencias);
+    }
+
+
+
 }

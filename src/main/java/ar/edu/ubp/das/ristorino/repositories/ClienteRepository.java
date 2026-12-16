@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.Cliente;
+import ar.edu.ubp.das.ristorino.beans.PreferenciaCliente;
 import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
@@ -109,4 +110,35 @@ public class ClienteRepository {
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
+    //repository de preferencias del cliente en comidas
+
+    public List<PreferenciaCliente> getPreferenciasCliente(int nroCliente)  {
+
+        String procedureName = "get_preferencias_clientes";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente);
+
+        List<PreferenciaCliente> result = simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                PreferenciaCliente.class);
+
+        return result;
+    }
+
+    public void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias) {
+        String procedureName = "upd_preferencias_cliente";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("preferencias", gson.toJson(preferencias));
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
+
 }

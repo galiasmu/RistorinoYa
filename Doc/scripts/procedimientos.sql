@@ -559,6 +559,36 @@ BEGIN
 END;
 GO
 
+--Son las preferencias de menus/comidas que el cliente selecciona
+CREATE OR ALTER PROCEDURE dbo.get_preferencias_clientes
+@nro_cliente INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT cod_categoria, nro_valor_dominio
+    FROM dbo.preferencias_clientes
+    WHERE nro_cliente = @nro_cliente;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.upd_preferencias_cliente
+    @nro_cliente    INT,
+    @preferencias    NVARCHAR(MAX)
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.preferencias_clientes
+           WHERE nro_cliente = @nro_cliente;
+
+    INSERT INTO dbo.preferencias_clientes (nro_cliente, cod_categoria, nro_valor_dominio, observaciones)
+    SELECT DISTINCT @nro_cliente, codCategoria, nroValorDominio, observaciones
+    FROM OPENJSON(COALESCE(@preferencias, N'[]'))
+                  WITH (codCategoria INT, nroValorDominio INT, observaciones VARCHAR(255));
+
+END;
+GO
+
 
 CREATE OR ALTER PROCEDURE dbo.upd_cliente
     @nro_cliente    INT,
@@ -598,12 +628,6 @@ BEGIN
     WHERE nro_cliente = @nro_cliente;
 END;
 GO
-
-select *
-from dbo.clientes
-
-
-
 -- ============================================================
 -- CATÁLOGOS
 -- ============================================================
@@ -625,6 +649,9 @@ BEGIN
     ORDER BY d.cod_categoria, d.nro_valor_dominio;
 END;
 GO
+
+
+
 
 CREATE OR ALTER PROCEDURE dbo.get_localidades
 AS

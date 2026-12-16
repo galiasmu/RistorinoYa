@@ -2,6 +2,8 @@ package ar.edu.ubp.das.ristorino.services;
 
 import ar.edu.ubp.das.ristorino.beans.*;
 
+import java.util.List;
+
 public interface AuthService {
 
     // Req 1
@@ -21,4 +23,9 @@ public interface AuthService {
     //Cambiar clave cliente
 
     boolean modificarClave(int nroCliente, CambioClaveRequest cambioClave);
+
+    //Preferencias de los clientes
+    List<PreferenciaCliente> getPreferenciasCliente(int nroCliente);
+    void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias);
+
 }
