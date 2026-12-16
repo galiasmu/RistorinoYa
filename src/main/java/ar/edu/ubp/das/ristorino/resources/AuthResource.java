@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.LoginRequest;
 import ar.edu.ubp.das.ristorino.beans.LoginResponse;
+import ar.edu.ubp.das.ristorino.beans.RecuperarClaveRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
 import ar.edu.ubp.das.ristorino.services.AuthService;
@@ -35,6 +36,17 @@ public class AuthResource {
         return respuesta == null
                 ? ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
                 : ResponseEntity.ok(respuesta);
+    }
+
+    // Req 3: recuperar la clave → 200 | 400 claves distintas | 409 el correo y el teléfono no coinciden
+    @PutMapping("/recuperar-clave")
+    public ResponseEntity<Void> recuperarClave(@RequestBody RecuperarClaveRequest recuperacion) {
+        if (recuperacion.getClaveNueva() == null || !recuperacion.getClaveNueva().equals(recuperacion.getConfirmacionClave())) {
+            return ResponseEntity.badRequest().build();
+        }
+        return authService.recuperarClave(recuperacion)
+                ? ResponseEntity.ok().build()
+                : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
 
     // Req 5: cerrar sesión (invalida el token: SecurityConfig rechaza los tokens revocados)

@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.services.impl;
 
 
+import ar.edu.ubp.das.ristorino.beans.Costo;
 import ar.edu.ubp.das.ristorino.beans.Liquidacion;
 import ar.edu.ubp.das.ristorino.beans.LiquidacionCriteria;
 import ar.edu.ubp.das.ristorino.repositories.LiquidacionRepository;
@@ -20,5 +21,15 @@ public class LiquidacionServiceImpl implements LiquidacionService {
     @Override
     public List<Liquidacion> getLiquidacionMensual(LiquidacionCriteria criteria) {
         return liquidacionRepository.getLiquidacionMensual(criteria);
+    }
+
+    @Override
+    public List<Costo> getCostos() {
+        return liquidacionRepository.getCostos();
+    }
+
+    @Override
+    public void insCosto(Costo costo) {
+        liquidacionRepository.insCosto(costo);
     }
 }

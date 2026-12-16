@@ -2,6 +2,8 @@ package ar.edu.ubp.das.ristorino.services;
 
 import ar.edu.ubp.das.ristorino.beans.ClickRequest;
 import ar.edu.ubp.das.ristorino.beans.Contenido;
+import ar.edu.ubp.das.ristorino.beans.ContenidoAdmin;
+import ar.edu.ubp.das.ristorino.beans.ContenidoCriteria;
 
 import java.util.List;
 
@@ -21,4 +23,9 @@ public interface ContenidoService {
 
     // Req 34/48: genera con IA el texto de los contenidos que todavía no lo tienen
     int generarContenidosPromocionales();
+
+    // Req 32 y 33: el administrador ve y borra lo que generó la IA
+    List<ContenidoAdmin> getContenidosGenerados(ContenidoCriteria criteria);
+
+    void eliminarContenidoGenerado(int nroRestaurante, int nroContenido);
 }

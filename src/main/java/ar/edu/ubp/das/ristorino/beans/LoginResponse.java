@@ -6,6 +6,7 @@ public class LoginResponse {
     private String apellido;
     private String nombre;
     private String correo;
+    private String rol;
 
     public String getToken() {
         return token;
@@ -45,5 +46,13 @@ public class LoginResponse {
 
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 }

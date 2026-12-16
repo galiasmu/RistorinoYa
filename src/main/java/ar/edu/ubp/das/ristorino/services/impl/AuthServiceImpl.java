@@ -43,11 +43,12 @@ public class AuthServiceImpl implements AuthService {
         }
 
         LoginResponse respuesta = new LoginResponse();
-        respuesta.setToken(jwtTokenProvider.generarToken(cliente.getNroCliente(), cliente.getCorreo()));
+        respuesta.setToken(jwtTokenProvider.generarToken(cliente.getNroCliente(), cliente.getCorreo(), cliente.getRol()));
         respuesta.setNroCliente(cliente.getNroCliente());
         respuesta.setApellido(cliente.getApellido());
         respuesta.setNombre(cliente.getNombre());
         respuesta.setCorreo(cliente.getCorreo());
+        respuesta.setRol(cliente.getRol());
         return respuesta;
     }
 
@@ -78,6 +79,17 @@ public class AuthServiceImpl implements AuthService {
 
     }
 
+    // Req 3: sin mail, el cliente demuestra quién es con el correo y el teléfono que registró
+    @Override
+    public boolean recuperarClave(RecuperarClaveRequest recuperacion) {
+        Cliente cliente = clienteRepository.findByCorreo(recuperacion.getCorreo());
+        if (cliente == null || !recuperacion.getTelefonos().equals(cliente.getTelefonos())) {
+            return false;
+        }
+        clienteRepository.modificarClave(cliente.getNroCliente(), passwordEncoder.encode(recuperacion.getClaveNueva()));
+        return true;
+    }
+
     //Preferencias de los clientes
     @Override
     public List<PreferenciaCliente> getPreferenciasCliente(int nroCliente) {
@@ -87,6 +99,18 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias) {
         clienteRepository.modificarPreferencias(nroCliente, preferencias);
+    }
+
+    // Req 23
+    @Override
+    public List<Cliente> getClientes(ClienteCriteria criteria) {
+        return clienteRepository.getClientes(criteria);
+    }
+
+    // Req 24
+    @Override
+    public Cliente modificarCliente(int nroCliente, Cliente cliente) {
+        return clienteRepository.modificarClienteAdmin(nroCliente, cliente);
     }
 
 

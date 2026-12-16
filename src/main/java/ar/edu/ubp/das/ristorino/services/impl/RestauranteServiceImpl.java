@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.services.impl;
 
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
 import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
@@ -67,6 +68,28 @@ public class RestauranteServiceImpl implements RestauranteService {
         RestauranteExterno restaurante =
                 obtenerFacade(nroRestaurante).obtenerRestaurante();
         restauranteRepository.updDescripcion(nroRestaurante, restaurante.getDescripcion());
+    }
+
+    // Req 25 a 28: administración de restaurantes. Dar de alta es cargar filas en configuracion_restaurantes:
+    // la Factory ya sabe crear la facade REST o SOAP con esos datos, sin tocar código
+    @Override
+    public List<RestauranteAdmin> getRestaurantesAdmin() {
+        return restauranteRepository.getRestaurantesAdmin();
+    }
+
+    @Override
+    public Integer insRestaurante(RestauranteAdmin restaurante) {
+        return restauranteRepository.insRestaurante(restaurante);
+    }
+
+    @Override
+    public void modificarRestaurante(int nroRestaurante, RestauranteAdmin restaurante) {
+        restauranteRepository.updRestaurante(nroRestaurante, restaurante);
+    }
+
+    @Override
+    public void bajaRestaurante(int nroRestaurante) {
+        restauranteRepository.bajaRestaurante(nroRestaurante);
     }
 
     @Override

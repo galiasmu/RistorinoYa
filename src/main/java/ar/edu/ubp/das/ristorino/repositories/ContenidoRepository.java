@@ -2,6 +2,8 @@ package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.ClickPendiente;
 import ar.edu.ubp.das.ristorino.beans.Contenido;
+import ar.edu.ubp.das.ristorino.beans.ContenidoAdmin;
+import ar.edu.ubp.das.ristorino.beans.ContenidoCriteria;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ContenidoExterno;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
@@ -10,11 +12,10 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.sql.Types;
 import java.util.List;
 import java.util.Map;
-
-import static ar.edu.ubp.das.ristorino.utils.Constantes.DIAS_VIGENCIA_CONTENIDO;
 
 @Repository
 public class ContenidoRepository {
@@ -38,8 +39,9 @@ public class ContenidoRepository {
                 Contenido.class);
     }
 
-    // Req 46: alta o modificación de un contenido recibido del restaurante
-    public void insUpdContenido(int nroRestaurante, ContenidoExterno contenido) {
+    // Req 46: alta o modificación de un contenido recibido del restaurante.
+    // diasVigencia sale de la regla DIAS_VIGENCIA_PROMOS (Req 30)
+    public void insUpdContenido(int nroRestaurante, ContenidoExterno contenido, int diasVigencia) {
         String procedureName = "ins_upd_contenido_restaurante";
         String schemaName = "dbo";
 
@@ -50,7 +52,7 @@ public class ContenidoRepository {
                 .addValue("contenido_a_publicar", contenido.getContenidoAPublicar())
                 .addValue("imagen_a_publicar", contenido.getImagenAPublicar())
                 .addValue("costo_click", contenido.getCostoClick())
-                .addValue("dias_vigencia", DIAS_VIGENCIA_CONTENIDO);
+                .addValue("dias_vigencia", diasVigencia);
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
@@ -80,7 +82,8 @@ public class ContenidoRepository {
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
 
-    public Integer insClick(int nroRestaurante, int nroIdioma, int nroContenido, Integer nroCliente) {
+    // costoClick: el fee vigente de la tabla costos (Req 31)
+    public Integer insClick(int nroRestaurante, int nroIdioma, int nroContenido, Integer nroCliente, BigDecimal costoClick) {
         String procedureName = "ins_click_contenido";
         String schemaName = "dbo";
 
@@ -89,6 +92,7 @@ public class ContenidoRepository {
                 .addValue("nro_idioma", nroIdioma)
                 .addValue("nro_contenido", nroContenido)
                 .addValue("nro_cliente", nroCliente)
+                .addValue("costo_click", costoClick)
                 .addValue("nro_click", null, Types.INTEGER); //OUTPUT
 
         Map<String, Object> out = simpleJdbcCallFactory.executeWithOutputs(procedureName, schemaName, params);
@@ -120,6 +124,36 @@ public class ContenidoRepository {
                 .addValue("nro_idioma", click.getNroIdioma())
                 .addValue("nro_contenido", click.getNroContenido())
                 .addValue("nro_click", click.getNroClick());
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
+
+    // Req 32: textos generados por la IA, con filtros por restaurante, idioma y vigencia
+    public List<ContenidoAdmin> getContenidosGenerados(ContenidoCriteria criteria) {
+        String procedureName = "get_contenidos_generados";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", criteria.getNroRestaurante())
+                .addValue("cod_idioma", criteria.getCodIdioma())
+                .addValue("solo_vigentes", criteria.isSoloVigentes());
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                ContenidoAdmin.class);
+    }
+
+    // Req 33: borra el texto de la IA (en los dos idiomas) de una promo
+    public void eliminarContenidoGenerado(int nroRestaurante, int nroContenido) {
+        String procedureName = "del_contenido_promocional";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", nroRestaurante)
+                .addValue("nro_contenido", nroContenido);
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }

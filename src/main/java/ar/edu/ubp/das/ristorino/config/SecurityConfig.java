@@ -40,6 +40,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                     // Requieren sesión iniciada: confirmar y ver reservas, perfil y cerrar sesión (Req 2, 5, 15, 16)
                     .requestMatchers("/reservas/**", "/clientes/**", "/auth/logout").authenticated()
+                    // Administración (Req 23 a 33): solo un usuario con rol ADMIN (el "scope" de su token)
+                    .requestMatchers("/admin/**").hasAuthority("SCOPE_ADMIN")
                     // El resto del portal se navega sin autenticarse
                     .anyRequest().permitAll()
             )

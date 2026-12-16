@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.services;
 
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
@@ -26,4 +27,13 @@ public interface RestauranteService {
 
     // Req 11: trae la descripción del restaurante y la guarda en el portal
     void actualizarRestaurante(int nroRestaurante);
+
+    // Administración de restaurantes (Req 25 a 28)
+    List<RestauranteAdmin> getRestaurantesAdmin();
+
+    Integer insRestaurante(RestauranteAdmin restaurante);
+
+    void modificarRestaurante(int nroRestaurante, RestauranteAdmin restaurante);
+
+    void bajaRestaurante(int nroRestaurante);
 }

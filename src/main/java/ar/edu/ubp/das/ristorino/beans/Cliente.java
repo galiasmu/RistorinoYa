@@ -9,6 +9,7 @@ public class Cliente {
     private String telefonos;
     private Integer nroLocalidad;
     private boolean habilitado;
+    private String rol;
 
     public int getNroCliente() {
         return nroCliente;
@@ -72,5 +73,13 @@ public class Cliente {
 
     public void setHabilitado(boolean habilitado) {
         this.habilitado = habilitado;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 }

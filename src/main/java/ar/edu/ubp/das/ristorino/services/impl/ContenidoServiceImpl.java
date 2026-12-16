@@ -3,6 +3,9 @@ package ar.edu.ubp.das.ristorino.services.impl;
 import ar.edu.ubp.das.ristorino.beans.ClickPendiente;
 import ar.edu.ubp.das.ristorino.beans.ClickRequest;
 import ar.edu.ubp.das.ristorino.beans.Contenido;
+import ar.edu.ubp.das.ristorino.beans.ContenidoAdmin;
+import ar.edu.ubp.das.ristorino.beans.ContenidoCriteria;
+import ar.edu.ubp.das.ristorino.beans.Costo;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ClickExternoRequest;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ClickExternoResponse;
@@ -11,6 +14,8 @@ import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 import ar.edu.ubp.das.ristorino.model.ia.MotorIAFacade;
 import ar.edu.ubp.das.ristorino.repositories.ContenidoRepository;
+import ar.edu.ubp.das.ristorino.repositories.ReglaRepository;
+import ar.edu.ubp.das.ristorino.repositories.ReservaRepository;
 import ar.edu.ubp.das.ristorino.services.ContenidoService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
@@ -20,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import static ar.edu.ubp.das.ristorino.utils.Constantes.IDIOMA_POR_DEFECTO;
+import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
 @Service
 @Transactional
@@ -35,6 +40,12 @@ public class ContenidoServiceImpl implements ContenidoService {
     @Autowired
     private MotorIAFacade motorIAFacade;
 
+    @Autowired
+    private ReglaRepository reglaRepository;
+
+    @Autowired
+    private ReservaRepository reservaRepository;
+
     @Override
     public List<Contenido> getContenidosVigentes(String codIdioma, Integer nroRestaurante) {
         return contenidoRepository.getContenidosVigentes(codIdioma, nroRestaurante);
@@ -42,17 +53,21 @@ public class ContenidoServiceImpl implements ContenidoService {
 
     @Override
     public Integer registrarClick(ClickRequest click, Integer nroCliente) {
-        return contenidoRepository.insClick(click.getNroRestaurante(), click.getNroIdioma(), click.getNroContenido(), nroCliente);
+        // El fee del clic es el vigente en la tabla costos, igual que el de la reserva (Req 31)
+        Costo costo = reservaRepository.getCostoVigente(COSTO_CLICK);
+        return contenidoRepository.insClick(click.getNroRestaurante(), click.getNroIdioma(), click.getNroContenido(), nroCliente,
+                costo == null ? null : costo.getMonto());
     }
 
     @Override
     public int actualizarContenidos(int nroRestaurante) {
         // Primero las sucursales: el restaurante entrega cada contenido una sola vez y algunos son de una sucursal
         restauranteService.actualizarSucursales(nroRestaurante);
+        int diasVigencia = reglaRepository.getRegla(REGLA_DIAS_VIGENCIA_PROMOS).getValor();
         int guardados = 0;
         for (ContenidoExterno contenido : restauranteService.obtenerFacade(nroRestaurante).obtenerContenidos()) {
             try {
-                contenidoRepository.insUpdContenido(nroRestaurante, contenido);
+                contenidoRepository.insUpdContenido(nroRestaurante, contenido, diasVigencia);
                 guardados++;
             } catch (Exception e) {
                 System.err.println("Error al guardar el contenido " + contenido.getNroContenido() + ": " + e.getMessage());
@@ -96,6 +111,16 @@ public class ContenidoServiceImpl implements ContenidoService {
             generados++;
         }
         return generados;
+    }
+
+    @Override
+    public List<ContenidoAdmin> getContenidosGenerados(ContenidoCriteria criteria) {
+        return contenidoRepository.getContenidosGenerados(criteria);
+    }
+
+    @Override
+    public void eliminarContenidoGenerado(int nroRestaurante, int nroContenido) {
+        contenidoRepository.eliminarContenidoGenerado(nroRestaurante, nroContenido);
     }
 
     private ClickExternoRequest transformarClick(ClickPendiente pendiente) {

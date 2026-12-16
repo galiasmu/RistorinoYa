@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.Cliente;
+import ar.edu.ubp.das.ristorino.beans.ClienteCriteria;
 import ar.edu.ubp.das.ristorino.beans.PreferenciaCliente;
 import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
@@ -139,6 +140,46 @@ public class ClienteRepository {
                 .addValue("preferencias", gson.toJson(preferencias));
 
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
+
+    // Req 23: usuarios registrados, con búsqueda por texto y estado
+    public List<Cliente> getClientes(ClienteCriteria criteria) {
+        String procedureName = "get_clientes";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("texto", criteria.getTexto())
+                .addValue("habilitado", criteria.getHabilitado());
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                Cliente.class);
+    }
+
+    // Req 24: el administrador cambia los datos, el estado y el rol de un usuario
+    public Cliente modificarClienteAdmin(int nroCliente, Cliente cliente) {
+        String procedureName = "upd_cliente_admin";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("apellido", cliente.getApellido())
+                .addValue("nombre", cliente.getNombre())
+                .addValue("telefonos", cliente.getTelefonos())
+                .addValue("habilitado", cliente.isHabilitado())
+                .addValue("rol", cliente.getRol());
+
+        List<Cliente> result = simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                Cliente.class);
+
+        return result.isEmpty() ? null : result.get(0);
     }
 
 }

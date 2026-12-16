@@ -22,6 +22,7 @@ BEGIN
     SET NOCOUNT ON;
     SELECT r.nro_restaurante, r.razon_social, r.cuit
     FROM dbo.restaurantes r
+    WHERE r.habilitado = 1
     ORDER BY r.razon_social;
 END;
 GO
@@ -366,6 +367,7 @@ BEGIN
     JOIN dbo.restaurantes r ON r.nro_restaurante = c.nro_restaurante
     LEFT JOIN dbo.sucursales_restaurantes s ON s.nro_restaurante = c.nro_restaurante AND s.nro_sucursal = c.nro_sucursal
     WHERE @hoy BETWEEN c.fecha_ini_vigencia AND c.fecha_fin_vigencia
+      AND r.habilitado = 1
       AND (@nro_restaurante IS NULL OR c.nro_restaurante = @nro_restaurante)
       AND (c.nro_idioma = @nro_idioma
            OR (c.nro_idioma = 1 AND NOT EXISTS (SELECT 1 FROM dbo.contenidos_restaurantes c2
@@ -423,19 +425,21 @@ BEGIN
 END;
 GO
 
--- Clic en un contenido (Req 50). El costo es el del contenido. @nro_cliente NULL = visitante.
+-- Clic en un contenido (Req 50). @costo_click = fee vigente (tabla costos, Req 31); si no viene, el del contenido.
+-- @nro_cliente NULL = visitante.
 CREATE OR ALTER PROCEDURE dbo.ins_click_contenido
     @nro_restaurante  INT,
     @nro_idioma       INT,
     @nro_contenido    INT,
     @nro_cliente      INT = NULL,
+    @costo_click      DECIMAL(12,2) = NULL,
     @nro_click        INT OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
 
     INSERT INTO dbo.clicks_contenidos_restaurantes (nro_restaurante, nro_idioma, nro_contenido, nro_cliente, costo_click)
-    SELECT c.nro_restaurante, c.nro_idioma, c.nro_contenido, @nro_cliente, c.costo_click
+    SELECT c.nro_restaurante, c.nro_idioma, c.nro_contenido, @nro_cliente, COALESCE(@costo_click, c.costo_click)
     FROM dbo.contenidos_restaurantes c
     WHERE c.nro_restaurante = @nro_restaurante AND c.nro_idioma = @nro_idioma AND c.nro_contenido = @nro_contenido;
 
@@ -542,7 +546,7 @@ CREATE OR ALTER PROCEDURE dbo.get_cliente_por_correo
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT nro_cliente, apellido, nombre, clave, correo, telefonos, nro_localidad, habilitado
+    SELECT nro_cliente, apellido, nombre, clave, correo, telefonos, nro_localidad, habilitado, rol
     FROM dbo.clientes
     WHERE correo = @correo;
 END;
@@ -861,3 +865,387 @@ END;
 GO
 
 
+-- ============================================================
+-- FAVORITOS (Req 21)
+-- ============================================================
+
+CREATE OR ALTER PROCEDURE dbo.get_favoritos_cliente
+    @nro_cliente INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.nro_restaurante, r.razon_social, r.cuit, r.descripcion
+    FROM dbo.favoritos_clientes f
+    JOIN dbo.restaurantes r ON r.nro_restaurante = f.nro_restaurante
+    WHERE f.nro_cliente = @nro_cliente
+      AND r.habilitado = 1
+    ORDER BY r.razon_social;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.ins_favorito_cliente
+    @nro_cliente      INT,
+    @nro_restaurante  INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM dbo.favoritos_clientes
+                   WHERE nro_cliente = @nro_cliente AND nro_restaurante = @nro_restaurante)
+        INSERT INTO dbo.favoritos_clientes (nro_cliente, nro_restaurante)
+        VALUES (@nro_cliente, @nro_restaurante);
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.del_favorito_cliente
+    @nro_cliente      INT,
+    @nro_restaurante  INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.favoritos_clientes
+    WHERE nro_cliente = @nro_cliente AND nro_restaurante = @nro_restaurante;
+END;
+GO
+
+-- ============================================================
+-- ADMINISTRACIÓN: USUARIOS (Req 23 y 24)
+-- ============================================================
+
+CREATE OR ALTER PROCEDURE dbo.get_clientes
+    @texto       VARCHAR(150) = NULL,
+    @habilitado  BIT          = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT nro_cliente, apellido, nombre, correo, telefonos, nro_localidad, habilitado, rol
+    FROM dbo.clientes
+    WHERE (@texto IS NULL
+           OR (apellido + ' ' + nombre + ' ' + correo) COLLATE Modern_Spanish_CI_AI LIKE '%' + @texto + '%')
+      AND (@habilitado IS NULL OR habilitado = @habilitado)
+    ORDER BY apellido, nombre;
+END;
+GO
+
+-- El administrador cambia los datos, el estado (habilitado = puede iniciar sesión) y el rol
+CREATE OR ALTER PROCEDURE dbo.upd_cliente_admin
+    @nro_cliente  INT,
+    @apellido     VARCHAR(100),
+    @nombre       VARCHAR(100),
+    @telefonos    VARCHAR(100) = NULL,
+    @habilitado   BIT,
+    @rol          VARCHAR(10)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.clientes
+    SET apellido   = @apellido,
+        nombre     = @nombre,
+        telefonos  = @telefonos,
+        habilitado = @habilitado,
+        rol        = @rol
+    WHERE nro_cliente = @nro_cliente;
+
+    SELECT nro_cliente, apellido, nombre, correo, telefonos, nro_localidad, habilitado, rol
+    FROM dbo.clientes
+    WHERE nro_cliente = @nro_cliente;
+END;
+GO
+
+-- ============================================================
+-- ADMINISTRACIÓN: RESTAURANTES (Req 25 a 28)
+-- ============================================================
+
+-- Cada restaurante con su configuración (atributo/valor pivoteado, como get_configuracion_restaurante)
+CREATE OR ALTER PROCEDURE dbo.get_restaurantes_admin
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.nro_restaurante, r.razon_social, r.cuit, r.descripcion, r.habilitado,
+           (SELECT COUNT(*) FROM dbo.sucursales_restaurantes s WHERE s.nro_restaurante = r.nro_restaurante) AS cant_sucursales,
+           MAX(CASE WHEN c.cod_atributo = 'TIPO_SERVICIO' THEN c.valor END) AS tipo_servicio,
+           MAX(CASE WHEN c.cod_atributo = 'URL_SERVICIO'  THEN c.valor END) AS url_servicio,
+           MAX(CASE WHEN c.cod_atributo = 'TOKEN'         THEN c.valor END) AS token,
+           MAX(CASE WHEN c.cod_atributo = 'USUARIO'       THEN c.valor END) AS username,
+           MAX(CASE WHEN c.cod_atributo = 'PASSWORD'      THEN c.valor END) AS password,
+           MAX(CASE WHEN c.cod_atributo = 'NAMESPACE'     THEN c.valor END) AS namespace,
+           MAX(CASE WHEN c.cod_atributo = 'SERVICE_NAME'  THEN c.valor END) AS service_name,
+           MAX(CASE WHEN c.cod_atributo = 'PORT_NAME'     THEN c.valor END) AS port_name
+    FROM dbo.restaurantes r
+    LEFT JOIN dbo.configuracion_restaurantes c ON c.nro_restaurante = r.nro_restaurante
+    GROUP BY r.nro_restaurante, r.razon_social, r.cuit, r.descripcion, r.habilitado
+    ORDER BY r.nro_restaurante;
+END;
+GO
+
+-- Alta: el restaurante y las filas de configuracion_restaurantes que lee la Factory (REST o SOAP).
+-- Los atributos vacíos no se guardan (un REST no tiene usuario y un SOAP no tiene token).
+CREATE OR ALTER PROCEDURE dbo.ins_restaurante
+    @razon_social     VARCHAR(100),
+    @cuit             VARCHAR(13),
+    @descripcion      VARCHAR(1000) = NULL,
+    @tipo_servicio    VARCHAR(500),
+    @url_servicio     VARCHAR(500),
+    @token            VARCHAR(500)  = NULL,
+    @username         VARCHAR(500)  = NULL,
+    @password         VARCHAR(500)  = NULL,
+    @namespace        VARCHAR(500)  = NULL,
+    @service_name     VARCHAR(500)  = NULL,
+    @port_name        VARCHAR(500)  = NULL,
+    @nro_restaurante  INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRAN;
+
+    SET @nro_restaurante = COALESCE((SELECT MAX(nro_restaurante) FROM dbo.restaurantes), 0) + 1;
+
+    INSERT INTO dbo.restaurantes (nro_restaurante, razon_social, cuit, descripcion)
+    VALUES (@nro_restaurante, @razon_social, @cuit, @descripcion);
+
+    INSERT INTO dbo.configuracion_restaurantes (nro_restaurante, cod_atributo, valor)
+    SELECT @nro_restaurante, cod_atributo, valor
+    FROM (VALUES ('TIPO_SERVICIO', @tipo_servicio), ('URL_SERVICIO', @url_servicio), ('TOKEN', @token),
+                 ('USUARIO', @username), ('PASSWORD', @password), ('NAMESPACE', @namespace),
+                 ('SERVICE_NAME', @service_name), ('PORT_NAME', @port_name)) AS a (cod_atributo, valor)
+    WHERE valor IS NOT NULL AND valor <> '';
+
+    COMMIT;
+END;
+GO
+
+-- Modificación: los datos, el estado y la configuración (se borra y se vuelve a cargar, como upd_preferencias_cliente)
+CREATE OR ALTER PROCEDURE dbo.upd_restaurante
+    @nro_restaurante  INT,
+    @razon_social     VARCHAR(100),
+    @cuit             VARCHAR(13),
+    @descripcion      VARCHAR(1000) = NULL,
+    @habilitado       BIT,
+    @tipo_servicio    VARCHAR(500),
+    @url_servicio     VARCHAR(500),
+    @token            VARCHAR(500)  = NULL,
+    @username         VARCHAR(500)  = NULL,
+    @password         VARCHAR(500)  = NULL,
+    @namespace        VARCHAR(500)  = NULL,
+    @service_name     VARCHAR(500)  = NULL,
+    @port_name        VARCHAR(500)  = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRAN;
+
+    UPDATE dbo.restaurantes
+    SET razon_social = @razon_social,
+        cuit         = @cuit,
+        descripcion  = @descripcion,
+        habilitado   = @habilitado
+    WHERE nro_restaurante = @nro_restaurante;
+
+    DELETE FROM dbo.configuracion_restaurantes
+    WHERE nro_restaurante = @nro_restaurante;
+
+    INSERT INTO dbo.configuracion_restaurantes (nro_restaurante, cod_atributo, valor)
+    SELECT @nro_restaurante, cod_atributo, valor
+    FROM (VALUES ('TIPO_SERVICIO', @tipo_servicio), ('URL_SERVICIO', @url_servicio), ('TOKEN', @token),
+                 ('USUARIO', @username), ('PASSWORD', @password), ('NAMESPACE', @namespace),
+                 ('SERVICE_NAME', @service_name), ('PORT_NAME', @port_name)) AS a (cod_atributo, valor)
+    WHERE valor IS NOT NULL AND valor <> '';
+
+    COMMIT;
+END;
+GO
+
+-- Baja lógica: el restaurante deja de aparecer en el portal, pero sus reservas y clics quedan para la liquidación
+CREATE OR ALTER PROCEDURE dbo.upd_restaurante_baja
+    @nro_restaurante INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.restaurantes
+    SET habilitado = 0
+    WHERE nro_restaurante = @nro_restaurante;
+END;
+GO
+
+-- ============================================================
+-- ADMINISTRACIÓN: MÉTRICAS (Req 29)
+-- ============================================================
+
+CREATE OR ALTER PROCEDURE dbo.get_metricas
+    @fecha_desde DATE,
+    @fecha_hasta DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT (SELECT COUNT(*) FROM dbo.clientes WHERE rol = 'CLIENTE') AS cant_clientes,
+           (SELECT COUNT(*) FROM dbo.reservas_restaurantes
+            WHERE CAST(fecha_hora_registro AS DATE) BETWEEN @fecha_desde AND @fecha_hasta) AS cant_reservas,
+           (SELECT COUNT(*) FROM dbo.reservas_restaurantes
+            WHERE cod_estado = 2
+              AND CAST(fecha_hora_registro AS DATE) BETWEEN @fecha_desde AND @fecha_hasta) AS cant_canceladas,
+           (SELECT COUNT(*) FROM dbo.clicks_contenidos_restaurantes
+            WHERE CAST(fecha_hora_registro AS DATE) BETWEEN @fecha_desde AND @fecha_hasta) AS cant_clicks,
+           (SELECT COUNT(*) FROM dbo.favoritos_clientes) AS cant_favoritos;
+END;
+GO
+
+-- Por restaurante: cada tabla se agrupa en su subconsulta y se une con LEFT JOIN, como get_liquidacion_mensual
+CREATE OR ALTER PROCEDURE dbo.get_metricas_restaurantes
+    @fecha_desde DATE,
+    @fecha_hasta DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.nro_restaurante,
+           r.razon_social,
+           COALESCE(res.cant, 0)       AS cant_reservas,
+           COALESCE(res.canceladas, 0) AS cant_canceladas,
+           COALESCE(res.comensales, 0) AS cant_comensales,
+           COALESCE(clk.cant, 0)       AS cant_clicks,
+           COALESCE(fav.cant, 0)       AS cant_favoritos
+    FROM dbo.restaurantes r
+             LEFT JOIN (SELECT nro_restaurante, COUNT(*) AS cant,
+                               SUM(CASE WHEN cod_estado = 2 THEN 1 ELSE 0 END) AS canceladas,
+                               SUM(cant_adultos + cant_menores) AS comensales
+                        FROM dbo.reservas_restaurantes
+                        WHERE CAST(fecha_hora_registro AS DATE) BETWEEN @fecha_desde AND @fecha_hasta
+                        GROUP BY nro_restaurante) res ON res.nro_restaurante = r.nro_restaurante
+             LEFT JOIN (SELECT nro_restaurante, COUNT(*) AS cant
+                        FROM dbo.clicks_contenidos_restaurantes
+                        WHERE CAST(fecha_hora_registro AS DATE) BETWEEN @fecha_desde AND @fecha_hasta
+                        GROUP BY nro_restaurante) clk ON clk.nro_restaurante = r.nro_restaurante
+             LEFT JOIN (SELECT nro_restaurante, COUNT(*) AS cant
+                        FROM dbo.favoritos_clientes
+                        GROUP BY nro_restaurante) fav ON fav.nro_restaurante = r.nro_restaurante
+    WHERE r.habilitado = 1
+    ORDER BY r.nro_restaurante;
+END;
+GO
+
+-- ============================================================
+-- ADMINISTRACIÓN: REGLAS DEL PORTAL Y TASAS (Req 30 y 31)
+-- ============================================================
+
+CREATE OR ALTER PROCEDURE dbo.get_reglas_portal
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT cod_regla, nom_regla, valor
+    FROM dbo.reglas_portal
+    ORDER BY cod_regla;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.get_regla_portal
+    @cod_regla VARCHAR(30)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT cod_regla, nom_regla, valor
+    FROM dbo.reglas_portal
+    WHERE cod_regla = @cod_regla;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.upd_regla_portal
+    @cod_regla  VARCHAR(30),
+    @valor      INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.reglas_portal
+    SET valor = @valor
+    WHERE cod_regla = @cod_regla;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.get_costos
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT tipo_costo,
+           CONVERT(VARCHAR(10), fecha_ini_vigencia, 23) AS fecha_ini_vigencia,
+           CONVERT(VARCHAR(10), fecha_fin_vigencia, 23) AS fecha_fin_vigencia,
+           monto
+    FROM dbo.costos
+    ORDER BY tipo_costo, fecha_ini_vigencia DESC;
+END;
+GO
+
+-- Tasa nueva: la anterior vence el día antes y se reemplazan las que empezaban ese día o después.
+-- Las reservas y los clics ya registrados no cambian: guardan el fee del momento.
+CREATE OR ALTER PROCEDURE dbo.ins_costo
+    @tipo_costo          VARCHAR(20),
+    @fecha_ini_vigencia  DATE,
+    @monto               DECIMAL(12,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRAN;
+
+    UPDATE dbo.costos
+    SET fecha_fin_vigencia = DATEADD(DAY, -1, @fecha_ini_vigencia)
+    WHERE tipo_costo = @tipo_costo
+      AND fecha_ini_vigencia < @fecha_ini_vigencia
+      AND (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= @fecha_ini_vigencia);
+
+    DELETE FROM dbo.costos
+    WHERE tipo_costo = @tipo_costo AND fecha_ini_vigencia >= @fecha_ini_vigencia;
+
+    INSERT INTO dbo.costos (tipo_costo, fecha_ini_vigencia, fecha_fin_vigencia, monto)
+    VALUES (@tipo_costo, @fecha_ini_vigencia, NULL, @monto);
+
+    COMMIT;
+END;
+GO
+
+-- ============================================================
+-- ADMINISTRACIÓN: CONTENIDOS GENERADOS POR IA (Req 32 y 33)
+-- ============================================================
+
+CREATE OR ALTER PROCEDURE dbo.get_contenidos_generados
+    @nro_restaurante  INT        = NULL,
+    @cod_idioma       VARCHAR(5) = NULL,
+    @solo_vigentes    BIT        = 1
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT c.nro_restaurante,
+           r.razon_social,
+           s.nom_sucursal,
+           c.nro_contenido,
+           i.cod_idioma,
+           c.contenido_a_publicar,
+           c.contenido_promocional,
+           CONVERT(VARCHAR(10), c.fecha_ini_vigencia, 23) AS fecha_ini_vigencia,
+           CONVERT(VARCHAR(10), c.fecha_fin_vigencia, 23) AS fecha_fin_vigencia
+    FROM dbo.contenidos_restaurantes c
+    JOIN dbo.restaurantes r ON r.nro_restaurante = c.nro_restaurante
+    JOIN dbo.idiomas i ON i.nro_idioma = c.nro_idioma
+    LEFT JOIN dbo.sucursales_restaurantes s ON s.nro_restaurante = c.nro_restaurante AND s.nro_sucursal = c.nro_sucursal
+    WHERE c.contenido_promocional IS NOT NULL
+      AND (@nro_restaurante IS NULL OR c.nro_restaurante = @nro_restaurante)
+      AND (@cod_idioma IS NULL OR i.cod_idioma = @cod_idioma)
+      AND (@solo_vigentes = 0 OR CAST(GETDATE() AS DATE) BETWEEN c.fecha_ini_vigencia AND c.fecha_fin_vigencia)
+    ORDER BY r.razon_social, c.nro_contenido, c.nro_idioma;
+END;
+GO
+
+-- Borra el texto de la IA de una promo en los dos idiomas: se vuelve a mostrar el del restaurante
+-- y el batch diario lo genera de nuevo
+CREATE OR ALTER PROCEDURE dbo.del_contenido_promocional
+    @nro_restaurante  INT,
+    @nro_contenido    INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.contenidos_restaurantes
+    SET contenido_promocional = NULL
+    WHERE nro_restaurante = @nro_restaurante AND nro_contenido = @nro_contenido;
+END;
+GO

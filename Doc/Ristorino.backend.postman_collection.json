@@ -33,6 +33,56 @@
       "name": "0. Admin - sincronización con los restaurantes",
       "item": [
         {
+          "name": "Login del administrador (guarda tokenAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{correoAdmin}}\",\n  \"clave\": \"{{claveAdmin}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Login con el usuario administrador (rol ADMIN, se crea con `admin-favoritos.sql`). El token lleva `scope: ADMIN` y Spring lo convierte en la autoridad `SCOPE_ADMIN`, que `SecurityConfig` exige en `/admin/**`.\n\n**Esperado:** 200 con `rol: ADMIN`. El token queda en `tokenAdmin` y lo usan todos los requests de `/admin`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Rol ADMIN', () => pm.expect(pm.response.json().rol).to.eql('ADMIN'));",
+                  "pm.collectionVariables.set('tokenAdmin', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Req 45 - Actualizar sucursales - 1. La Bella Pizza (REST)",
           "request": {
             "method": "POST",
@@ -52,7 +102,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus sucursales (con turnos, zonas, tipos de comida, especialidades y estilos) y las guarda en el portal con `ins_upd_sucursal_restaurante`. Se puede repetir: si la sucursal ya existe, la actualiza.\n\n**Esperado:** 200 con la cantidad de sucursales guardadas. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -88,7 +145,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus sucursales (con turnos, zonas, tipos de comida, especialidades y estilos) y las guarda en el portal con `ins_upd_sucursal_restaurante`. Se puede repetir: si la sucursal ya existe, la actualiza.\n\n**Esperado:** 200 con la cantidad de sucursales guardadas. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -124,7 +188,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus sucursales (con turnos, zonas, tipos de comida, especialidades y estilos) y las guarda en el portal con `ins_upd_sucursal_restaurante`. Se puede repetir: si la sucursal ya existe, la actualiza.\n\n**Esperado:** 200 con la cantidad de sucursales guardadas. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -160,7 +231,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus sucursales (con turnos, zonas, tipos de comida, especialidades y estilos) y las guarda en el portal con `ins_upd_sucursal_restaurante`. Se puede repetir: si la sucursal ya existe, la actualiza.\n\n**Esperado:** 200 con la cantidad de sucursales guardadas. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -196,7 +274,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante las promociones que todavía no entregó y las guarda en el portal con 30 días de vigencia. El restaurante entrega cada contenido **una sola vez**: si se repite, devuelve 0.\n\n**Esperado:** 200 con la cantidad de contenidos guardados."
           },
@@ -232,7 +317,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante las promociones que todavía no entregó y las guarda en el portal con 30 días de vigencia. El restaurante entrega cada contenido **una sola vez**: si se repite, devuelve 0.\n\n**Esperado:** 200 con la cantidad de contenidos guardados."
           },
@@ -268,7 +360,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante las promociones que todavía no entregó y las guarda en el portal con 30 días de vigencia. El restaurante entrega cada contenido **una sola vez**: si se repite, devuelve 0.\n\n**Esperado:** 200 con la cantidad de contenidos guardados."
           },
@@ -304,7 +403,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante las promociones que todavía no entregó y las guarda en el portal con 30 días de vigencia. El restaurante entrega cada contenido **una sola vez**: si se repite, devuelve 0.\n\n**Esperado:** 200 con la cantidad de contenidos guardados."
           },
@@ -340,7 +446,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus datos (`obtenerRestaurante`) y guarda la descripción en el portal con `upd_descripcion_restaurante`. Se puede repetir.\n\n**Esperado:** 200 `Restaurante actualizado: 1`. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -376,7 +489,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus datos (`obtenerRestaurante`) y guarda la descripción en el portal con `upd_descripcion_restaurante`. Se puede repetir.\n\n**Esperado:** 200 `Restaurante actualizado: 2`. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -412,7 +532,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus datos (`obtenerRestaurante`) y guarda la descripción en el portal con `upd_descripcion_restaurante`. Se puede repetir.\n\n**Esperado:** 200 `Restaurante actualizado: 3`. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -448,7 +575,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le pide al restaurante sus datos (`obtenerRestaurante`) y guarda la descripción en el portal con `upd_descripcion_restaurante`. Se puede repetir.\n\n**Esperado:** 200 `Restaurante actualizado: 4`. Un 500 suele indicar que el servicio del restaurante no está levantado."
           },
@@ -483,7 +617,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Generaría con IA el texto promocional de los contenidos que todavía no lo tienen. Está pendiente: `MotorIARestFacadeImpl` no está implementado.\n\n**Esperado:** 501."
           },
@@ -607,6 +748,102 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 3 - Recuperar clave con teléfono equivocado (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/recuperar-clave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "recuperar-clave"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"telefonos\": \"351-0000000\",\n  \"claveNueva\": \"{{clave}}\",\n  \"confirmacionClave\": \"{{clave}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Sin mail: el cliente demuestra quién es con el correo y el teléfono que registró. Si no coinciden, no cambia nada.\n\n**Esperado:** 409."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 3 - Recuperar clave",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/recuperar-clave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "recuperar-clave"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"telefonos\": \"351-5550000\",\n  \"claveNueva\": \"{{clave}}\",\n  \"confirmacionClave\": \"{{clave}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Correo y teléfono coinciden: guarda la clave nueva con BCrypt (SP `upd_clave_cliente`, el mismo del Req 4). Acá se manda la misma clave para que el login de abajo siga andando.\n\n**Esperado:** 200. Si las dos claves no coinciden, 400."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
                 ]
               }
             }
@@ -1589,7 +1826,14 @@
               ]
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Le informa al restaurante los clics pendientes (los dos anteriores) y los marca como notificados. Si se repite enseguida, devuelve 0.\n\n**Esperado:** 200 con la cantidad de clics notificados."
           },
@@ -2037,6 +2281,155 @@
       "description": "Confirmación de reservas en tiempo real con el restaurante y consulta de las reservas del cliente. Necesita el token de la carpeta 1."
     },
     {
+      "name": "6b. Favoritos y reglas (Req 21 y 30)",
+      "item": [
+        {
+          "name": "Req 21 - Agregar Perukai a favoritos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/me/favoritos/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me",
+                "favoritos",
+                "2"
+              ]
+            },
+            "description": "Marca el restaurante 2 como favorito del cliente logueado (SP `ins_favorito_cliente`).\n\n**Esperado:** 201."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 21 - Mis favoritos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/me/favoritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me",
+                "favoritos"
+              ]
+            },
+            "description": "Lista los favoritos del cliente (SP `get_favoritos_cliente`).\n\n**Esperado:** 200 con Perukai."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Incluye Perukai', () => pm.expect(pm.response.json().map(r => r.nroRestaurante)).to.include(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 21 - Quitar Perukai de favoritos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/me/favoritos/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "me",
+                "favoritos",
+                "2"
+              ]
+            },
+            "description": "Desmarca el favorito (SP `del_favorito_cliente`).\n\n**Esperado:** 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 30 - Reserva con más comensales que la regla (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nroRestaurante\": 2,\n  \"nroSucursal\": 1,\n  \"codZona\": 1,\n  \"fecha\": \"{{fechaReserva}}\",\n  \"hora\": \"21:00\",\n  \"cantAdultos\": 20,\n  \"cantMenores\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "La regla `MAX_COMENSALES` (tabla `reglas_portal`, 20 por defecto) se controla en el portal antes de llamar al restaurante.\n\n**Esperado:** 409 con `motivo: MAX_COMENSALES`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));",
+                  "pm.test('Motivo MAX_COMENSALES', () => pm.expect(pm.response.json().motivo).to.eql('MAX_COMENSALES'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "7. Cierre de sesión",
       "item": [
         {
@@ -2139,7 +2532,14 @@
               }
             },
             "auth": {
-              "type": "noauth"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
             },
             "description": "Suma, por restaurante, los fees de las reservas (sin las canceladas) y de los clics del mes pedido, con el SP `get_liquidacion_mensual`.\n\n**Esperado:** 200 con una fila por restaurante (los 4, aunque no tengan movimiento) y su `totalLiquidar`."
           },
@@ -2151,6 +2551,494 @@
                 "exec": [
                   "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
                   "pm.test('Los 4 restaurantes', () => pm.expect(pm.response.json().length).to.eql(4));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "9. Administración (Req 23 a 33)",
+      "item": [
+        {
+          "name": "Admin sin token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/reglas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "reglas"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "**Esperado:** 401. Con el token de un cliente da 403 (falta `SCOPE_ADMIN`)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 23 - Usuarios (filtro por texto)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/clientes/busqueda",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "clientes",
+                "busqueda"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"{{correo}}\",\n  \"habilitado\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Lista de usuarios con filtros (SP `get_clientes`). `habilitado` en null trae todos.\n\n**Esperado:** 200 con el cliente de la colección."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Trae al cliente', () => pm.expect(pm.response.json().map(c => c.correo)).to.include(pm.collectionVariables.get('correo')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 24 - Modificar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/clientes/{{nroCliente}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "clientes",
+                "{{nroCliente}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apellido\": \"Ferreyra\",\n  \"nombre\": \"Lucía\",\n  \"telefonos\": \"351-5551111\",\n  \"habilitado\": true,\n  \"rol\": \"CLIENTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Modifica datos, estado y rol de un usuario (SP `upd_cliente_admin`). Si queda deshabilitado no puede iniciar sesión.\n\n**Esperado:** 200 con el cliente modificado."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Teléfono nuevo', () => pm.expect(pm.response.json().telefonos).to.eql('351-5551111'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 25 - Restaurantes (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "restaurantes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Todos los restaurantes, también los dados de baja, con su configuración (SP `get_restaurantes_admin`). El alta (POST), la modificación (PUT) y la baja (DELETE) se prueban desde la pantalla de administración para no llenar la base de restaurantes de prueba.\n\n**Esperado:** 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Al menos 4', () => pm.expect(pm.response.json().length).to.be.at.least(4));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 29 - Métricas de uso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/metricas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "metricas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaDesde\": \"2026-01-01\",\n  \"fechaHasta\": \"2026-12-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Totales del portal y por restaurante, con el tiempo de respuesta de cada servicio (SP `get_metricas` y `get_metricas_restaurantes`).\n\n**Esperado:** 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Una fila por restaurante', () => pm.expect(pm.response.json().restaurantes.length).to.be.at.least(4));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 30 - Reglas del portal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/reglas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "reglas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Reglas de funcionamiento (SP `get_reglas_portal`).\n\n**Esperado:** 200 con `MAX_COMENSALES` y `DIAS_VIGENCIA_PROMOS`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Dos reglas', () => pm.expect(pm.response.json().length).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 30 - Guardar reglas",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/reglas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "reglas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  { \"codRegla\": \"MAX_COMENSALES\", \"valor\": 20 },\n  { \"codRegla\": \"DIAS_VIGENCIA_PROMOS\", \"valor\": 30 }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Guarda los valores (SP `upd_regla_portal`, una vez por regla). Acá se mandan los de siempre.\n\n**Esperado:** 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 31 - Tasas por reserva y por clic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/costos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "costos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Historial de tasas (SP `get_costos`). Una tasa nueva se agrega con POST `{tipoCosto, fechaIniVigencia, monto}` (SP `ins_costo`, cierra la anterior el día antes); se prueba desde la pantalla.\n\n**Esperado:** 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 32 - Textos generados por la IA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/contenidos/busqueda",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "contenidos",
+                "busqueda"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nroRestaurante\": null,\n  \"codIdioma\": \"es\",\n  \"soloVigentes\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Promos con texto de la IA, filtrando por restaurante, idioma y vigencia (SP `get_contenidos_generados`).\n\n**Esperado:** 200."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Req 33 - Borrar texto de la IA (contenido inexistente)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/contenidos/1/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "contenidos",
+                "1",
+                "999"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Borra el texto de la IA de una promo en los dos idiomas (SP `del_contenido_promocional`). Acá se usa una promo que no existe para no borrar datos.\n\n**Esperado:** 204."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
                 ]
               }
             }
@@ -2202,6 +3090,18 @@
     },
     {
       "key": "nroReserva",
+      "value": ""
+    },
+    {
+      "key": "correoAdmin",
+      "value": "admin@ristorino.com"
+    },
+    {
+      "key": "claveAdmin",
+      "value": "admin1234"
+    },
+    {
+      "key": "tokenAdmin",
       "value": ""
     }
   ]

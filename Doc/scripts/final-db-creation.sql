@@ -28,6 +28,7 @@ DROP TABLE IF EXISTS dbo.estados_reservas;
 DROP TABLE IF EXISTS dbo.clicks_contenidos_restaurantes;
 DROP TABLE IF EXISTS dbo.contenidos_restaurantes;
 DROP TABLE IF EXISTS dbo.preferencias_clientes;
+DROP TABLE IF EXISTS dbo.favoritos_clientes;
 DROP TABLE IF EXISTS dbo.clientes;
 DROP TABLE IF EXISTS dbo.preferencias_restaurantes;
 DROP TABLE IF EXISTS dbo.idiomas_dominio_cat_preferencias;
@@ -43,6 +44,7 @@ DROP TABLE IF EXISTS dbo.configuracion_restaurantes;
 DROP TABLE IF EXISTS dbo.atributos;
 DROP TABLE IF EXISTS dbo.restaurantes;
 DROP TABLE IF EXISTS dbo.costos;
+DROP TABLE IF EXISTS dbo.reglas_portal;
 DROP TABLE IF EXISTS dbo.idiomas;
 DROP TABLE IF EXISTS dbo.localidades;
 DROP TABLE IF EXISTS dbo.provincias;
@@ -79,11 +81,19 @@ CREATE TABLE dbo.costos (
     CONSTRAINT PK_costos PRIMARY KEY (tipo_costo, fecha_ini_vigencia)
 );
 
+-- Reglas de funcionamiento del portal que configura el administrador (Req 30)
+CREATE TABLE dbo.reglas_portal (
+    cod_regla  VARCHAR(30)  NOT NULL PRIMARY KEY,
+    nom_regla  VARCHAR(150) NOT NULL,
+    valor      INT          NOT NULL
+);
+
 CREATE TABLE dbo.restaurantes (
     nro_restaurante  INT          NOT NULL PRIMARY KEY,
     razon_social     VARCHAR(100) NOT NULL,
     cuit             VARCHAR(13)  NOT NULL,
     descripcion      VARCHAR(1000) NULL,
+    habilitado       BIT          NOT NULL DEFAULT 1,   -- 0 = dado de baja por el administrador (Req 28)
     CONSTRAINT AK_restaurantes_cuit UNIQUE (cuit)
 );
 
@@ -223,7 +233,16 @@ CREATE TABLE dbo.clientes (
     telefonos      VARCHAR(100) NULL,
     nro_localidad  INT          NULL REFERENCES dbo.localidades (nro_localidad),
     habilitado     BIT          NOT NULL DEFAULT 1,
+    rol            VARCHAR(10)  NOT NULL DEFAULT 'CLIENTE',   -- CLIENTE | ADMIN
     CONSTRAINT AK_clientes_correo UNIQUE (correo)
+);
+
+-- Restaurantes favoritos de cada cliente (Req 21)
+CREATE TABLE dbo.favoritos_clientes (
+    nro_cliente      INT        NOT NULL REFERENCES dbo.clientes (nro_cliente),
+    nro_restaurante  INT        NOT NULL REFERENCES dbo.restaurantes (nro_restaurante),
+    fecha_alta       DATETIME2  NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_favoritos_clientes PRIMARY KEY (nro_cliente, nro_restaurante)
 );
 
 CREATE TABLE dbo.preferencias_clientes (
@@ -332,6 +351,14 @@ VALUES (1, 'Español', 'es'), (2, 'English', 'en');
 INSERT INTO dbo.costos (tipo_costo, fecha_ini_vigencia, fecha_fin_vigencia, monto)
 VALUES ('RESERVA', '2025-01-01', NULL, 500.00),
        ('CLICK',   '2025-01-01', NULL, 100.00);
+
+INSERT INTO dbo.reglas_portal (cod_regla, nom_regla, valor)
+VALUES ('MAX_COMENSALES',       'Máximo de comensales por reserva', 20),
+       ('DIAS_VIGENCIA_PROMOS', 'Días de vigencia de las promociones que se sincronizan', 30);
+
+-- Administrador del portal (Req 23 a 33). La clave es el hash BCrypt de admin1234
+INSERT INTO dbo.clientes (apellido, nombre, clave, correo, nro_localidad, rol)
+VALUES ('Ristorino', 'Administrador', '$2a$10$cJw/dyo6hTGlxJodVigRG.tErTb504cwHGFdeZM6xtkdFR8zzyxqC', 'admin@ristorino.com', 1, 'ADMIN');
 
 -- Restaurantes integrados (los 4 servicios de servicios-restaurantes/)
 INSERT INTO dbo.restaurantes (nro_restaurante, razon_social, cuit)

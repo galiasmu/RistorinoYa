@@ -9,6 +9,7 @@ import ar.edu.ubp.das.ristorino.beans.ReservaResponse;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ReservaExternaRequest;
 import ar.edu.ubp.das.ristorino.beans.restaurante.ReservaExternaResponse;
 import ar.edu.ubp.das.ristorino.repositories.ClienteRepository;
+import ar.edu.ubp.das.ristorino.repositories.ReglaRepository;
 import ar.edu.ubp.das.ristorino.repositories.ReservaRepository;
 import ar.edu.ubp.das.ristorino.services.ReservaService;
 import ar.edu.ubp.das.ristorino.services.RestauranteService;
@@ -35,10 +36,16 @@ public class ReservaServiceImpl implements ReservaService {
     @Autowired
     private RestauranteService restauranteService;
 
+    @Autowired
+    private ReglaRepository reglaRepository;
+
     // 1) calcula el fee vigente, 2) registra la reserva en el restaurante (tiempo real),
     // 3) si el restaurante la confirma, la guarda en el portal con su código y el fee
     @Override
     public ReservaResponse confirmarReserva(int nroCliente, ReservaRequest reserva) {
+        if (superaMaxComensales(reserva)) {
+            return rechazarPorComensales();
+        }
         Cliente cliente = clienteRepository.getCliente(nroCliente);
         Costo costo = reservaRepository.getCostoVigente(COSTO_RESERVA);
         BigDecimal costoReserva = costo == null ? BigDecimal.ZERO : costo.getMonto();
@@ -92,6 +99,9 @@ public class ReservaServiceImpl implements ReservaService {
 
     @Override
     public ReservaResponse modificarReserva(int nroCliente, int nroReserva, ReservaRequest reserva) {
+        if (superaMaxComensales(reserva)) {
+            return rechazarPorComensales();
+        }
         ReservaCliente reservaCliente = reservaRepository.getReservaCliente(nroCliente, nroReserva);
 
         ReservaExternaRequest externa = new ReservaExternaRequest();
@@ -119,6 +129,19 @@ public class ReservaServiceImpl implements ReservaService {
     @Override
     public List<ReservaCliente> getReservasCliente(int nroCliente, String codIdioma, ReservaCriteria criteria) {
         return reservaRepository.getReservasCliente(nroCliente, codIdioma, criteria);
+    }
+
+    // Req 30: regla del portal; si se pasa, ni se le pregunta al restaurante
+    private boolean superaMaxComensales(ReservaRequest reserva) {
+        int maximo = reglaRepository.getRegla(REGLA_MAX_COMENSALES).getValor();
+        return reserva.getCantAdultos() + reserva.getCantMenores() > maximo;
+    }
+
+    private ReservaResponse rechazarPorComensales() {
+        ReservaResponse resultado = new ReservaResponse();
+        resultado.setEstado(RECHAZADA);
+        resultado.setMotivo(REGLA_MAX_COMENSALES);
+        return resultado;
     }
 
     private ReservaExternaRequest transformarReserva(ReservaRequest reserva, Cliente cliente, BigDecimal costoReserva) {

@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 
 public class Costo {
     private String tipoCosto;
+    private String fechaIniVigencia;
+    private String fechaFinVigencia;
     private BigDecimal monto;
 
     public String getTipoCosto() {
@@ -12,6 +14,22 @@ public class Costo {
 
     public void setTipoCosto(String tipoCosto) {
         this.tipoCosto = tipoCosto;
+    }
+
+    public String getFechaIniVigencia() {
+        return fechaIniVigencia;
+    }
+
+    public void setFechaIniVigencia(String fechaIniVigencia) {
+        this.fechaIniVigencia = fechaIniVigencia;
+    }
+
+    public String getFechaFinVigencia() {
+        return fechaFinVigencia;
+    }
+
+    public void setFechaFinVigencia(String fechaFinVigencia) {
+        this.fechaFinVigencia = fechaFinVigencia;
     }
 
     public BigDecimal getMonto() {

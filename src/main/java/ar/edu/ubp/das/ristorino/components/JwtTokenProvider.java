@@ -33,10 +33,12 @@ public class JwtTokenProvider {
     @Value("${security.jwt.expiracion-minutos:120}")
     private long expiracionMinutos;
 
-    public String generarToken(int nroCliente, String correo) {
+    // "scope" lleva el rol (CLIENTE o ADMIN): Spring Security lo convierte en la autoridad SCOPE_ADMIN (clase 08)
+    public String generarToken(int nroCliente, String correo, String rol) {
         JsonObject payload = new JsonObject();
         payload.addProperty("sub", String.valueOf(nroCliente));
         payload.addProperty("correo", correo);
+        payload.addProperty("scope", rol);
         payload.addProperty("exp", Instant.now().plusSeconds(expiracionMinutos * 60).getEpochSecond());
 
         String contenido = HEADER + "." + ENCODER.encodeToString(gson.toJson(payload).getBytes(StandardCharsets.UTF_8));

@@ -15,9 +15,11 @@ public class Constantes {
 
 
     public static final String COSTO_RESERVA = "RESERVA";
+    public static final String COSTO_CLICK = "CLICK";
+
+    // Reglas del portal que configura el administrador (tabla reglas_portal, Req 30)
+    public static final String REGLA_MAX_COMENSALES = "MAX_COMENSALES";
+    public static final String REGLA_DIAS_VIGENCIA_PROMOS = "DIAS_VIGENCIA_PROMOS";
 
     public static final String IDIOMA_POR_DEFECTO = "es";
-
-    // Días que se publica un contenido recibido de un restaurante
-    public static final int DIAS_VIGENCIA_CONTENIDO = 30;
 }

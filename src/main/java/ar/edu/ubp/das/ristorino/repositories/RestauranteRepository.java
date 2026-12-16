@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.repositories;
 
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
+import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
 import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
 import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
@@ -13,7 +14,9 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Types;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -138,5 +141,75 @@ public class RestauranteRepository {
                 .addValue("descripcion", descripcion);
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
 
+    }
+
+    // Req 25: todos los restaurantes (también los dados de baja) con su configuración REST o SOAP
+    public List<RestauranteAdmin> getRestaurantesAdmin() {
+        String procedureName = "get_restaurantes_admin";
+        String schemaName = "dbo";
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                "resultSet",
+                RestauranteAdmin.class);
+    }
+
+    // Req 26: devuelve el número del restaurante nuevo (parámetro OUTPUT, como ins_localidad)
+    public Integer insRestaurante(RestauranteAdmin restaurante) {
+        String procedureName = "ins_restaurante";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("razon_social", restaurante.getRazonSocial())
+                .addValue("cuit", restaurante.getCuit())
+                .addValue("descripcion", restaurante.getDescripcion())
+                .addValue("tipo_servicio", restaurante.getTipoServicio())
+                .addValue("url_servicio", restaurante.getUrlServicio())
+                .addValue("token", restaurante.getToken())
+                .addValue("username", restaurante.getUsername())
+                .addValue("password", restaurante.getPassword())
+                .addValue("namespace", restaurante.getNamespace())
+                .addValue("service_name", restaurante.getServiceName())
+                .addValue("port_name", restaurante.getPortName())
+                .addValue("nro_restaurante", null, Types.INTEGER); //OUTPUT
+
+        Map<String, Object> out = simpleJdbcCallFactory.executeWithOutputs(procedureName, schemaName, params);
+
+        return (Integer) out.get("nro_restaurante");
+    }
+
+    // Req 27
+    public void updRestaurante(int nroRestaurante, RestauranteAdmin restaurante) {
+        String procedureName = "upd_restaurante";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", nroRestaurante)
+                .addValue("razon_social", restaurante.getRazonSocial())
+                .addValue("cuit", restaurante.getCuit())
+                .addValue("descripcion", restaurante.getDescripcion())
+                .addValue("habilitado", restaurante.isHabilitado())
+                .addValue("tipo_servicio", restaurante.getTipoServicio())
+                .addValue("url_servicio", restaurante.getUrlServicio())
+                .addValue("token", restaurante.getToken())
+                .addValue("username", restaurante.getUsername())
+                .addValue("password", restaurante.getPassword())
+                .addValue("namespace", restaurante.getNamespace())
+                .addValue("service_name", restaurante.getServiceName())
+                .addValue("port_name", restaurante.getPortName());
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
+    }
+
+    // Req 28: baja lógica (habilitado = 0)
+    public void bajaRestaurante(int nroRestaurante) {
+        String procedureName = "upd_restaurante_baja";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", nroRestaurante);
+
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
  }

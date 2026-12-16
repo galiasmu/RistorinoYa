@@ -24,8 +24,16 @@ public interface AuthService {
 
     boolean modificarClave(int nroCliente, CambioClaveRequest cambioClave);
 
+    // Req 3
+    boolean recuperarClave(RecuperarClaveRequest recuperacion);
+
     //Preferencias de los clientes
     List<PreferenciaCliente> getPreferenciasCliente(int nroCliente);
     void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias);
+
+    // Administración de usuarios (Req 23 y 24)
+    List<Cliente> getClientes(ClienteCriteria criteria);
+
+    Cliente modificarCliente(int nroCliente, Cliente cliente);
 
 }
