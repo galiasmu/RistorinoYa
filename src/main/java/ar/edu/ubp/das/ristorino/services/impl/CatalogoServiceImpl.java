@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.services.impl;
 
+import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
@@ -26,6 +27,11 @@ public class CatalogoServiceImpl implements CatalogoService {
     @Override
     public List<Localidad> getLocalidades() {
         return catalogoRepository.getLocalidades();
+    }
+
+    @Override
+    public List<Barrio> getBarrios() {
+        return catalogoRepository.getBarrios();
     }
 
     @Override

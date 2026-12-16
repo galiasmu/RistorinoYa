@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.resources;
 
+import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.EstadoReserva;
 import ar.edu.ubp.das.ristorino.beans.Localidad;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
@@ -29,6 +30,13 @@ public class CatalogoResource {
     public ResponseEntity<List<Localidad>> getLocalidades() {
         List<Localidad> localidades = catalogoService.getLocalidades();
         return ResponseEntity.ok(localidades);
+    }
+
+    // Req 9: los barrios para el filtro de búsqueda
+    @GetMapping("/barrios")
+    public ResponseEntity<List<Barrio>> getBarrios() {
+        List<Barrio> barrios = catalogoService.getBarrios();
+        return ResponseEntity.ok(barrios);
     }
 
     @GetMapping("/estados-reservas")
