@@ -33,6 +33,8 @@ public class ClienteRepository {
                 .addValue("clave", claveHash)
                 .addValue("correo", registro.getCorreo())
                 .addValue("telefonos", registro.getTelefonos())
+                .addValue("nro_documento", registro.getNroDocumento())
+                .addValue("direccion", registro.getDireccion())
                 .addValue("nro_localidad", registro.getNroLocalidad())
                 .addValue("preferencias", registro.getPreferencias() == null ? null : gson.toJson(registro.getPreferencias()));
 

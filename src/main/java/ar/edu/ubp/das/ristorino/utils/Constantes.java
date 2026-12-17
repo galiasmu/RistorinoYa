@@ -13,6 +13,12 @@ public class Constantes {
     public static final String CANCELADA = "CANCELADA";
     public static final String MODIFICADA = "MODIFICADA";
 
+    // Pedidos (Req 19, 20 y 41 a 43) y reseñas (Req 22 y 47)
+    public static final String CONFIRMADO = "CONFIRMADO";
+    public static final String CANCELADO = "CANCELADO";
+    public static final String MODIFICADO = "MODIFICADO";
+    public static final String REGISTRADA = "REGISTRADA";
+
 
     public static final String COSTO_RESERVA = "RESERVA";
     public static final String COSTO_CLICK = "CLICK";

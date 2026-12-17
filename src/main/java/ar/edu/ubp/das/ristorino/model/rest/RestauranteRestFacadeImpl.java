@@ -122,6 +122,42 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
                 .execute(ClickExternoResponse.class);
     }
 
+    @Override
+    public PedidoExternoResponse registrarPedido(PedidoExternoRequest pedido) {
+        return nuevoCliente()
+                .path("/pedidos")
+                .method(HttpMethod.POST)
+                .post(pedido)
+                .execute(PedidoExternoResponse.class);
+    }
+
+    @Override
+    public PedidoExternoResponse modificarPedido(String codPedido, PedidoExternoRequest pedido) {
+        return nuevoCliente()
+                .path("/pedidos/" + codPedido)
+                .method(HttpMethod.PUT)
+                .put(pedido)
+                .execute(PedidoExternoResponse.class);
+    }
+
+    @Override
+    public PedidoExternoResponse cancelarPedido(String codPedido) {
+        return nuevoCliente()
+                .path("/pedidos/" + codPedido + "/cancelacion")
+                .method(HttpMethod.PUT)
+                .put(null)
+                .execute(PedidoExternoResponse.class);
+    }
+
+    @Override
+    public ResenaExternaResponse registrarResena(ResenaExternaRequest resena) {
+        return nuevoCliente()
+                .path("/resenas")
+                .method(HttpMethod.POST)
+                .post(resena)
+                .execute(ResenaExternaResponse.class);
+    }
+
     // Httpful acumula el path, por eso se crea uno nuevo por operación
     private Httpful nuevoCliente() {
         return restClientFactory.createRestClient(config.getUrlServicio(), config.getToken());

@@ -21,6 +21,9 @@ GO
 -- ============================================================
 -- LIMPIEZA (orden inverso de FK)
 -- ============================================================
+DROP TABLE IF EXISTS dbo.resenas_restaurantes;
+DROP TABLE IF EXISTS dbo.items_pedidos_restaurantes;
+DROP TABLE IF EXISTS dbo.pedidos_restaurantes;
 DROP TABLE IF EXISTS dbo.preferencias_reservas_restaurantes;
 DROP TABLE IF EXISTS dbo.reservas_restaurantes;
 DROP TABLE IF EXISTS dbo.idiomas_estados;
@@ -242,6 +245,8 @@ CREATE TABLE dbo.clientes (
     clave          VARCHAR(100) NOT NULL,     -- hash BCrypt, nunca la contraseña en texto plano
     correo         VARCHAR(150) NOT NULL,
     telefonos      VARCHAR(100) NULL,
+    nro_documento  VARCHAR(20)  NULL,
+    direccion      VARCHAR(200) NULL,
     nro_localidad  INT          NULL REFERENCES dbo.localidades (nro_localidad),
     habilitado     BIT          NOT NULL DEFAULT 1,
     rol            VARCHAR(10)  NOT NULL DEFAULT 'CLIENTE',   -- CLIENTE | ADMIN
@@ -346,6 +351,57 @@ CREATE TABLE dbo.preferencias_reservas_restaurantes (
         REFERENCES dbo.reservas_restaurantes (nro_cliente, nro_reserva),
     CONSTRAINT FK_preferencias_reservas_preferencia FOREIGN KEY (nro_restaurante, cod_categoria, nro_valor_dominio, nro_preferencia)
         REFERENCES dbo.preferencias_restaurantes (nro_restaurante, cod_categoria, nro_valor_dominio, nro_preferencia)
+);
+-- Pedidos para retirar en el local (Req 19, 20 y 41 a 43). Usan los mismos estados que las reservas.
+CREATE TABLE dbo.pedidos_restaurantes (
+    nro_cliente          INT            NOT NULL REFERENCES dbo.clientes (nro_cliente),
+    nro_pedido           INT IDENTITY(1,1) NOT NULL,
+    fecha_hora_registro  DATETIME2      NOT NULL DEFAULT SYSDATETIME(),
+    nro_restaurante      INT            NOT NULL,
+    nro_sucursal         INT            NOT NULL,
+    fecha_retiro         DATE           NOT NULL,
+    hora_retiro          TIME           NOT NULL,
+    importe_total        DECIMAL(12,2)  NOT NULL,   -- lo calcula el restaurante con sus precios
+    cod_estado           INT            NOT NULL REFERENCES dbo.estados_reservas (cod_estado),
+    fecha_cancelacion    DATETIME2      NULL,
+    cod_pedido_sucursal  VARCHAR(20)    NOT NULL,   -- código que devolvió el restaurante
+    CONSTRAINT PK_pedidos_restaurantes PRIMARY KEY (nro_cliente, nro_pedido),
+    CONSTRAINT AK_pedidos_restaurantes UNIQUE (cod_pedido_sucursal),
+    CONSTRAINT FK_pedidos_sucursales FOREIGN KEY (nro_restaurante, nro_sucursal)
+        REFERENCES dbo.sucursales_restaurantes (nro_restaurante, nro_sucursal)
+);
+
+CREATE TABLE dbo.items_pedidos_restaurantes (
+    nro_cliente      INT            NOT NULL,
+    nro_pedido       INT            NOT NULL,
+    nro_item         INT            NOT NULL,
+    nro_restaurante  INT            NOT NULL,
+    nro_plato        INT            NOT NULL,
+    cantidad         INT            NOT NULL CHECK (cantidad >= 1),
+    precio           DECIMAL(12,2)  NOT NULL,
+    observaciones    VARCHAR(200)   NULL,
+    CONSTRAINT PK_items_pedidos_restaurantes PRIMARY KEY (nro_cliente, nro_pedido, nro_item),
+    CONSTRAINT FK_items_pedidos_pedido FOREIGN KEY (nro_cliente, nro_pedido)
+        REFERENCES dbo.pedidos_restaurantes (nro_cliente, nro_pedido),
+    CONSTRAINT FK_items_pedidos_plato FOREIGN KEY (nro_restaurante, nro_plato)
+        REFERENCES dbo.platos_restaurantes (nro_restaurante, nro_plato)
+);
+
+-- Reseñas de reservas y pedidos concretados (Req 22 y 47). notificada = 1: ya se informó al restaurante
+CREATE TABLE dbo.resenas_restaurantes (
+    nro_resena           INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    nro_cliente          INT            NOT NULL REFERENCES dbo.clientes (nro_cliente),
+    nro_restaurante      INT            NOT NULL REFERENCES dbo.restaurantes (nro_restaurante),
+    nro_reserva          INT            NULL,
+    nro_pedido           INT            NULL,
+    puntaje              INT            NOT NULL CHECK (puntaje BETWEEN 1 AND 5),
+    comentario           VARCHAR(1000)  NULL,
+    fecha_hora_registro  DATETIME2      NOT NULL DEFAULT SYSDATETIME(),
+    notificada           BIT            NOT NULL DEFAULT 0,
+    CONSTRAINT FK_resenas_reservas FOREIGN KEY (nro_cliente, nro_reserva)
+        REFERENCES dbo.reservas_restaurantes (nro_cliente, nro_reserva),
+    CONSTRAINT FK_resenas_pedidos FOREIGN KEY (nro_cliente, nro_pedido)
+        REFERENCES dbo.pedidos_restaurantes (nro_cliente, nro_pedido)
 );
 GO
 

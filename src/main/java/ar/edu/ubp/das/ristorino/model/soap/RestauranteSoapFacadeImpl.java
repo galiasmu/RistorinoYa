@@ -113,6 +113,39 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
                 .callServiceForObject(ClickExternoResponse.class, "registrarClickContenidoResponse", params);
     }
 
+    @Override
+    public PedidoExternoResponse registrarPedido(PedidoExternoRequest pedido) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("pedido", pedido);
+        return clienteParaOperacion("registrarPedido")
+                .callServiceForObject(PedidoExternoResponse.class, "registrarPedidoResponse", params);
+    }
+
+    @Override
+    public PedidoExternoResponse modificarPedido(String codPedido, PedidoExternoRequest pedido) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("codPedido", codPedido);
+        params.put("pedido", pedido);
+        return clienteParaOperacion("modificarPedido")
+                .callServiceForObject(PedidoExternoResponse.class, "modificarPedidoResponse", params);
+    }
+
+    @Override
+    public PedidoExternoResponse cancelarPedido(String codPedido) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("codPedido", codPedido);
+        return clienteParaOperacion("cancelarPedido")
+                .callServiceForObject(PedidoExternoResponse.class, "cancelarPedidoResponse", params);
+    }
+
+    @Override
+    public ResenaExternaResponse registrarResena(ResenaExternaRequest resena) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("resena", resena);
+        return clienteParaOperacion("registrarResena")
+                .callServiceForObject(ResenaExternaResponse.class, "registrarResenaResponse", params);
+    }
+
     private SOAPClient clienteParaOperacion(String operacion) {
         return soapClientFactory.createSOAPClient(config, operacion);
     }

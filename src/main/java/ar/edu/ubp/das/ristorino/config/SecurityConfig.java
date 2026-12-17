@@ -38,8 +38,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                    // Requieren sesión iniciada: confirmar y ver reservas, perfil y cerrar sesión (Req 2, 5, 15, 16)
-                    .requestMatchers("/reservas/**", "/clientes/**", "/auth/logout").authenticated()
+                    // Requieren sesión iniciada: reservas, pedidos, reseñas, perfil y cerrar sesión (Req 2, 5, 15, 16, 19, 22)
+                    .requestMatchers("/reservas/**", "/pedidos/**", "/resenas/**", "/clientes/**", "/auth/logout").authenticated()
                     // Administración (Req 23 a 33): solo un usuario con rol ADMIN (el "scope" de su token)
                     .requestMatchers("/admin/**").hasAuthority("SCOPE_ADMIN")
                     // El resto del portal se navega sin autenticarse

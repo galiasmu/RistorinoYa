@@ -547,7 +547,9 @@ CREATE OR ALTER PROCEDURE dbo.ins_cliente
     @correo         VARCHAR(150),
     @telefonos      VARCHAR(100)  = NULL,
     @nro_localidad  INT           = NULL,
-    @preferencias   NVARCHAR(MAX) = NULL
+    @preferencias   NVARCHAR(MAX) = NULL,
+    @nro_documento  VARCHAR(20)   = NULL,
+    @direccion      VARCHAR(200)  = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -563,8 +565,8 @@ BEGIN
 
     BEGIN TRAN;
 
-    INSERT INTO dbo.clientes (apellido, nombre, clave, correo, telefonos, nro_localidad)
-    VALUES (@apellido, @nombre, @clave, @correo, @telefonos, @nro_localidad);
+    INSERT INTO dbo.clientes (apellido, nombre, clave, correo, telefonos, nro_documento, direccion, nro_localidad)
+    VALUES (@apellido, @nombre, @clave, @correo, @telefonos, @nro_documento, @direccion, @nro_localidad);
     SET @nro_cliente = SCOPE_IDENTITY();
 
     INSERT INTO dbo.preferencias_clientes (nro_cliente, cod_categoria, nro_valor_dominio, observaciones)
@@ -1285,5 +1287,262 @@ BEGIN
     UPDATE dbo.contenidos_restaurantes
     SET contenido_promocional = NULL
     WHERE nro_restaurante = @nro_restaurante AND nro_contenido = @nro_contenido;
+END;
+GO
+
+-- ============================================================
+-- Pedidos para retirar en el local (Req 16, 19, 20 y 41 a 43)
+-- ============================================================
+
+-- Guarda en el portal un pedido que el restaurante ya confirmó (como ins_reserva_restaurante).
+-- @items: JSON [{"nroPlato":1,"cantidad":2,"observaciones":null}]; el precio de cada plato sale del menú del portal.
+CREATE OR ALTER PROCEDURE dbo.ins_pedido_restaurante
+    @nro_cliente          INT,
+    @nro_restaurante      INT,
+    @nro_sucursal         INT,
+    @fecha_retiro         DATE,
+    @hora_retiro          TIME,
+    @importe_total        DECIMAL(12,2),
+    @cod_pedido_sucursal  VARCHAR(20),
+    @items                NVARCHAR(MAX),
+    @nro_pedido           INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.pedidos_restaurantes (nro_cliente, nro_restaurante, nro_sucursal, fecha_retiro, hora_retiro,
+                                          importe_total, cod_estado, cod_pedido_sucursal)
+    VALUES (@nro_cliente, @nro_restaurante, @nro_sucursal, @fecha_retiro, @hora_retiro,
+            @importe_total, 1, @cod_pedido_sucursal);
+
+    SET @nro_pedido = SCOPE_IDENTITY();
+
+    INSERT INTO dbo.items_pedidos_restaurantes (nro_cliente, nro_pedido, nro_item, nro_restaurante, nro_plato,
+                                                cantidad, precio, observaciones)
+    SELECT @nro_cliente, @nro_pedido, ROW_NUMBER() OVER (ORDER BY i.nroPlato), @nro_restaurante, i.nroPlato,
+           i.cantidad, p.precio, i.observaciones
+    FROM OPENJSON(@items) WITH (nroPlato INT, cantidad INT, observaciones VARCHAR(200)) i
+    JOIN dbo.platos_restaurantes p ON p.nro_restaurante = @nro_restaurante AND p.nro_plato = i.nroPlato;
+END;
+GO
+
+-- Pedidos del cliente con filtros (Req 16). items: los platos del pedido en JSON, para mostrarlos y modificarlos.
+CREATE OR ALTER PROCEDURE dbo.get_pedidos_cliente
+    @nro_cliente  INT,
+    @cod_idioma   VARCHAR(5) = 'es',
+    @cod_estado   INT        = NULL,
+    @fecha_desde  DATE       = NULL,
+    @fecha_hasta  DATE       = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @nro_idioma INT = COALESCE((SELECT nro_idioma FROM dbo.idiomas WHERE cod_idioma = @cod_idioma), 1);
+
+    SELECT p.nro_pedido,
+           p.cod_pedido_sucursal,
+           p.nro_restaurante,
+           r.razon_social,
+           s.nom_sucursal,
+           s.calle,
+           s.nro_calle,
+           s.barrio,
+           CONVERT(VARCHAR(10), p.fecha_retiro, 23) AS fecha_retiro,
+           CONVERT(VARCHAR(5), p.hora_retiro, 108)  AS hora_retiro,
+           p.importe_total,
+           p.cod_estado,
+           ie.estado,
+           (SELECT i.nro_plato AS nroPlato, pl.nom_plato AS nomPlato, i.cantidad, i.observaciones
+            FROM dbo.items_pedidos_restaurantes i
+            JOIN dbo.platos_restaurantes pl ON pl.nro_restaurante = i.nro_restaurante AND pl.nro_plato = i.nro_plato
+            WHERE i.nro_cliente = p.nro_cliente AND i.nro_pedido = p.nro_pedido
+            FOR JSON PATH) AS items
+    FROM dbo.pedidos_restaurantes p
+    JOIN dbo.restaurantes r ON r.nro_restaurante = p.nro_restaurante
+    JOIN dbo.sucursales_restaurantes s ON s.nro_restaurante = p.nro_restaurante AND s.nro_sucursal = p.nro_sucursal
+    JOIN dbo.idiomas_estados ie ON ie.cod_estado = p.cod_estado AND ie.nro_idioma = @nro_idioma
+    WHERE p.nro_cliente = @nro_cliente
+      AND (@cod_estado  IS NULL OR p.cod_estado = @cod_estado)
+      AND (@fecha_desde IS NULL OR p.fecha_retiro >= @fecha_desde)
+      AND (@fecha_hasta IS NULL OR p.fecha_retiro <= @fecha_hasta)
+    ORDER BY p.fecha_retiro DESC, p.hora_retiro DESC;
+END;
+GO
+
+-- Un pedido del cliente (para pedirle al restaurante que lo modifique o lo cancele)
+CREATE OR ALTER PROCEDURE dbo.get_pedido_cliente
+    @nro_cliente  INT,
+    @nro_pedido   INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT nro_pedido, nro_restaurante, cod_pedido_sucursal
+    FROM dbo.pedidos_restaurantes
+    WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.upd_pedido_cancelado
+    @nro_cliente  INT,
+    @nro_pedido   INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.pedidos_restaurantes
+    SET cod_estado = 2, fecha_cancelacion = SYSDATETIME()
+    WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+END;
+GO
+
+-- Graba los platos, el horario y el importe nuevos que confirmó el restaurante
+CREATE OR ALTER PROCEDURE dbo.upd_pedido_modificado
+    @nro_cliente    INT,
+    @nro_pedido     INT,
+    @fecha_retiro   DATE,
+    @hora_retiro    TIME,
+    @importe_total  DECIMAL(12,2),
+    @items          NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @nro_restaurante INT = (SELECT nro_restaurante FROM dbo.pedidos_restaurantes
+                                    WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido);
+
+    UPDATE dbo.pedidos_restaurantes
+    SET fecha_retiro = @fecha_retiro, hora_retiro = @hora_retiro, importe_total = @importe_total
+    WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+
+    DELETE FROM dbo.items_pedidos_restaurantes
+    WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+
+    INSERT INTO dbo.items_pedidos_restaurantes (nro_cliente, nro_pedido, nro_item, nro_restaurante, nro_plato,
+                                                cantidad, precio, observaciones)
+    SELECT @nro_cliente, @nro_pedido, ROW_NUMBER() OVER (ORDER BY i.nroPlato), @nro_restaurante, i.nroPlato,
+           i.cantidad, p.precio, i.observaciones
+    FROM OPENJSON(@items) WITH (nroPlato INT, cantidad INT, observaciones VARCHAR(200)) i
+    JOIN dbo.platos_restaurantes p ON p.nro_restaurante = @nro_restaurante AND p.nro_plato = i.nroPlato;
+END;
+GO
+
+-- ============================================================
+-- Reseñas (Req 22 y 47)
+-- ============================================================
+
+-- Guarda la reseña de una reserva o de un pedido concretado del cliente y lo pasa a "Evaluada" (4).
+-- Devuelve estado REGISTRADA o RECHAZADA + motivo, como los restaurantes.
+CREATE OR ALTER PROCEDURE dbo.ins_resena_cliente
+    @nro_cliente  INT,
+    @nro_reserva  INT           = NULL,
+    @nro_pedido   INT           = NULL,
+    @puntaje      INT,
+    @comentario   VARCHAR(1000) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @motivo           VARCHAR(50) = NULL,
+            @nro_restaurante  INT,
+            @cod_estado       INT,
+            @fecha_hora       DATETIME,
+            @nro_resena       INT;
+
+    IF @nro_reserva IS NOT NULL
+        SELECT @nro_restaurante = nro_restaurante,
+               @cod_estado      = cod_estado,
+               @fecha_hora      = CAST(fecha_reserva AS DATETIME) + CAST(hora_reserva AS DATETIME)
+        FROM dbo.reservas_restaurantes
+        WHERE nro_cliente = @nro_cliente AND nro_reserva = @nro_reserva;
+    ELSE
+        SELECT @nro_restaurante = nro_restaurante,
+               @cod_estado      = cod_estado,
+               @fecha_hora      = CAST(fecha_retiro AS DATETIME) + CAST(hora_retiro AS DATETIME)
+        FROM dbo.pedidos_restaurantes
+        WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+
+    IF @nro_restaurante IS NULL
+        SET @motivo = CASE WHEN @nro_reserva IS NOT NULL THEN 'RESERVA_INEXISTENTE' ELSE 'PEDIDO_INEXISTENTE' END;
+    ELSE IF @cod_estado = 4
+        SET @motivo = 'YA_EVALUADA';
+    ELSE IF @cod_estado = 2 OR @fecha_hora > GETDATE()
+        SET @motivo = 'NO_CONCRETADA';
+    ELSE IF @puntaje IS NULL OR @puntaje NOT BETWEEN 1 AND 5
+        SET @motivo = 'PUNTAJE_INVALIDO';
+
+    IF @motivo IS NOT NULL
+    BEGIN
+        SELECT CAST(NULL AS INT) AS nro_resena,
+               @nro_restaurante  AS nro_restaurante,
+               'RECHAZADA'       AS estado,
+               @motivo           AS motivo;
+        RETURN;
+    END;
+
+    INSERT INTO dbo.resenas_restaurantes (nro_cliente, nro_restaurante, nro_reserva, nro_pedido, puntaje, comentario)
+    VALUES (@nro_cliente, @nro_restaurante, @nro_reserva, @nro_pedido, @puntaje, @comentario);
+
+    SET @nro_resena = SCOPE_IDENTITY();
+
+    IF @nro_reserva IS NOT NULL
+        UPDATE dbo.reservas_restaurantes SET cod_estado = 4
+        WHERE nro_cliente = @nro_cliente AND nro_reserva = @nro_reserva;
+    ELSE
+        UPDATE dbo.pedidos_restaurantes SET cod_estado = 4
+        WHERE nro_cliente = @nro_cliente AND nro_pedido = @nro_pedido;
+
+    SELECT @nro_resena               AS nro_resena,
+           @nro_restaurante          AS nro_restaurante,
+           'REGISTRADA'              AS estado,
+           CAST(NULL AS VARCHAR(50)) AS motivo;
+END;
+GO
+
+-- Reseñas de un restaurante, para la ficha
+CREATE OR ALTER PROCEDURE dbo.get_resenas_restaurante
+    @nro_restaurante INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.nro_resena,
+           CONCAT(c.nombre, ' ', LEFT(c.apellido, 1), '.') AS cliente,
+           r.puntaje,
+           r.comentario,
+           CONVERT(VARCHAR(10), r.fecha_hora_registro, 23) AS fecha
+    FROM dbo.resenas_restaurantes r
+    JOIN dbo.clientes c ON c.nro_cliente = r.nro_cliente
+    WHERE r.nro_restaurante = @nro_restaurante
+    ORDER BY r.fecha_hora_registro DESC;
+END;
+GO
+
+-- Reseñas que todavía no se informaron al restaurante (como get_clicks_pendientes)
+CREATE OR ALTER PROCEDURE dbo.get_resenas_pendientes
+    @nro_restaurante INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.nro_resena,
+           rr.cod_reserva_sucursal,
+           p.cod_pedido_sucursal,
+           r.puntaje,
+           r.comentario,
+           CONVERT(VARCHAR(19), r.fecha_hora_registro, 126) AS fecha_hora_registro,
+           c.apellido,
+           c.nombre,
+           c.correo
+    FROM dbo.resenas_restaurantes r
+    JOIN dbo.clientes c ON c.nro_cliente = r.nro_cliente
+    LEFT JOIN dbo.reservas_restaurantes rr ON rr.nro_cliente = r.nro_cliente AND rr.nro_reserva = r.nro_reserva
+    LEFT JOIN dbo.pedidos_restaurantes p ON p.nro_cliente = r.nro_cliente AND p.nro_pedido = r.nro_pedido
+    WHERE r.nro_restaurante = @nro_restaurante
+      AND r.notificada = 0
+    ORDER BY r.nro_resena;
+END;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.upd_resena_notificada
+    @nro_resena INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.resenas_restaurantes SET notificada = 1 WHERE nro_resena = @nro_resena;
 END;
 GO

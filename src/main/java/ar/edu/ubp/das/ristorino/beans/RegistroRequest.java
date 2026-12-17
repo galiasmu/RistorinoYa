@@ -10,6 +10,8 @@ public class RegistroRequest {
     private String clave;
     private String confirmacionClave;
     private String telefonos;
+    private String nroDocumento;
+    private String direccion;
     private Integer nroLocalidad;
     private List<PreferenciaCliente> preferencias;
 
@@ -59,6 +61,22 @@ public class RegistroRequest {
 
     public void setTelefonos(String telefonos) {
         this.telefonos = telefonos;
+    }
+
+    public String getNroDocumento() {
+        return nroDocumento;
+    }
+
+    public void setNroDocumento(String nroDocumento) {
+        this.nroDocumento = nroDocumento;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 
     public Integer getNroLocalidad() {

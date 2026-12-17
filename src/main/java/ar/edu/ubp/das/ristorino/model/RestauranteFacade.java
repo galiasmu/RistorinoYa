@@ -33,4 +33,16 @@ public interface RestauranteFacade {
 
     // Req 50: informa un clic al restaurante
     ClickExternoResponse notificarClick(ClickExternoRequest click);
+
+    // Req 41: registra el pedido para retirar en el sistema del restaurante
+    PedidoExternoResponse registrarPedido(PedidoExternoRequest pedido);
+
+    // Req 42: reemplaza los platos y el horario de retiro
+    PedidoExternoResponse modificarPedido(String codPedido, PedidoExternoRequest pedido);
+
+    // Req 43
+    PedidoExternoResponse cancelarPedido(String codPedido);
+
+    // Req 47: informa una reseña al restaurante
+    ResenaExternaResponse registrarResena(ResenaExternaRequest resena);
 }
