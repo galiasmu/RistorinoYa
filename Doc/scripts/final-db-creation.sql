@@ -40,6 +40,7 @@ DROP TABLE IF EXISTS dbo.zonas_turnos_sucurales_restaurantes;
 DROP TABLE IF EXISTS dbo.zonas_sucursales_restaurantes;
 DROP TABLE IF EXISTS dbo.turnos_sucursales_restaurantes;
 DROP TABLE IF EXISTS dbo.sucursales_restaurantes;
+DROP TABLE IF EXISTS dbo.platos_restaurantes;
 DROP TABLE IF EXISTS dbo.configuracion_restaurantes;
 DROP TABLE IF EXISTS dbo.atributos;
 DROP TABLE IF EXISTS dbo.restaurantes;
@@ -95,6 +96,16 @@ CREATE TABLE dbo.restaurantes (
     descripcion      VARCHAR(1000) NULL,
     habilitado       BIT          NOT NULL DEFAULT 1,   -- 0 = dado de baja por el administrador (Req 28)
     CONSTRAINT AK_restaurantes_cuit UNIQUE (cuit)
+);
+
+-- Req 44
+CREATE TABLE dbo.platos_restaurantes (
+    nro_restaurante  INT            NOT NULL REFERENCES dbo.restaurantes (nro_restaurante),
+    nro_plato        INT            NOT NULL,
+    nom_plato        VARCHAR(100)   NOT NULL,
+    descripcion      VARCHAR(500)   NULL,
+    precio           DECIMAL(12,2)  NOT NULL,
+    CONSTRAINT PK_platos_restaurantes PRIMARY KEY (nro_restaurante, nro_plato)
 );
 
 -- Atributos de configuración de la integración (URL, protocolo, credenciales...)

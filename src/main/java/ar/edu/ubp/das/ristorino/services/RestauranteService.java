@@ -1,9 +1,6 @@
 package ar.edu.ubp.das.ristorino.services;
 
-import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
-import ar.edu.ubp.das.ristorino.beans.Restaurante;
-import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
-import ar.edu.ubp.das.ristorino.beans.Sucursal;
+import ar.edu.ubp.das.ristorino.beans.*;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
 import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 
@@ -16,6 +13,10 @@ public interface RestauranteService {
     Restaurante getRestaurante(int nroRestaurante);
 
     List<Sucursal> getSucursales(int nroRestaurante, String codIdioma);
+
+    List<Plato> getPlatos(int nroRestaurante);
+
+    int actualizarMenu(int nroRestaurante);
 
     List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, DisponibilidadCriteria criteria);
 

@@ -33,6 +33,21 @@ public class RestauranteRestFacadeImpl implements RestauranteFacade {
     }
 
     @Override
+    public List<PlatoExterno> obtenerMenu() {
+        try {
+            List<PlatoExterno> platos = nuevoCliente()
+                    .path("/restaurante/menu")
+                    .method(HttpMethod.GET)
+                    .execute(new TypeToken<List<PlatoExterno>>() {}.getType());
+
+            System.out.println("Menu recibido de " + restaurante.getRazonSocial() + ": " + platos.size());
+            return platos;
+        } catch (Exception e) {
+            throw new RuntimeException("Error obteniendo Menu desde REST: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public List<SucursalExterna> obtenerSucursales() {
         try {
             List<SucursalExterna> sucursales = nuevoCliente()

@@ -45,6 +45,19 @@ public class RestauranteSoapFacadeImpl implements RestauranteFacade {
     }
 
     @Override
+    public List<PlatoExterno> obtenerMenu() {
+        try {
+            List<PlatoExterno> platos = clienteParaOperacion("obtenerMenu")
+                    .callServiceForList(PlatoExterno.class, "obtenerMenuResponse");
+
+            System.out.println("Menu recibido de " + restaurante.getRazonSocial() + ": " + platos.size());
+            return platos;
+        } catch (Exception e) {
+            throw new RuntimeException("Error obteniendo menus desde servicio SOAP: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public List<DisponibilidadExterna> consultarDisponibilidad(int nroSucursal, DisponibilidadCriteria criteria) {
         Map<String, Object> params = new HashMap<>();
         params.put("nroSucursal", nroSucursal);

@@ -1,11 +1,7 @@
 package ar.edu.ubp.das.ristorino.repositories;
 
-import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
-import ar.edu.ubp.das.ristorino.beans.Restaurante;
-import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
-import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
-import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
-import ar.edu.ubp.das.ristorino.beans.Sucursal;
+import ar.edu.ubp.das.ristorino.beans.*;
+import ar.edu.ubp.das.ristorino.beans.restaurante.PlatoExterno;
 import ar.edu.ubp.das.ristorino.beans.restaurante.SucursalExterna;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
 import com.google.gson.Gson;
@@ -88,6 +84,22 @@ public class RestauranteRepository {
                 Sucursal.class);
     }
 
+    // Req 44: el menú de un restaurante, para la ficha
+    public List<Plato> getPlatos(int nroRestaurante) {
+        String procedureName = "get_platos_restaurante";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", nroRestaurante);
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                Plato.class);
+    }
+
     public List<ResultadoBusqueda> buscarRestaurantes(FiltrosBusqueda filtros) {
         String procedureName = "buscar_restaurantes";
         String schemaName = "dbo";
@@ -141,6 +153,20 @@ public class RestauranteRepository {
                 .addValue("descripcion", descripcion);
         simpleJdbcCallFactory.execute(procedureName, schemaName, params);
 
+    }
+
+    // Req 44: guarda un plato del menú que mandó el restaurante
+    public void insUpdPlato(int nroRestaurante, PlatoExterno plato) {
+        String procedureName = "ins_upd_plato_restaurante";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_restaurante", nroRestaurante)
+                .addValue("nro_plato", plato.getNroPlato())
+                .addValue("nom_plato", plato.getNomPlato())
+                .addValue("descripcion", plato.getDescripcion())
+                .addValue("precio", plato.getPrecio());
+        simpleJdbcCallFactory.execute(procedureName, schemaName, params);
     }
 
     // Req 25: todos los restaurantes (también los dados de baja) con su configuración REST o SOAP

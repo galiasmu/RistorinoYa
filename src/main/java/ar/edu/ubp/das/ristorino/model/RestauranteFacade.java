@@ -11,6 +11,8 @@ public interface RestauranteFacade {
 
     RestauranteExterno obtenerRestaurante();
 
+    List<PlatoExterno> obtenerMenu();
+
     // Req 45: sucursales publicadas por el restaurante (el portal las guarda después)
     List<SucursalExterna> obtenerSucursales();
 

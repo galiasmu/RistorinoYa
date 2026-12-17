@@ -1,6 +1,7 @@
 package ar.edu.ubp.das.ristorino.resources;
 
 import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
+import ar.edu.ubp.das.ristorino.beans.Plato;
 import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.Sucursal;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
@@ -38,6 +39,12 @@ public class RestauranteResource {
                                                         @PathVariable int nroRestaurante) {
         List<Sucursal> sucursales = restauranteService.getSucursales(nroRestaurante, IdiomaUtils.codIdioma(acceptLanguage));
         return ResponseEntity.ok(sucursales);
+    }
+
+    @GetMapping("/{nroRestaurante}/menu")
+    public ResponseEntity<List<Plato>> getPlato(@PathVariable int nroRestaurante) {
+        List<Plato> platos = restauranteService.getPlatos(nroRestaurante);
+        return ResponseEntity.ok(platos);
     }
 
     // Req 14/37: grilla de disponibilidad, consultada en tiempo real al restaurante (no requiere login)

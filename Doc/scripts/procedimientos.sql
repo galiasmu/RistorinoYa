@@ -256,6 +256,44 @@ BEGIN
 END;
 GO
 
+-- Req 44: guarda un plato que mandó el restaurante (si ya está, lo actualiza)
+CREATE OR ALTER PROCEDURE dbo.ins_upd_plato_restaurante
+    @nro_restaurante  INT,
+    @nro_plato        INT,
+    @nom_plato        VARCHAR(100),
+    @descripcion      VARCHAR(500)   = NULL,
+    @precio           DECIMAL(12,2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM dbo.platos_restaurantes
+               WHERE nro_restaurante = @nro_restaurante AND nro_plato = @nro_plato)
+    BEGIN
+        UPDATE dbo.platos_restaurantes
+        SET nom_plato = @nom_plato, descripcion = @descripcion, precio = @precio
+        WHERE nro_restaurante = @nro_restaurante AND nro_plato = @nro_plato;
+        RETURN;
+    END;
+
+    INSERT INTO dbo.platos_restaurantes (nro_restaurante, nro_plato, nom_plato, descripcion, precio)
+    VALUES (@nro_restaurante, @nro_plato, @nom_plato, @descripcion, @precio);
+END;
+GO
+
+-- Req 44: el menú de un restaurante, para la ficha
+CREATE OR ALTER PROCEDURE dbo.get_platos_restaurante
+    @nro_restaurante INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT nro_plato, nom_plato, descripcion, precio
+    FROM dbo.platos_restaurantes
+    WHERE nro_restaurante = @nro_restaurante
+    ORDER BY nro_plato;
+END;
+GO
+
 -- Búsqueda estructurada (Req 9 y destino de la búsqueda en lenguaje natural, Req 10/35).
 -- @valores_dominio: JSON [{"codCategoria":1,"nroValorDominio":5}, ...]. Devuelve las sucursales
 -- ordenadas por cantidad de coincidencias. Sin filtros devuelve todas.

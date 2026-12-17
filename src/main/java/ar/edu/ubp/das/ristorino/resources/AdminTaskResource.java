@@ -29,6 +29,16 @@ public class AdminTaskResource {
         }
     }
 
+    @PostMapping("/{nroRestaurante}/actualizar-menu")
+    public ResponseEntity<String> actualizarMenu(@PathVariable int nroRestaurante) {
+        try {
+            int guardadas = restauranteService.actualizarMenu(nroRestaurante);
+            return ResponseEntity.ok("menu actualizado para el restaurante " + nroRestaurante + ": " + guardadas);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error: " + e.getMessage());
+        }
+    }
+
     // Req 11: trae la descripción del restaurante (REST o SOAP) y la guarda en el portal
     @PostMapping("/{nroRestaurante}/actualizar-restaurante")
     public ResponseEntity<String> actualizarRestaurante(@PathVariable int nroRestaurante) {

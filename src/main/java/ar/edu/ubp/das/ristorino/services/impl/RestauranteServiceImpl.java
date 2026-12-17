@@ -1,11 +1,8 @@
 package ar.edu.ubp.das.ristorino.services.impl;
 
-import ar.edu.ubp.das.ristorino.beans.DisponibilidadCriteria;
-import ar.edu.ubp.das.ristorino.beans.Restaurante;
-import ar.edu.ubp.das.ristorino.beans.RestauranteAdmin;
-import ar.edu.ubp.das.ristorino.beans.RestauranteConfig;
-import ar.edu.ubp.das.ristorino.beans.Sucursal;
+import ar.edu.ubp.das.ristorino.beans.*;
 import ar.edu.ubp.das.ristorino.beans.restaurante.DisponibilidadExterna;
+import ar.edu.ubp.das.ristorino.beans.restaurante.PlatoExterno;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.beans.restaurante.SucursalExterna;
 import ar.edu.ubp.das.ristorino.components.RestauranteFacadeFactory;
@@ -42,6 +39,11 @@ public class RestauranteServiceImpl implements RestauranteService {
         return restauranteRepository.getSucursales(nroRestaurante, codIdioma);
     }
 
+    @Override
+    public List<Plato> getPlatos(int nroRestaurante) {
+        return restauranteRepository.getPlatos(nroRestaurante);
+    }
+
     // Req 14/37: se consulta en tiempo real al sistema del restaurante
     @Override
     public List<DisponibilidadExterna> consultarDisponibilidad(int nroRestaurante, int nroSucursal, DisponibilidadCriteria criteria) {
@@ -58,6 +60,20 @@ public class RestauranteServiceImpl implements RestauranteService {
                 guardadas++;
             } catch (Exception e) {
                 System.err.println("Error al guardar la sucursal " + sucursal.getNroSucursal() + ": " + e.getMessage());
+            }
+        }
+        return guardadas;
+    }
+
+    @Override
+    public int actualizarMenu(int nroRestaurante) {
+        int guardadas = 0;
+        for (PlatoExterno platoExterno : obtenerFacade(nroRestaurante).obtenerMenu()) {
+            try {
+                restauranteRepository.insUpdPlato(nroRestaurante, platoExterno);
+                guardadas++;
+            } catch (Exception e) {
+                System.err.println("Error al guardar el menu " + platoExterno.getNroPlato() + ": " + e.getMessage());
             }
         }
         return guardadas;
