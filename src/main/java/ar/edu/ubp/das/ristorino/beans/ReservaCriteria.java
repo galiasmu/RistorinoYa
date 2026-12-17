@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Filtros de Mis reservas: estado y rango de fechas (también para los pedidos)
 public class ReservaCriteria {
     private Integer codEstado;
     private String fechaDesde;

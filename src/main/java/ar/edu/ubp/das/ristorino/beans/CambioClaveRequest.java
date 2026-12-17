@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Bean del cambio de clave: clave actual y nueva que manda Mi perfil
 public class CambioClaveRequest {
     String claveNueva;
     String claveActual;

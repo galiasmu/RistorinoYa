@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /clientes/me/favoritos (Req 21): ver, agregar y quitar favoritos
 // Req 21: requiere sesión (cae en /clientes/** de SecurityConfig); el cliente sale del token, nunca del body
 @RestController
 @RequestMapping("/clientes/me/favoritos")

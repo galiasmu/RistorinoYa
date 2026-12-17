@@ -17,6 +17,7 @@ import java.sql.Types;
 import java.util.List;
 import java.util.Map;
 
+// Repository de promos: SPs de promos vigentes, sincronización, textos de IA y clics
 @Repository
 public class ContenidoRepository {
 

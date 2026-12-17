@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Configuración de un restaurante: URL, tipo de servicio y credenciales; con esto la factory arma la facade
 public class RestauranteConfig {
     private int nroRestaurante;
     private String tipoServicio;

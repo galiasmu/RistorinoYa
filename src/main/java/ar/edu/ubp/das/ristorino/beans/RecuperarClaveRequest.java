@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Datos para recuperar la clave (Req 3): correo, teléfono y clave nueva
 public class RecuperarClaveRequest {
     private String correo;
     private String telefonos;

@@ -6,6 +6,7 @@ import ar.edu.ubp.das.ristorino.model.RestauranteFacade;
 
 import java.util.List;
 
+// Interfaz del service de restaurantes: datos, sucursales, menú, disponibilidad, facade y admin; la usan los resources y los otros services
 public interface RestauranteService {
 
     List<Restaurante> getRestaurantes();

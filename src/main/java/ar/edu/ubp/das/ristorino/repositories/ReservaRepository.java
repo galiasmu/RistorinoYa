@@ -16,6 +16,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
+// Repository de reservas: SPs del fee vigente y para guardar, listar, cancelar y modificar reservas
 @Repository
 public class ReservaRepository {
 

@@ -5,6 +5,7 @@ import ar.edu.ubp.das.ristorino.beans.ResultadoBusqueda;
 
 import java.util.List;
 
+// Interfaz del service de búsqueda: por filtros o con IA; la usa BusquedaResource
 public interface BusquedaService {
 
     // Req 9: búsqueda con filtros

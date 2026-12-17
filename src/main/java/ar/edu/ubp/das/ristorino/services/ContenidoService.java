@@ -7,6 +7,7 @@ import ar.edu.ubp.das.ristorino.beans.ContenidoCriteria;
 
 import java.util.List;
 
+// Interfaz del service de promos: vigentes, clics, sincronización y textos de IA; la usan ContenidoResource, los admin y el batch
 public interface ContenidoService {
 
     // Req 12

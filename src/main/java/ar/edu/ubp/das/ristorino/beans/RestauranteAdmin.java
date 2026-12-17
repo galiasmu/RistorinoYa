@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Restaurante para el admin: datos y configuración del servicio (REST o SOAP)
 public class RestauranteAdmin {
     private int nroRestaurante;
     private String razonSocial;

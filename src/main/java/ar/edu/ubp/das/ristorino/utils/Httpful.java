@@ -10,6 +10,7 @@ import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
+// Cliente REST de la cátedra (Jersey + Gson): lo usan la facade REST y el motor de IA
 public class Httpful {
 
     private final Client client;

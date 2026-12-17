@@ -22,6 +22,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Lógica de pedidos: primero lo registra en el restaurante y, si lo confirma, lo guarda en el portal
 @Service
 @Transactional
 public class PedidoServiceImpl implements PedidoService {

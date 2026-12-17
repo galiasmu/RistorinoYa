@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /restaurantes: lista, ficha, sucursales, menú, reseñas y disponibilidad
 @RestController
 @RequestMapping("/restaurantes")
 public class RestauranteResource {

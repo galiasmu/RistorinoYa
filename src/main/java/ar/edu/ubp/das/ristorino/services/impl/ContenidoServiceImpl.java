@@ -27,6 +27,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Lógica de las promos: las trae del restaurante, registra y avisa los clics y genera los textos con IA
 @Service
 @Transactional
 public class ContenidoServiceImpl implements ContenidoService {

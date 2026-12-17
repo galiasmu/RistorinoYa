@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de métricas: junta las de la base y mide cuánto tarda en contestar cada restaurante
 @Service
 @Transactional
 public class MetricaServiceImpl implements MetricaService {

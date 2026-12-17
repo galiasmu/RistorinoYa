@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Filtros de contenidos: restaurante, idioma y solo vigentes, para el admin de contenidos
 public class ContenidoCriteria {
     private Integer nroRestaurante;
     private String codIdioma;

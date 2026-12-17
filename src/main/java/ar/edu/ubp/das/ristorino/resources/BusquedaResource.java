@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /busqueda: búsqueda por filtros y en lenguaje natural con IA
 @RestController
 @RequestMapping("/busqueda")
 public class BusquedaResource {

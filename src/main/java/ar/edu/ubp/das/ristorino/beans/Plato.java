@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.beans;
 
 import java.math.BigDecimal;
 
+// Plato del menú (Req 44): lo devuelve GET /restaurantes/{nro}/menu (tabla platos_restaurantes)
 public class Plato {
     private int nroPlato;
     private int nroRestaurante;

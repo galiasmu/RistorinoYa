@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// Repository de clientes: SPs de registro, login, perfil, clave, preferencias y usuarios del admin
 @Repository
 public class ClienteRepository {
 

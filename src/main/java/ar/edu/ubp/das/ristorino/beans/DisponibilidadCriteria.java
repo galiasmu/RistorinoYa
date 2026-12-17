@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.beans;
 
 import jakarta.xml.bind.annotation.XmlRootElement;
 
+// Datos para consultar disponibilidad: fecha, comensales y zona que manda la página de reserva
 @XmlRootElement(name = "criteria")
 public class DisponibilidadCriteria {
     private String fecha;

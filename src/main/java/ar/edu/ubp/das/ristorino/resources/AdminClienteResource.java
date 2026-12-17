@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /admin/clientes (Req 23 y 24): el admin busca y modifica usuarios
 // Req 23 y 24: solo para el administrador (/admin/** en SecurityConfig)
 @RestController
 @RequestMapping("/admin/clientes")

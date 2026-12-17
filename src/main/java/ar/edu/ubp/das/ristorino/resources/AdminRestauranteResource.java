@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /admin/restaurantes (Req 25 a 28): alta, baja y modificación de restaurantes
 // Req 25 a 28. La sincronización con cada restaurante sigue en AdminTaskResource (misma ruta base)
 @RestController
 @RequestMapping("/admin/restaurantes")

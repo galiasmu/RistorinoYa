@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Métricas de un restaurante: reservas, clics, favoritos y estado de su servicio
 public class MetricaRestaurante {
     private int nroRestaurante;
     private String razonSocial;

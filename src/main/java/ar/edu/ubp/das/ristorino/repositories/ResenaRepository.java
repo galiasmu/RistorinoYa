@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// Repository de reseñas: SPs para guardar reseñas, las de la ficha y las pendientes
 @Repository
 public class ResenaRepository {
 

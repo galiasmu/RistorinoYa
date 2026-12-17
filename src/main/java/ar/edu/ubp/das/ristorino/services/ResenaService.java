@@ -6,6 +6,7 @@ import ar.edu.ubp.das.ristorino.beans.ResenaResponse;
 
 import java.util.List;
 
+// Interfaz del service de reseñas: registrar, listar y reenviar; la usan ResenaResource, RestauranteResource y el batch
 public interface ResenaService {
 
     // Req 22: guarda la reseña y la informa al restaurante (Req 47)

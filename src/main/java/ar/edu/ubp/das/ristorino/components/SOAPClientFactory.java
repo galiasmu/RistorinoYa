@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.Map;
 
+// Fábrica del cliente SOAP: arma SOAPClient con la URL, el namespace y el usuario de cada restaurante
 @Component
 public class SOAPClientFactory {
 

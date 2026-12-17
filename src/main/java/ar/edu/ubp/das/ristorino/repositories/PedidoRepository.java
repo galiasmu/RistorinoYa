@@ -19,6 +19,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
+// Repository de pedidos: SPs para guardar, listar, cancelar y modificar pedidos en el portal
 @Repository
 public class PedidoRepository {
 

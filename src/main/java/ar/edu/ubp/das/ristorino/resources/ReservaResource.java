@@ -17,6 +17,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Endpoints /reservas: confirmar, listar, cancelar y modificar reservas
 // Todas las rutas requieren sesión iniciada (SecurityConfig): el nroCliente viaja en el "sub" del JWT
 @RestController
 @RequestMapping("/reservas")

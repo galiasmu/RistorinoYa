@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Respuesta del login: token JWT y datos del cliente que el front guarda en la sesión
 public class LoginResponse {
     private String token;
     private int nroCliente;

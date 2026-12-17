@@ -17,6 +17,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Endpoints /pedidos: confirmar, listar, cancelar y modificar pedidos para retirar
 // Igual que ReservaResource: todas las rutas requieren sesión iniciada y el nroCliente viaja en el "sub" del JWT
 @RestController
 @RequestMapping("/pedidos")

@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de clientes: hashea la clave (BCrypt), arma el token del login y llama a ClienteRepository
 @Service
 @Transactional
 public class AuthServiceImpl implements AuthService {

@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Bean de una regla del portal: código, nombre y valor (como el máximo de comensales, Req 30)
 public class Regla {
     private String codRegla;
     private String nomRegla;

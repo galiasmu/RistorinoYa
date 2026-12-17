@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+// Endpoint /admin/liquidaciones: liquidación mensual de fees por restaurante
 @RestController
 @RequestMapping("/admin/liquidaciones")
 public class LiquidacionResource {

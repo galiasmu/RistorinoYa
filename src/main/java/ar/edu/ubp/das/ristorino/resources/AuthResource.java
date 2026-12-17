@@ -13,6 +13,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+// Endpoints /auth: registro, login, recuperar clave y logout
 @RestController
 @RequestMapping("/auth")
 public class AuthResource {

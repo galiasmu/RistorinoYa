@@ -7,6 +7,7 @@ import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 
 import java.util.List;
 
+// Interfaz del service del catálogo: datos de los combos; la usa CatalogoResource
 public interface CatalogoService {
 
     List<ValorPreferencia> getPreferencias(String codIdioma);

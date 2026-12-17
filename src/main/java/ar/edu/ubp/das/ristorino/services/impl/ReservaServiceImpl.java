@@ -23,6 +23,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Lógica de reservas: valida el máximo de comensales, la registra en el restaurante y la guarda con su fee
 @Service
 @Transactional
 public class ReservaServiceImpl implements ReservaService {

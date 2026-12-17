@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Preferencia del cliente: categoría y valor que elige en el registro y en Mi perfil
 public class PreferenciaCliente {
     private int codCategoria;
     private int nroValorDominio;

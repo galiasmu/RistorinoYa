@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Bean del cliente: perfil (Mi perfil) y lista de usuarios del admin
 public class Cliente {
     private int nroCliente;
     private String apellido;

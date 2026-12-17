@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Map;
 
+// Ejecutor de stored procedures: lo usan todos los repositories para llamar a los SPs
 @Component
 public class SimpleJdbcCallFactory {
 

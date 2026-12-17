@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Respuesta del registro: número de cliente o motivo del rechazo
 public class RegistroResponse {
     private Integer nroCliente;
     private String estado;

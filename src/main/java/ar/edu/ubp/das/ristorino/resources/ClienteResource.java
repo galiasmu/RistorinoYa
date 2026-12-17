@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /clientes/me: perfil, clave y preferencias del cliente logueado
 @RestController
 @RequestMapping("/clientes")
 public class ClienteResource {
