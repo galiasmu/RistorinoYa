@@ -5,6 +5,7 @@ import ar.edu.ubp.das.ristorino.beans.ClienteCriteria;
 import ar.edu.ubp.das.ristorino.beans.PreferenciaCliente;
 import ar.edu.ubp.das.ristorino.beans.RegistroRequest;
 import ar.edu.ubp.das.ristorino.beans.RegistroResponse;
+import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 import ar.edu.ubp.das.ristorino.components.SimpleJdbcCallFactory;
 import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -131,6 +132,23 @@ public class ClienteRepository {
                 PreferenciaCliente.class);
 
         return result;
+    }
+
+    // Req 13: las preferencias del cliente con sus nombres ("Tipo de cocina: Peruana"), para la IA
+    public List<ValorPreferencia> getPreferenciasConNombre(int nroCliente, String codIdioma) {
+        String procedureName = "get_preferencias_cliente_nombres";
+        String schemaName = "dbo";
+
+        SqlParameterSource params = new MapSqlParameterSource()
+                .addValue("nro_cliente", nroCliente)
+                .addValue("cod_idioma", codIdioma);
+
+        return simpleJdbcCallFactory.executeQuery(
+                procedureName,
+                schemaName,
+                params,
+                "resultSet",
+                ValorPreferencia.class);
     }
 
     public void modificarPreferencias(int nroCliente, List<PreferenciaCliente> preferencias) {

@@ -4,6 +4,8 @@ import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
+import ar.edu.ubp.das.ristorino.beans.RecomendacionGenerada;
+import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 
@@ -20,4 +22,7 @@ public interface MotorIAFacade {
     // Req 34: genera el texto promocional de un contenido en español y en inglés,
     // respetando la identidad del restaurante (tono, platos emblemáticos)
     ContenidoGenerado generarContenidoPromocional(ContenidoSinGenerar contenido, RestauranteExterno identidad);
+
+    // Req 36: elige restaurantes para un cliente según sus preferencias y explica por qué, en español y en inglés
+    List<RecomendacionGenerada> generarRecomendaciones(List<ValorPreferencia> preferencias, List<Restaurante> restaurantes);
 }

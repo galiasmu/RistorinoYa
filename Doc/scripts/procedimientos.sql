@@ -20,7 +20,7 @@ CREATE OR ALTER PROCEDURE dbo.get_restaurantes
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT r.nro_restaurante, r.razon_social, r.cuit
+    SELECT r.nro_restaurante, r.razon_social, r.cuit, r.descripcion
     FROM dbo.restaurantes r
     WHERE r.habilitado = 1
     ORDER BY r.razon_social;
@@ -694,6 +694,26 @@ BEGIN
 END;
 GO
 
+-- Req 13: las preferencias de un cliente con sus nombres, para mandárselas a la IA
+CREATE OR ALTER PROCEDURE dbo.get_preferencias_cliente_nombres
+    @nro_cliente INT,
+    @cod_idioma VARCHAR(5) = 'es'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @nro_idioma INT = COALESCE((SELECT nro_idioma FROM dbo.idiomas WHERE cod_idioma = @cod_idioma), 1);
+
+    SELECT pc.cod_categoria, ic.categoria, pc.nro_valor_dominio, idc.valor_dominio
+    FROM dbo.preferencias_clientes pc
+    JOIN dbo.idiomas_categorias_preferencias ic
+      ON ic.cod_categoria = pc.cod_categoria AND ic.nro_idioma = @nro_idioma
+    JOIN dbo.idiomas_dominio_cat_preferencias idc
+      ON idc.cod_categoria = pc.cod_categoria AND idc.nro_valor_dominio = pc.nro_valor_dominio AND idc.nro_idioma = @nro_idioma
+    WHERE pc.nro_cliente = @nro_cliente
+    ORDER BY pc.cod_categoria, pc.nro_valor_dominio;
+END;
+GO
+
 
 
 
@@ -944,6 +964,54 @@ BEGIN
     SET NOCOUNT ON;
     DELETE FROM dbo.favoritos_clientes
     WHERE nro_cliente = @nro_cliente AND nro_restaurante = @nro_restaurante;
+END;
+GO
+
+-- ============================================================
+-- RECOMENDACIONES CON IA (Req 13, 36 y 49)
+-- ============================================================
+
+-- Req 13: las recomendaciones guardadas del cliente, en el idioma pedido
+CREATE OR ALTER PROCEDURE dbo.get_recomendaciones_cliente
+    @nro_cliente INT,
+    @cod_idioma  VARCHAR(5) = 'es'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @nro_idioma INT = COALESCE((SELECT nro_idioma FROM dbo.idiomas WHERE cod_idioma = @cod_idioma), 1);
+
+    SELECT rc.nro_restaurante, r.razon_social, rc.motivo
+    FROM dbo.recomendaciones_clientes rc
+    JOIN dbo.restaurantes r ON r.nro_restaurante = rc.nro_restaurante
+    WHERE rc.nro_cliente = @nro_cliente AND rc.nro_idioma = @nro_idioma AND r.habilitado = 1
+    ORDER BY rc.fecha_generacion, rc.nro_restaurante;
+END;
+GO
+
+-- Req 49: borra las recomendaciones anteriores del cliente, antes de guardar las nuevas
+CREATE OR ALTER PROCEDURE dbo.del_recomendaciones_cliente
+    @nro_cliente INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.recomendaciones_clientes
+    WHERE nro_cliente = @nro_cliente;
+END;
+GO
+
+-- Req 49: guarda una recomendación de la IA en un idioma
+CREATE OR ALTER PROCEDURE dbo.ins_recomendacion_cliente
+    @nro_cliente      INT,
+    @nro_restaurante  INT,
+    @cod_idioma       VARCHAR(5),
+    @motivo           VARCHAR(500)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @nro_idioma INT = (SELECT nro_idioma FROM dbo.idiomas WHERE cod_idioma = @cod_idioma);
+
+    INSERT INTO dbo.recomendaciones_clientes (nro_cliente, nro_restaurante, nro_idioma, motivo)
+    VALUES (@nro_cliente, @nro_restaurante, @nro_idioma, @motivo);
 END;
 GO
 

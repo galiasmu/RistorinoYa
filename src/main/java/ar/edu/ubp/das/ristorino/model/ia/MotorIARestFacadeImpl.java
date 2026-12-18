@@ -3,12 +3,15 @@ package ar.edu.ubp.das.ristorino.model.ia;
 import ar.edu.ubp.das.ristorino.beans.Barrio;
 import ar.edu.ubp.das.ristorino.beans.ContenidoSinGenerar;
 import ar.edu.ubp.das.ristorino.beans.FiltrosBusqueda;
+import ar.edu.ubp.das.ristorino.beans.RecomendacionGenerada;
+import ar.edu.ubp.das.ristorino.beans.Restaurante;
 import ar.edu.ubp.das.ristorino.beans.ValorPreferencia;
 import ar.edu.ubp.das.ristorino.beans.restaurante.RestauranteExterno;
 import ar.edu.ubp.das.ristorino.components.RestClientFactory;
 import ar.edu.ubp.das.ristorino.beans.ContenidoGenerado;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import jakarta.ws.rs.HttpMethod;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -109,5 +112,47 @@ public class MotorIARestFacadeImpl implements MotorIAFacade {
 
         String json = respuesta.getAsJsonObject("message").get("content").getAsString();
         return new Gson().fromJson(json, ContenidoGenerado.class);
+    }
+
+    @Override
+    public List<RecomendacionGenerada> generarRecomendaciones(List<ValorPreferencia> preferencias, List<Restaurante> restaurantes) {
+        String gustos = preferencias.isEmpty()
+                ? "No cargó preferencias: recomienda restaurantes variados."
+                : preferencias.stream().map(p -> p.getCategoria() + ": " + p.getValorDominio()).collect(Collectors.joining("\n"));
+        String lista = restaurantes.stream().map(r -> r.getNroRestaurante() + ": " + r.getRazonSocial() + " - " + r.getDescripcion()).collect(Collectors.joining("\n"));
+        String prompt = """
+        Eres un asistente de un portal de restaurantes de Córdoba. Recomienda restaurantes a un cliente según sus preferencias, en español y en inglés.
+        Preferencias del cliente:
+        %s
+        Restaurantes (número: nombre - descripción):
+        %s
+        1. Elige solo los restaurantes de la lista que coinciden con alguna preferencia, hasta 3 y cada uno una sola vez, del que más coincide al que menos. Si ninguno coincide, elige uno solo: el más parecido. Usa solo números de esta lista.
+        2. Para cada uno, explica en una oración corta (máximo 150 caracteres) por qué se lo recomiendas, nombrando la preferencia que coincide. No inventes platos ni promociones.
+        3. El texto en inglés es la traducción del texto en español.
+        4. Devuelve exclusivamente este JSON, sin texto adicional:
+        {"recomendaciones": [{"nroRestaurante": {número}, "es": {motivo en español}, "en": {motivo en inglés}}]}
+        Ejemplo para un cliente que prefiere carnes, con una parrilla número 9 en la lista:
+        {"recomendaciones": [{"nroRestaurante": 9, "es": "Te gustan las carnes y acá el asado sale de la parrilla a leña.", "en": "You like meat, and here the asado comes off a wood-fired grill."}]}
+        """.formatted(gustos, lista);
+
+        Map<String, Object> pedido = Map.of(
+                "model", modelo,
+                "stream", false,
+                "format", "json",
+                "keep_alive", "30m",
+                "options", Map.of("temperature", 0),
+                "messages", List.of(
+                        Map.of("role", "system", "content", prompt),
+                        Map.of("role", "user", "content", "Recomiéndame restaurantes.")));
+
+        JsonObject respuesta = restClientFactory.createRestClient(apiUrl)
+                .path("/chat")
+                .method(HttpMethod.POST)
+                .post(pedido)
+                .execute(JsonObject.class);
+
+        String json = respuesta.getAsJsonObject("message").get("content").getAsString();
+        JsonObject resultado = new Gson().fromJson(json, JsonObject.class);
+        return new Gson().fromJson(resultado.get("recomendaciones"), new TypeToken<List<RecomendacionGenerada>>() {}.getType());
     }
 }

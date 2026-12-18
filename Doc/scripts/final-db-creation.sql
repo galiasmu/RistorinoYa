@@ -31,6 +31,7 @@ DROP TABLE IF EXISTS dbo.estados_reservas;
 DROP TABLE IF EXISTS dbo.clicks_contenidos_restaurantes;
 DROP TABLE IF EXISTS dbo.contenidos_restaurantes;
 DROP TABLE IF EXISTS dbo.preferencias_clientes;
+DROP TABLE IF EXISTS dbo.recomendaciones_clientes;
 DROP TABLE IF EXISTS dbo.favoritos_clientes;
 DROP TABLE IF EXISTS dbo.clientes;
 DROP TABLE IF EXISTS dbo.preferencias_restaurantes;
@@ -259,6 +260,16 @@ CREATE TABLE dbo.favoritos_clientes (
     nro_restaurante  INT        NOT NULL REFERENCES dbo.restaurantes (nro_restaurante),
     fecha_alta       DATETIME2  NOT NULL DEFAULT SYSDATETIME(),
     CONSTRAINT PK_favoritos_clientes PRIMARY KEY (nro_cliente, nro_restaurante)
+);
+
+-- Req 49: recomendaciones que generó la IA para cada cliente, una fila por restaurante e idioma
+CREATE TABLE dbo.recomendaciones_clientes (
+    nro_cliente       INT           NOT NULL REFERENCES dbo.clientes (nro_cliente),
+    nro_restaurante   INT           NOT NULL REFERENCES dbo.restaurantes (nro_restaurante),
+    nro_idioma        INT           NOT NULL REFERENCES dbo.idiomas (nro_idioma),
+    motivo            VARCHAR(500)  NOT NULL,
+    fecha_generacion  DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT PK_recomendaciones_clientes PRIMARY KEY (nro_cliente, nro_restaurante, nro_idioma)
 );
 
 CREATE TABLE dbo.preferencias_clientes (
