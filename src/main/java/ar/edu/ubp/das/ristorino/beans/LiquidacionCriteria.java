@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Año y mes de la liquidación: lo manda la pantalla de liquidación
 public class LiquidacionCriteria {
     private int anio;
     private int mes;

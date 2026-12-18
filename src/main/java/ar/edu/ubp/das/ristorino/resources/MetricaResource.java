@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Endpoint /admin/metricas (Req 29): métricas de uso del portal
 // Req 29: las fechas van en el body (MetricaCriteria), como LiquidacionCriteria
 @RestController
 @RequestMapping("/admin/metricas")

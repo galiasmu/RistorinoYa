@@ -13,6 +13,7 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.util.List;
 
+// Repository de liquidación: SPs de la liquidación mensual y de las tasas (costos)
 @Repository
 public class LiquidacionRepository {
     @Autowired

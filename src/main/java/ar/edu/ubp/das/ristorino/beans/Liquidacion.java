@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.beans;
 
 import java.math.BigDecimal;
 
+// Fila de la liquidación mensual: reservas, clics y total a cobrar por restaurante
 public class Liquidacion {
     private int nroRestaurante;
     private String razonSocial;

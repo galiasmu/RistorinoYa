@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de reglas: lee y guarda las reglas con ReglaRepository (todas juntas, @Transactional)
 @Service
 @Transactional
 public class ReglaServiceImpl implements ReglaService {

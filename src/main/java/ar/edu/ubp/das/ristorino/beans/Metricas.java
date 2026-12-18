@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.beans;
 
 import java.util.List;
 
+// Métricas del portal (Req 29): totales entre dos fechas más la lista por restaurante
 public class Metricas {
     private int cantClientes;
     private int cantReservas;

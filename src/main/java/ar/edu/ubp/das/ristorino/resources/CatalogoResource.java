@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /catalogo: datos de los combos (preferencias, localidades, barrios y estados)
 @RestController
 @RequestMapping("/catalogo")
 public class CatalogoResource {

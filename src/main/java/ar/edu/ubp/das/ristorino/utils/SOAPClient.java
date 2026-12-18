@@ -16,6 +16,7 @@ import java.math.BigInteger;
 import java.net.URL;
 import java.util.*;
 
+// Cliente SOAP de la cátedra (JAX-WS Dispatch): lo usa la facade SOAP, con WS-Security
 public class SOAPClient {
 
     private String wsdlUrl;

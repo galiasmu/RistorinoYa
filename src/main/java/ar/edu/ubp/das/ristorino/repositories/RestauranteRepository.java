@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+// Repository de restaurantes: SPs de lista, ficha, sucursales, menú, búsqueda, configuración y admin
 @Repository
 public class RestauranteRepository {
 

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+// Endpoints /contenidos: promos vigentes (portada y ficha) y registro de clics
 @RestController
 @RequestMapping("/contenidos")
 public class ContenidoResource {

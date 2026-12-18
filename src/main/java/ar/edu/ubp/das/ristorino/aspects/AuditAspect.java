@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+// Aspecto (AOP) de auditoría: escribe en el log cada vez que se crea la facade de un restaurante
 @Aspect
 @Component
 public class AuditAspect {

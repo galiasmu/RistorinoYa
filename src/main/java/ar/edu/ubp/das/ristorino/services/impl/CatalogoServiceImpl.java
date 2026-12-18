@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica del catálogo: pasa directo a CatalogoRepository
 @Service
 @Transactional
 public class CatalogoServiceImpl implements CatalogoService {

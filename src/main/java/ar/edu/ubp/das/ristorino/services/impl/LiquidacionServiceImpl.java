@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de liquidación: pasa directo a LiquidacionRepository
 @Service
 @Transactional
 public class LiquidacionServiceImpl implements LiquidacionService {

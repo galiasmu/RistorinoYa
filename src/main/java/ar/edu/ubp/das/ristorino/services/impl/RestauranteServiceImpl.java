@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
+// Lógica de restaurantes: lee de la base, sincroniza con cada restaurante y elige su facade
 @Service
 @Transactional
 public class RestauranteServiceImpl implements RestauranteService {

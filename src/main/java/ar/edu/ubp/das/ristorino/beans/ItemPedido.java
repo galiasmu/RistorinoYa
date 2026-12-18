@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Un plato del pedido: número, cantidad y observaciones (va dentro de PedidoRequest)
 public class ItemPedido {
     private int nroPlato;
     private int cantidad;

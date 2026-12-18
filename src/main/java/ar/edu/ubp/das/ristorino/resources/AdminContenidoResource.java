@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Endpoints /admin/contenidos (Req 32 y 33): el admin ve y borra los textos que generó la IA
 // Req 32 y 33: textos que generó la IA
 @RestController
 @RequestMapping("/admin/contenidos")

@@ -12,6 +12,7 @@ import jakarta.ws.rs.HttpMethod;
 
 import java.util.List;
 
+// Facade REST: llama a los endpoints de los restaurantes REST (Bella Pizza, Fábrica Burger) con Httpful
 public class RestauranteRestFacadeImpl implements RestauranteFacade {
 
     private final RestClientFactory restClientFactory;

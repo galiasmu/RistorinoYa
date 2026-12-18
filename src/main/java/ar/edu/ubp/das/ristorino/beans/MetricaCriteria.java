@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Rango de fechas de las métricas: lo manda la pantalla de métricas (Req 29)
 public class MetricaCriteria {
     private String fechaDesde;
     private String fechaHasta;

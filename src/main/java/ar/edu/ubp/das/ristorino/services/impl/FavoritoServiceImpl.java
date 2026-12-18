@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de favoritos: pasa directo a FavoritoRepository
 @Service
 @Transactional
 public class FavoritoServiceImpl implements FavoritoService {

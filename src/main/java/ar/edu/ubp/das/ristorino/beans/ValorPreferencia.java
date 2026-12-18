@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Valor de una preferencia: categoría y valor para los combos de registro, perfil y filtros
 public class ValorPreferencia {
     private int codCategoria;
     private String categoria;

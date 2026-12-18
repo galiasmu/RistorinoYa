@@ -7,6 +7,7 @@ import ar.edu.ubp.das.ristorino.beans.ReservaResponse;
 
 import java.util.List;
 
+// Interfaz del service de reservas: confirmar, listar, cancelar y modificar; la usa ReservaResource
 public interface ReservaService {
 
     // Req 15/38

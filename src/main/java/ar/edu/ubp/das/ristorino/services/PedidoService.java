@@ -7,6 +7,7 @@ import ar.edu.ubp.das.ristorino.beans.ReservaCriteria;
 
 import java.util.List;
 
+// Interfaz del service de pedidos: confirmar, listar, cancelar y modificar; la usa PedidoResource
 public interface PedidoService {
 
     // Req 19/41

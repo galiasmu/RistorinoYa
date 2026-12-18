@@ -17,6 +17,7 @@ import java.util.List;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Lógica de reseñas: la guarda en el portal y la informa al restaurante; si falla, la reenvía el batch
 @Service
 @Transactional
 public class ResenaServiceImpl implements ResenaService {

@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Promo con texto de IA: fila de la pantalla de admin de contenidos
 public class ContenidoAdmin {
     private int nroRestaurante;
     private String razonSocial;

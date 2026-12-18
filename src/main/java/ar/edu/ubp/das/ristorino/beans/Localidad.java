@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Bean de una localidad: combo de localidades del registro y del perfil
 public class Localidad {
     private int nroLocalidad;
     private String nomLocalidad;

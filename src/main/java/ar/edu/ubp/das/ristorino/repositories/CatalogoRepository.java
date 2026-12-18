@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+// Repository del catálogo: SPs de preferencias, localidades, barrios y estados de reserva
 @Repository
 public class CatalogoRepository {
     @Autowired

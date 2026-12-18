@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Bean de un restaurante: datos públicos para la lista, la ficha y los favoritos
 public class Restaurante {
     private int nroRestaurante;
     private String razonSocial;

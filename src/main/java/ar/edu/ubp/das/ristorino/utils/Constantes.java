@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.utils;
 
+// Constantes del portal: tipos de servicio, estados, tipos de costo y códigos de reglas
 public class Constantes {
 
     public static final String REST = "REST";

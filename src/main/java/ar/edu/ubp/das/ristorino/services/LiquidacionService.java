@@ -6,6 +6,7 @@ import ar.edu.ubp.das.ristorino.beans.LiquidacionCriteria;
 
 import java.util.List;
 
+// Interfaz del service de liquidación: liquidación mensual y tasas; la usan LiquidacionResource y CostoResource
 public interface LiquidacionService {
     List<Liquidacion> getLiquidacionMensual(LiquidacionCriteria criteria);
 

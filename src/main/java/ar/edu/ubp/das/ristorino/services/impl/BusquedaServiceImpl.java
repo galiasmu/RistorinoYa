@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Lógica de la búsqueda: si viene texto, la IA lo pasa a filtros; después busca con RestauranteRepository
 @Service
 @Transactional
 public class BusquedaServiceImpl implements BusquedaService {

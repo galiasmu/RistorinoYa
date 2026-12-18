@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Filtros de usuarios: texto y habilitado, para la búsqueda del admin
 public class ClienteCriteria {
     private String texto;
     private Boolean habilitado;

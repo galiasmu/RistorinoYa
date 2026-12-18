@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import static ar.edu.ubp.das.ristorino.utils.Constantes.*;
 
+// Endpoint /resenas: el cliente deja una reseña de una reserva o un pedido
 // Requiere sesión iniciada (SecurityConfig). Las reseñas de la ficha están en RestauranteResource.
 @RestController
 @RequestMapping("/resenas")

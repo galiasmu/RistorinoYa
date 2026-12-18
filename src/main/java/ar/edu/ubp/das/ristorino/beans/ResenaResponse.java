@@ -1,5 +1,6 @@
 package ar.edu.ubp.das.ristorino.beans;
 
+// Resultado de registrar una reseña: lo devuelve POST /resenas
 // estado: REGISTRADA | RECHAZADA
 public class ResenaResponse {
     private Integer nroResena;

@@ -2,6 +2,7 @@ package ar.edu.ubp.das.ristorino.beans;
 
 import java.math.BigDecimal;
 
+// Bean de una tasa (fee): monto por reserva o por clic con su vigencia (Req 31)
 public class Costo {
     private String tipoCosto;
     private String fechaIniVigencia;

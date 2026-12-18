@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+// Facade SOAP: llama a las operaciones de los restaurantes SOAP (Perukai, Sabores del Norte) con SOAPClient
 public class RestauranteSoapFacadeImpl implements RestauranteFacade {
 
     private final SOAPClientFactory soapClientFactory;

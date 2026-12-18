@@ -4,6 +4,7 @@ import ar.edu.ubp.das.ristorino.beans.*;
 
 import java.util.List;
 
+// Interfaz del service de clientes: registro, login, perfil, clave y usuarios; la usan AuthResource, ClienteResource y AdminClienteResource
 public interface AuthService {
 
     // Req 1
